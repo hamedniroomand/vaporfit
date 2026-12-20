@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -63,5 +63,68 @@ describe('probe folders named by data', () => {
 
   it('finds a folder for every probe path in the repository data', () => {
     expect(missingProbeFolders(dataDirectory, repoRoot)).toEqual([]);
+  });
+});
+
+/** The package name of a bare import, for example `@vueuse/core` for `@vueuse/core/index`. */
+function packageOf(specifier: string): string {
+  const parts = specifier.split('/');
+  return specifier.startsWith('@') ? parts.slice(0, 2).join('/') : (parts[0] ?? specifier);
+}
+
+/** vite.config.js and the files in src/ of a probe. probe.mjs runs in the repository, so it is not listed. */
+function probeSourceFiles(folder: string): string[] {
+  const files = [path.join(folder, 'vite.config.js')];
+  const source = path.join(folder, 'src');
+  if (existsSync(source)) {
+    for (const entry of readdirSync(source, { recursive: true, withFileTypes: true })) {
+      if (entry.isFile() && /\.(?:js|ts|vue)$/u.test(entry.name)) {
+        files.push(path.join(entry.parentPath, entry.name));
+      }
+    }
+  }
+  return files.filter(file => existsSync(file));
+}
+
+function bareImports(text: string): string[] {
+  const pattern = /\bfrom\s*['"]([^'"]+)['"]|\bimport\s*\(?\s*['"]([^'"]+)['"]/gu;
+  const names: string[] = [];
+  for (const match of text.matchAll(pattern)) {
+    const specifier = match[1] ?? match[2] ?? '';
+    if (specifier === '' || specifier.startsWith('.') || specifier.startsWith('/')) continue;
+    if (specifier.startsWith('node:')) continue;
+    names.push(packageOf(specifier));
+  }
+  return names;
+}
+
+describe('a probe folder outside the repository', () => {
+  // The weekly job copies each probe to a temporary folder, and an upstream report asks a
+  // maintainer to run the folder alone. A package that only the repository root installs breaks both.
+  it('imports only the packages in the package.json of the probe', () => {
+    const repros = path.join(repoRoot, 'repros');
+    const problems: string[] = [];
+    const folders = readdirSync(repros, { withFileTypes: true }).filter(
+      entry => entry.isDirectory() && existsSync(path.join(repros, entry.name, 'package.json')),
+    );
+    expect(folders.length).toBeGreaterThan(0);
+    for (const folder of folders) {
+      const root = path.join(repros, folder.name);
+      const manifest = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')) as {
+        dependencies?: Record<string, string>;
+        devDependencies?: Record<string, string>;
+      };
+      const declared = new Set([
+        ...Object.keys(manifest.dependencies ?? {}),
+        ...Object.keys(manifest.devDependencies ?? {}),
+      ]);
+      for (const file of probeSourceFiles(root)) {
+        for (const name of bareImports(readFileSync(file, 'utf8'))) {
+          if (!declared.has(name))
+            problems.push(`${path.relative(repoRoot, file)} imports ${name}`);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
   });
 });

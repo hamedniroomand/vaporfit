@@ -18,7 +18,7 @@ import { eachSeries, npmDistTags, run } from './command.ts';
 import { launchChrome, observeProbe } from './observe-probe.ts';
 import type { LibraryFile } from './probes.ts';
 import { readLibraries, testedProbePaths } from './probes.ts';
-import { planWeeklyUpdate, vueVersionForProbe } from './weekly-plan.ts';
+import { failureReason, planWeeklyUpdate, vueVersionForProbe } from './weekly-plan.ts';
 import type { ProbeRun, VueTags, WeeklyPlan } from './weekly-plan.ts';
 
 interface PackageJson {
@@ -136,8 +136,9 @@ async function observeSelected(
         );
         writeLine(`${item.probe}: ${probes[item.probe]?.observed ?? 'error'}`);
       } catch (error) {
-        probes[item.probe] = { expected: 'breaks', observed: 'error' };
         const message = error instanceof Error ? error.message : 'the probe failed';
+        const reason = failureReason(message, dest);
+        probes[item.probe] = { expected: 'breaks', observed: 'error', reason };
         writeLine(`${item.probe}: the probe did not finish\n${message}`);
       } finally {
         rmSync(dest, { recursive: true, force: true });

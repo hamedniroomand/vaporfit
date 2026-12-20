@@ -11,6 +11,8 @@ export interface VueTags {
 export interface ProbeRun {
   expected: 'breaks' | 'works';
   observed: 'breaks' | 'works' | 'error';
+  /** When observed is error: one line that says why. See failureReason. */
+  reason?: string;
 }
 
 export interface WeeklyLibrary {
@@ -88,9 +90,30 @@ function closedIssueLines(library: Library, issueStates: Record<string, string>)
   return lines;
 }
 
+/** Terminal color codes, for example `ESC[31m`. */
+const colorCode = new RegExp(`${String.fromCodePoint(27)}\\[[\\d;]*m`, 'gu');
+const errorName = /\b(?:[A-Z][A-Za-z]*Error|ERR_[A-Z_]+)\b/u;
+const reasonLength = 200;
+
+/**
+ * One line from the output of a probe that did not finish: the first line that names an error,
+ * or else the first line. The temporary folder becomes `.`, so the line is the same in each run.
+ */
+export function failureReason(output: string, folder: string): string {
+  const lines = output
+    .split('\n')
+    .map(line => line.replaceAll(colorCode, '').replaceAll(folder, '.').trim())
+    .filter(line => line.length > 0);
+  const line = lines.find(item => errorName.test(item)) ?? lines[0] ?? 'no output';
+  return line.length > reasonLength ? `${line.slice(0, reasonLength - 3)}...` : line;
+}
+
 function probeLine(probe: string, run: ProbeRun | undefined): string | null {
   if (run === undefined) return `${probe}: the probe did not run`;
-  if (run.observed === 'error') return `${probe}: the probe did not finish`;
+  if (run.observed === 'error') {
+    const reason = run.reason === undefined ? '' : ` (${run.reason})`;
+    return `${probe}: the probe did not finish${reason}`;
+  }
   if (run.observed !== run.expected)
     return `${probe}: expected ${run.expected}, observed ${run.observed}`;
   return null;
