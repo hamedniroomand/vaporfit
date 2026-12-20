@@ -4,8 +4,8 @@
   "repository": "https://github.com/unovue/reka-ui",
   "verified": {
     "version": "2.11.0",
-    "vue": "3.6.0-rc.15",
-    "date": "2026-11-12"
+    "vue": "3.6.0-rc.20",
+    "date": "2026-12-20"
   },
   "declared": null,
   "interop": {
@@ -14,7 +14,7 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 156",
+        "environment": "vite build, Chrome 158",
         "probe": "repros/reka-ui-dialog",
         "what": "DialogRoot, DialogTrigger and DialogContent without as-child: a click opens the dialog"
       }
@@ -46,69 +46,69 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 156",
+          "environment": "vite build, Chrome 158",
           "probe": "repros/reka-ui-as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 156",
+          "environment": "vite build, Chrome 158",
           "probe": "repros/reka-ui-dropdown-menu-trigger",
           "what": "DropdownMenuTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 156",
+          "environment": "vite build, Chrome 158",
           "probe": "repros/reka-ui-popover-trigger",
           "what": "PopoverTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 156",
+          "environment": "vite build, Chrome 158",
           "probe": "repros/reka-ui-tooltip-trigger",
           "what": "TooltipTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 156",
+          "environment": "vite build, Chrome 158",
           "probe": "repros/reka-ui-hover-card-trigger",
           "what": "HoverCardTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 156",
+          "environment": "vite build, Chrome 158",
           "probe": "repros/reka-ui-context-menu-trigger",
           "what": "ContextMenuTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 156",
+          "environment": "vite build, Chrome 158",
           "probe": "repros/reka-ui-alert-dialog-trigger",
           "what": "AlertDialogTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 156",
+          "environment": "vite build, Chrome 158",
           "probe": "repros/reka-ui-collapsible-trigger",
           "what": "CollapsibleTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 156",
+          "environment": "vite build, Chrome 158",
           "probe": "repros/reka-ui-dialog-close",
           "what": "DialogClose as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 156",
+          "environment": "vite build, Chrome 158",
           "probe": "repros/reka-ui-as-child-wrapper",
           "what": "DialogTrigger as-child through a VDOM wrapper"
         },
@@ -144,7 +144,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 156",
+          "environment": "vite build, Chrome 158",
           "probe": "repros/reka-ui-tabs-trigger",
           "what": "TabsTrigger as-child"
         },

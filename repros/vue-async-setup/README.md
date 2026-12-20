@@ -20,7 +20,7 @@ Open the page and compare the two components.
 
 Both components show "ready", or the build gives a warning.
 
-## Actual, in Chrome 156
+## Actual, in Chrome 158
 
 `vite build` succeeds.
 The VDOM component shows "ready".
@@ -29,6 +29,6 @@ The page error is `Cannot read properties of null (reading 'anchor')`.
 
 ## Versions
 
-- `vue` 3.6.0-rc.15
+- `vue` 3.6.0-rc.20
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

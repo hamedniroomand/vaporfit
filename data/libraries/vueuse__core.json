@@ -4,8 +4,8 @@
   "repository": "https://github.com/vueuse/vueuse",
   "verified": {
     "version": "15.0.0",
-    "vue": "3.6.0-rc.15",
-    "date": "2026-11-12"
+    "vue": "3.6.0-rc.20",
+    "date": "2026-12-20"
   },
   "declared": {
     "scope": "partial",
@@ -19,7 +19,7 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 156",
+        "environment": "vite build, Chrome 158",
         "probe": "repros/vueuse-composables",
         "what": "useVModel, useToggle, useElementSize, onClickOutside, useLocalStorage"
       }

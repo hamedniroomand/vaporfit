@@ -95,7 +95,7 @@ describe('known broken column', () => {
       'https://github.com/unovue/shadcn-vue/issues/2006',
       'https://github.com/nuxt/ui/issues/6395',
     ]);
-    expect(reka?.tested).toEqual([{ depth: 'D1', environment: 'vite build, Chrome 156' }]);
+    expect(reka?.tested).toEqual([{ depth: 'D1', environment: 'vite build, Chrome 158' }]);
     expect(floating?.tested).toEqual([]);
     expect(floating?.broken).toEqual([
       { id: 'floating-vue/v-tooltip', failure: 'silent', issues: [], fixedInVue: null },

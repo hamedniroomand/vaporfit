@@ -113,7 +113,10 @@ describe('shadcn text report', () => {
 
 describe('text report marks', () => {
   it('marks a library with data that is more than 30 days old as stale', () => {
-    vi.setSystemTime(new Date('2027-01-01T00:00:00.000Z'));
+    // 31 days after the newest data date, so each row is more than 30 days old after a data update.
+    const later = new Date(`${newestDataDate()}T00:00:00.000Z`);
+    later.setUTCDate(later.getUTCDate() + 31);
+    vi.setSystemTime(later);
     try {
       const io = captureIo(shadcnRoot());
       expect(run([], io)).toBe(0);
