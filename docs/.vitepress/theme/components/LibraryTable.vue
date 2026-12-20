@@ -408,7 +408,8 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .frame thead th.numeric {
+  .frame th.numeric,
+  .frame td.numeric {
     text-align: right;
   }
 
