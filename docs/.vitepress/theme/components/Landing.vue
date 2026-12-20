@@ -14,6 +14,7 @@
   import { onBeforeUnmount, onMounted, ref, watchEffect } from 'vue';
 
   import { useReveal } from '../reveal';
+  import LibraryTable from './LibraryTable.vue';
   import ReportTerminal from './ReportTerminal.vue';
   import SilentDemo from './SilentDemo.vue';
   import VaporScene from './VaporScene.vue';
@@ -68,12 +69,13 @@
     },
   ];
 
-  // True while the hero is behind the header. The header then uses light text on the dark sky.
-  const hero = ref<HTMLElement | null>(null);
+  // True while the sky is behind the header. The header then uses light text on the dark sky.
+  // The table card is light, so the header goes back to its normal colors when the card is under it.
+  const card = ref<HTMLElement | null>(null);
   const overHero = ref(true);
 
   function measure(): void {
-    overHero.value = (hero.value?.getBoundingClientRect().bottom ?? 0) > 64;
+    overHero.value = (card.value?.getBoundingClientRect().top ?? 0) > 64;
   }
 
   watchEffect(() => {
@@ -102,6 +104,8 @@
     }, COPIED_MS);
   }
 
+  const pitch = ref<HTMLElement | null>(null);
+  const pitchReveal = useReveal(pitch);
   const report = ref<HTMLElement | null>(null);
   const features = ref<HTMLElement | null>(null);
   const pages = ref<HTMLElement | null>(null);
@@ -112,62 +116,84 @@
 
 <template>
   <div class="landing">
-    <section
-      ref="hero"
-      class="hero"
-    >
+    <section class="hero">
       <VaporScene />
       <div class="vf-container">
         <div class="hero-body">
-          <h1
-            class="word"
-            aria-label="vaporfit"
-          >
-            <span
-              v-for="(item, index) in LETTERS"
-              :key="index"
-              :class="{ vapor: item.vapor }"
-              :style="{ '--i': index }"
-              aria-hidden="true"
-              >{{ item.letter }}</span
-            >
-          </h1>
-          <p class="tag vf-display">See what will silently break</p>
+          <h1 class="title vf-display">Which Vue libraries work in Vapor mode?</h1>
           <p class="lead">
-            Vue 3.6 can compile a component that has <code>vapor</code> and print nothing when a
-            feature is skipped. vaporfit checks the components in a project and reports the problems
-            it knows about.
+            Each label comes from a probe in the vaporfit repository: the same case as a VDOM
+            component and as a Vapor component, compared in Chrome. Unproven means
+            <code>unknown</code>.
           </p>
-          <div class="actions">
-            <a
-              href="/guide/"
-              class="pill pill-main"
-            >
-              <Rocket class="size-4" />
-              Get started
-            </a>
-            <button
-              type="button"
-              class="pill pill-code"
-              @click="copy"
-            >
-              <code>{{ COMMAND }}</code>
-              <component
-                :is="copied ? Check : Copy"
-                class="size-4"
-              />
-              <span
-                class="sr-only"
-                aria-live="polite"
-                >{{ copied ? 'Copied' : 'Copy the command' }}</span
-              >
-            </button>
+          <div
+            ref="card"
+            class="table-card"
+          >
+            <LibraryTable />
           </div>
         </div>
       </div>
     </section>
 
     <div class="vf-container">
+      <section
+        ref="pitch"
+        class="block-pitch"
+        :data-reveal="pitchReveal"
+      >
+        <h2
+          class="word"
+          aria-label="vaporfit"
+        >
+          <span
+            v-for="(item, index) in LETTERS"
+            :key="index"
+            :class="{ vapor: item.vapor }"
+            :style="{ '--i': index }"
+            aria-hidden="true"
+            >{{ item.letter }}</span
+          >
+        </h2>
+        <p class="tag vf-display vf-r">Check your own project</p>
+        <p
+          class="copy vf-r"
+          style="--i: 1"
+        >
+          Vue 3.6 can compile a component that has <code>vapor</code> and print nothing when a
+          feature is skipped. vaporfit checks the components in a project and reports the problems
+          it knows about.
+        </p>
+        <div
+          class="actions vf-r"
+          style="--i: 2"
+        >
+          <a
+            href="/guide/"
+            class="pill pill-main"
+          >
+            <Rocket class="size-4" />
+            Get started
+          </a>
+          <button
+            type="button"
+            class="pill pill-code"
+            @click="copy"
+          >
+            <code>{{ COMMAND }}</code>
+            <component
+              :is="copied ? Check : Copy"
+              class="size-4"
+            />
+            <span
+              class="sr-only"
+              aria-live="polite"
+              >{{ copied ? 'Copied' : 'Copy the command' }}</span
+            >
+          </button>
+        </div>
+      </section>
+
       <section class="block-demo">
         <h2 class="heading">The same button, with and without vapor</h2>
         <SilentDemo>
@@ -293,8 +319,62 @@
     color: #fff;
   }
 
+  /* The hero is a flex box. Its content must not grow wider than the screen. */
+  .hero > .vf-container {
+    flex: 1;
+    min-width: 0;
+  }
+
   .hero-body {
-    padding-block: 4rem 12rem;
+    width: 100%;
+    padding-block: 5rem 8rem;
+    text-align: center;
+  }
+
+  .title {
+    max-width: 52rem;
+    margin: 0 auto;
+    font-size: clamp(2rem, 4.6vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 0 60px rgb(255 220 170 / 0.3);
+    animation: vf-rise 0.9s var(--vf-ease) 0.1s both;
+  }
+
+  /* The table is on a solid card, so it reads the same on the sky in each theme. */
+  .table-card {
+    max-width: 68rem;
+    margin: 2.5rem auto 0;
+    padding: 1rem;
+    text-align: left;
+    background: var(--background);
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 1.5rem;
+    box-shadow: 0 30px 80px -20px rgb(13 16 48 / 0.55);
+    animation: vf-rise 0.9s var(--vf-ease) 0.35s both;
+  }
+
+  @media (max-width: 40rem) {
+    .hero > .vf-container {
+      padding-inline: 0.75rem;
+    }
+
+    .table-card {
+      padding: 0.6rem;
+      border-radius: 1.1rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .table-card {
+      padding: 1.5rem;
+    }
+  }
+
+  .block-pitch {
+    padding-block: 6rem 3rem;
     text-align: center;
   }
 
@@ -308,18 +388,24 @@
     padding-bottom: 0.13em;
     line-height: 1.02;
     letter-spacing: -0.04em;
-    color: rgb(255 255 255 / 0.94);
-    text-shadow: 0 0 60px rgb(255 220 170 / 0.35);
+    color: var(--foreground);
   }
 
-  /* On load, each letter comes out of the vapor. */
+  /* When the block comes into view, each letter comes out of the vapor. */
   .word span {
     display: inline-block;
+  }
+
+  [data-reveal='out'] .word span {
+    opacity: 0;
+  }
+
+  [data-reveal='in'] .word span {
     animation: condense 1.5s var(--vf-ease) both;
     animation-delay: calc(0.15s + var(--i) * 80ms);
   }
 
-  .word .vapor {
+  [data-reveal='in'] .word .vapor {
     animation:
       condense 1.5s var(--vf-ease) both,
       shimmer 7s ease-in-out infinite;
@@ -347,7 +433,11 @@
     font-size: clamp(1.5rem, 3.4vw, 2.5rem);
     font-weight: 400;
     line-height: 1.15;
-    animation: vf-rise 0.9s var(--vf-ease) 0.9s both;
+    color: var(--foreground);
+  }
+
+  .block-pitch .copy {
+    margin-inline: auto;
   }
 
   .lead {
@@ -357,7 +447,7 @@
     line-height: 1.65;
     color: rgb(255 255 255 / 0.9);
     text-shadow: 0 1px 12px rgb(13 16 48 / 0.45);
-    animation: vf-rise 0.9s var(--vf-ease) 1.05s both;
+    animation: vf-rise 0.9s var(--vf-ease) 0.2s both;
   }
 
   .lead code {
@@ -370,10 +460,8 @@
     gap: 0.75rem;
     justify-content: center;
     margin-top: 2.25rem;
-    animation: vf-rise 0.9s var(--vf-ease) 1.2s both;
   }
 
-  /* A pill is glass: the scene shows through it. */
   .pill {
     display: inline-flex;
     gap: 0.6rem;
@@ -382,39 +470,34 @@
     padding-inline: 1.4rem;
     font-size: 0.9375rem;
     font-weight: 500;
-    color: #fff;
+    color: var(--foreground);
     cursor: pointer;
-    background: rgb(255 255 255 / 0.14);
-    border: 1px solid rgb(255 255 255 / 0.38);
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 999px;
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
     transition:
       background-color 0.2s,
       transform 0.2s var(--vf-ease);
   }
 
   .pill:hover {
-    background: rgb(255 255 255 / 0.24);
+    background: var(--accent);
     transform: translateY(-2px);
   }
 
   .pill:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
 
   .pill-main {
-    color: #1a1330;
-    background: rgb(255 255 255 / 0.92);
+    color: var(--background);
+    background: var(--foreground);
+    border-color: var(--foreground);
   }
 
   .pill-main:hover {
-    background: #fff;
-  }
-
-  .pill-code {
-    background: rgb(13 16 48 / 0.34);
+    background: color-mix(in oklab, var(--foreground) 85%, var(--background));
   }
 
   .pill-code code {
@@ -587,11 +670,11 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .word span,
-    .word .vapor,
-    .tag,
+    [data-reveal] .word span,
+    [data-reveal] .word .vapor,
+    .title,
     .lead,
-    .actions {
+    .table-card {
       animation: none;
     }
 
