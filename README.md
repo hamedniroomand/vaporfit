@@ -164,7 +164,7 @@ The [limitations page](docs/1.guide/7.limitations.md) explains each limit of 0.1
 ```text
 vaporfit 0.0.0
 vue 3.6.0-rc.20
-data 2026-11-12
+data 2026-12-20
 components 3
 interop 1 ready 2 blocked 0 unknown
 pure 0 ready 3 blocked 0 unknown

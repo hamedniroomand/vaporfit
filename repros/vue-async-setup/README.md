@@ -20,7 +20,7 @@ Open the page and compare the two components.
 
 Both components show "ready", or the build gives a warning.
 
-## Actual, in Chrome 156
+## Actual, in Chrome 158
 
 `vite build` succeeds.
 The VDOM component shows "ready".
