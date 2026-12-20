@@ -11,10 +11,10 @@ export function captureIo(cwd: string): CliIo & {
     cwd,
     errors: () => err,
     output: () => out,
-    stderr: text => {
+    stderr: (text): void => {
       err += text;
     },
-    stdout: text => {
+    stdout: (text): void => {
       out += text;
     },
   };

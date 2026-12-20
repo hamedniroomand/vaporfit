@@ -10,7 +10,7 @@
     Rocket,
     VolumeX,
     WandSparkles,
-  } from 'lucide-vue-next';
+  } from '@lucide/vue';
   import { onBeforeUnmount, onMounted, ref, watchEffect } from 'vue';
 
   import { useReveal } from '../reveal';

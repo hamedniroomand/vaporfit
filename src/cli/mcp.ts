@@ -1,7 +1,7 @@
 import type { CliIo } from './io.ts';
 
 export const MCP_MISSING =
-  'The packages devframe@1.3.2 and @devframes/agentic@1.3.2 are not installed.';
+  'The packages devframe@1.5.0 and @devframes/agentic@1.5.0 are not installed.';
 
 export async function serveReport(root: string, io: CliIo): Promise<number> {
   try {

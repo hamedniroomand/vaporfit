@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { analyze, getComponent, listComponents } from '#index.ts';
 import type { Report } from '#index.ts';
 import manifest from '#pkg' with { type: 'json' };
-import { newestDataDate } from '#test/pins.ts';
+import { hoistedVue, newestDataDate } from '#test/pins.ts';
 
 import { described, must, textAt } from './assert.ts';
 
@@ -61,7 +61,8 @@ describe('level table', () => {
 describe('compiler selection', () => {
   it('uses the tool compiler for the hoisted Vue 3.5 project', () => {
     const report = rulesReport();
-    expect(report.project.vue).toBe('3.5.45');
+    expect(report.project.vue).toBe(hoistedVue());
+    expect(hoistedVue().startsWith('3.5.')).toBe(true);
     expect(report.project.compiler.source).toBe('tool');
   });
 });
