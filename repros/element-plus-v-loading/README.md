@@ -23,7 +23,7 @@ No loading mask. The console is empty.
 
 ## Versions
 
-- `vue` 3.6.0-rc.15
+- `vue` 3.6.0-rc.20
 - `element-plus` 2.14.8
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

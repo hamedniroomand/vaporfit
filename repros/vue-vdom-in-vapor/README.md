@@ -29,6 +29,6 @@ The production console is empty.
 
 ## Versions
 
-- `vue` 3.6.0-rc.15
+- `vue` 3.6.0-rc.20
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7
