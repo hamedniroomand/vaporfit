@@ -56,30 +56,30 @@
     "@vue/compiler-sfc": "3.6.0-rc.20",
     "@vue/compiler-vapor": "3.6.0-rc.20",
     "@vue/shared": "3.6.0-rc.20",
-    "oxc-parser": "^0.158.0"
+    "oxc-parser": "^0.163.0"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "^1.0.1",
-    "@changesets/cli": "^3.0.3",
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
-    "@devframes/agentic": "1.3.3",
-    "@fontsource-variable/geist": "5.3.0",
-    "@fontsource-variable/geist-mono": "5.3.0",
-    "@types/node": "^22.20.4",
-    "@vitejs/devtools-kit": "0.8.2",
-    "@vitejs/plugin-vue": "6.0.10",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@devframes/agentic": "1.5.0",
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@types/node": "^22.20.8",
+    "@vitejs/devtools-kit": "0.9.2",
+    "@vitejs/plugin-vue": "6.1.2",
     "@vitest/coverage-v8": "catalog:",
-    "devframe": "1.3.3",
-    "playwright-core": "^1.65.0",
-    "typescript": "^7.0.2",
+    "devframe": "1.5.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
-    "vue": "^3.5.45"
+    "vue": "^3.5.48"
   },
   "peerDependencies": {
-    "@vitejs/devtools-kit": "^0.8.0"
+    "@vitejs/devtools-kit": "^0.8.0 || ^0.9.0"
   },
   "peerDependenciesMeta": {
     "@vitejs/devtools-kit": {
@@ -89,5 +89,5 @@
   "engines": {
     "node": ">=22.18.0"
   },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.30.1"
 }

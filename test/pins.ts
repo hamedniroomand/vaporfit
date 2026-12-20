@@ -20,3 +20,14 @@ export function vuePin(projectRoot: string): string {
   if (version === undefined) throw new Error(`${projectRoot}: no vue dependency`);
   return version;
 }
+
+/**
+ * The installed version of the `vue` dev dependency of the repository. A test project with no
+ * Vue of its own resolves this one. An update of the dev dependency changes it, so tests read it.
+ */
+export function hoistedVue(): string {
+  const file = path.join(import.meta.dirname, '../node_modules/vue/package.json');
+  const manifest = JSON.parse(readFileSync(file, 'utf8')) as { version?: unknown };
+  if (typeof manifest.version !== 'string') throw new TypeError(`${file}: no version`);
+  return manifest.version;
+}
