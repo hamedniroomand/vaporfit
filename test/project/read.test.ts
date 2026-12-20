@@ -1,6 +1,7 @@
 import { chmodSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import process from 'node:process';
 
 import { describe, expect, it } from 'vite-plus/test';
 
@@ -26,7 +27,8 @@ describe('project files', () => {
     expect(projectFiles(file, () => true)).toEqual([]);
   });
 
-  it('returns null when the file cannot be read', () => {
+  // chmod 0 does not stop the root user from reading the file, so the case needs a normal user.
+  it.skipIf(process.getuid?.() === 0)('returns null when the file cannot be read', () => {
     const root = directory('read');
     const file = path.join(root, 'secret.txt');
     writeFileSync(file, 'secret');
