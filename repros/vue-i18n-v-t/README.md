@@ -24,6 +24,6 @@ The element is empty. The console is empty.
 ## Versions
 
 - `vue` 3.6.0-rc.20
-- `vue-i18n` 11.4.18
+- `vue-i18n` 11.4.22
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7
