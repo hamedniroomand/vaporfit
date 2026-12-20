@@ -10,7 +10,7 @@
   },
   "declared": null,
   "interop": {
-    "status": "partial",
+    "status": "unknown",
     "evidence": [
       {
         "level": "tested",

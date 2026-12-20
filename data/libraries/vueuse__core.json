@@ -15,7 +15,7 @@
     "quote": "Support provideLocal/injectLocal in vapor mode"
   },
   "interop": {
-    "status": "partial",
+    "status": "unknown",
     "evidence": [
       {
         "level": "tested",

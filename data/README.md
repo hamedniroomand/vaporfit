@@ -39,13 +39,46 @@ A rule file has no field `verified.version`.
 | `verified.vue`     | A string. The string is the Vue version of the check.                     |
 | `verified.date`    | A string. The string is the date of the check.                            |
 | `declared`         | An object or `null`. `null` means that the maintainers made no statement. |
-| `interop.status`   | `works`, `partial`, `broken`, or `unknown`.                               |
+| `interop.status`   | `works`, `partial`, `broken`, or `unknown`. See "Interop status".         |
 | `interop.evidence` | A list of evidence objects.                                               |
 | `pure`             | An object or absent. The object has the same fields as `interop`.         |
 | `features`         | A list of feature objects.                                                |
 | `notes`            | A string. This field can be absent.                                       |
 
-`name` is the title of the README of the library. When that title is the package name, `name` is the package name. `name` and `what` have text, no space at the start or the end, and no `|`, `<` or `>`.
+`name` is the title of the README of the library. When that title is the package name, `name` is the package name. `name` and `what` have text, no space at the start or the end, and no `|`, `<` or `>`. Two files cannot have the same `name`.
+
+## Interop status
+
+The evidence sets `interop.status`. The data check computes the status from the evidence and fails when the file has a different value. A maintainer statement does not set the status.
+
+The check looks at each feature with the Vue version in `verified.vue`:
+
+- A feature is **fixed** when `fixedInVue` is that version or an older one.
+- A feature **breaks** when it is not fixed, its status is `broken` or `partial`, and its evidence has a probe.
+- A feature **works** when it is not fixed and its status is `works`.
+- Any other feature is **reported**. A report is not a confirmed break.
+
+A **working probe** is a probe in `interop.evidence`, or a probe of a feature that works or is fixed.
+
+| `interop.status` | Rule                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------- |
+| `broken`         | A feature breaks. No working probe shows another part of the library working.                 |
+| `partial`        | A feature breaks. A working probe shows another part of the library working.                  |
+| `works`          | No feature breaks or is reported, and `interop.evidence` has a probe with depth `D2` or `D3`. |
+| `unknown`        | Any other case. A row with `D1` probes only is `unknown`, also when each probe passes.        |
+
+`broken` does not mean that each part of the library breaks. It means that a tested part breaks and no tested part works. Parts that no probe tests are not tested.
+
+The docs pages and the badges show a label for the Vue version of the tool: `ready` for `works`, `partial`, `blocked` for `broken`, and `unknown`. A row with a `verified.vue` that is not the Vue version of the tool has the label `unknown`.
+
+### Probes of a row
+
+The data check also reads each probe that a row names:
+
+- A probe in `interop.evidence` expects `works`.
+- A probe of a feature that breaks expects `breaks`.
+- A probe of a feature that works or is fixed expects `works`.
+- Each probe pins the Vue version in `verified.vue`.
 
 ### Maintainer statement
 

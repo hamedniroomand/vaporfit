@@ -43,10 +43,12 @@ describe('loadData', () => {
 
   it('never gives a library a status other than "unknown" without evidence', () => {
     const { libraries } = loadData(dataDirectory);
+    // The interop status comes from the interop evidence and from the evidence of the features.
     const withoutEvidence = [
       ...libraries
         .filter(library => library.interop.status !== 'unknown')
         .filter(library => library.interop.evidence.length === 0)
+        .filter(library => library.features.every(feature => feature.evidence.length === 0))
         .map(library => library.package),
       ...libraries
         .flatMap(library => library.features)

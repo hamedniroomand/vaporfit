@@ -100,9 +100,9 @@ vp test
 
 ## Evidence for each status
 
-`works`, `partial`, and `broken` need evidence in the same change. Evidence is a probe in `repros/`, a maintainer statement with a link, or an issue link.
+Evidence is a probe in `repros/`, a maintainer statement with a link, or an issue link. Only probes set `interop.status`: `works`, `partial`, and `broken` need probes in the same change. A statement or an issue keeps the row `unknown`. The rules are in "Interop status" in `data/README.md`.
 
-A `works` status with an empty evidence list fails the data check:
+The data check computes the status from the evidence and fails when the file has another value. It also fails when a probe expects the wrong result for its place in the row, or pins another Vue version than `verified.vue`:
 
 ```sh
 vpx scripts/check-data.ts
