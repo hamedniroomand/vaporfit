@@ -2,7 +2,7 @@
 
 ## Add a library
 
-Add one JSON file under `data/libraries/`. The fields are listed in `data/README.md`. Use `__` in the file name where the package name has a `/`.
+Add one JSON file under `data/libraries/`. The fields are listed in `data/README.md`. Use `__` in the file name where the package name has a `/`. Set `name` to the title of the library README, for example `Reka UI`. Each `tested` entry needs `what`: the case the probe builds and the result it checks.
 
 A maintainer statement needs a link. Put it in `declared`. The table shows that the row is declared, not tested. The statement does not set `works` by itself.
 

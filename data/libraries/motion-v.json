@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "motion-v",
+  "name": "Motion for Vue",
   "repository": "https://github.com/motiondivision/motion-vue",
   "verified": {
     "version": "2.11.1",

@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "vuetify",
+  "name": "Vuetify",
   "repository": "https://github.com/vuetifyjs/vuetify",
   "verified": {
     "version": "4.3.3",
@@ -29,7 +30,8 @@
           "level": "tested",
           "depth": "D1",
           "environment": "vite build, Chrome 158",
-          "probe": "repros/vuetify-v-ripple"
+          "probe": "repros/vuetify-v-ripple",
+          "what": "v-ripple on a button: a click adds a ripple"
         }
       ],
       "fixedIn": null

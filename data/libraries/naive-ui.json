@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "naive-ui",
+  "name": "Naive UI",
   "repository": "https://github.com/tusen-ai/naive-ui",
   "verified": {
     "version": "2.45.3",

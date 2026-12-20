@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "@headlessui/vue",
+  "name": "@headlessui/vue",
   "repository": "https://github.com/tailwindlabs/headlessui",
   "verified": {
     "version": "1.7.23",

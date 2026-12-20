@@ -165,6 +165,36 @@ describe('loadData tested evidence', () => {
   });
 });
 
+describe('loadData text fields', () => {
+  it('rejects a tested evidence without what, or with an empty what', () => {
+    const missing = copyWith('libraries/pinia.json', value => {
+      Reflect.deleteProperty(evidenceByLevel(value, 'tested'), 'what');
+    });
+    const empty = copyWith('libraries/pinia.json', value => {
+      evidenceByLevel(value, 'tested').what = '';
+    });
+
+    expect(() => loadData(missing)).toThrow('"interop.evidence[].what"');
+    expect(() => loadData(empty)).toThrow('"interop.evidence[].what"');
+  });
+
+  it('rejects a library without a name, or with a name that a table cannot show', () => {
+    const missing = copyWith('libraries/pinia.json', value => {
+      Reflect.deleteProperty(value, 'name');
+    });
+    const spaced = copyWith('libraries/pinia.json', value => {
+      value.name = ' Pinia';
+    });
+    const pipe = copyWith('libraries/pinia.json', value => {
+      value.name = 'Pinia | store';
+    });
+
+    for (const copy of [missing, spaced, pipe]) {
+      expect(() => loadData(copy)).toThrow('"name" is missing or has the wrong type');
+    }
+  });
+});
+
 describe('loadData issue and source evidence', () => {
   it('rejects an issue evidence without a url', () => {
     const copy = copyWith('libraries/reka-ui.json', value => {

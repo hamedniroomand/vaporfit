@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "@vueuse/motion",
+  "name": "@vueuse/motion",
   "repository": "https://github.com/vueuse/motion",
   "verified": {
     "version": "3.0.3",
@@ -29,7 +30,8 @@
           "level": "tested",
           "depth": "D1",
           "environment": "vite build, Chrome 158",
-          "probe": "repros/vueuse-motion-v-motion"
+          "probe": "repros/vueuse-motion-v-motion",
+          "what": "v-motion on a paragraph: the opacity settles at the enter value"
         }
       ],
       "fixedIn": null

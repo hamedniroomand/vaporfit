@@ -33,6 +33,7 @@ A rule file has no field `verified.version`.
 | ------------------ | ------------------------------------------------------------------------- |
 | `schemaVersion`    | `0`                                                                       |
 | `package`          | A string. The string is the package name.                                 |
+| `name`             | A string. The title of the library README, for example `Reka UI`.         |
 | `repository`       | A string. The string is the repository URL.                               |
 | `verified.version` | A string. The string is the library version of the check.                 |
 | `verified.vue`     | A string. The string is the Vue version of the check.                     |
@@ -43,6 +44,8 @@ A rule file has no field `verified.version`.
 | `pure`             | An object or absent. The object has the same fields as `interop`.         |
 | `features`         | A list of feature objects.                                                |
 | `notes`            | A string. This field can be absent.                                       |
+
+`name` is the title of the README of the library. When that title is the package name, `name` is the package name. `name` and `what` have text, no space at the start or the end, and no `|`, `<` or `>`.
 
 ### Maintainer statement
 
@@ -114,7 +117,7 @@ The value of `level` is `declared`, `tested`, `issue`, or `source`.
 | `depth`       | `D0`, `D1`, `D2`, or `D3`.                                                                             |
 | `environment` | A string. The string names the place of the test.                                                      |
 | `probe`       | A string or `null`. The string is the path of the probe. `null` means that the test has no probe file. |
-| `what`        | A string. This field can be absent. The string says what the test did.                                 |
+| `what`        | A string. The string says what the test did, for example `v-tooltip on a button: the tooltip shows`.   |
 
 ### issue
 

@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "@vueuse/core",
+  "name": "VueUse",
   "repository": "https://github.com/vueuse/vueuse",
   "verified": {
     "version": "15.0.0",

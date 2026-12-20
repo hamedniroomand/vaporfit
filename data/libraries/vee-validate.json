@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "vee-validate",
+  "name": "vee-validate",
   "repository": "https://github.com/logaretm/vee-validate",
   "verified": {
     "version": "4.15.1",

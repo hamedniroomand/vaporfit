@@ -28,6 +28,13 @@ function isNullableString(value: unknown): boolean {
   return value === null || typeof value === 'string';
 }
 
+/** A string with text, no space at the start or the end, and no `|`, `<` or `>`. */
+function isText(value: unknown): boolean {
+  return (
+    typeof value === 'string' && value.length > 0 && value.trim() === value && !/[<>|]/u.test(value)
+  );
+}
+
 function isExactVersion(value: unknown): boolean {
   return typeof value === 'string' && /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u.test(value);
 }
@@ -64,9 +71,7 @@ function checkEvidence(file: string, field: string, value: unknown): void {
       check(file, `${entry}.depth`, oneOf(DEPTHS)(item.depth));
       check(file, `${entry}.environment`, typeof item.environment === 'string');
       check(file, `${entry}.probe`, isNullableString(item.probe));
-      if (item.what !== undefined) {
-        check(file, `${entry}.what`, typeof item.what === 'string');
-      }
+      check(file, `${entry}.what`, isText(item.what));
     } else if (item.level === 'issue') {
       check(file, `${entry}.url`, typeof item.url === 'string');
       check(file, `${entry}.state`, typeof item.state === 'string');
@@ -108,6 +113,7 @@ function checkRule(file: string, rule: Json): void {
 
 function checkLibrary(file: string, library: Json): void {
   check(file, 'package', typeof library.package === 'string');
+  check(file, 'name', isText(library.name));
   check(file, 'repository', typeof library.repository === 'string');
   checkVerified(file, library.verified, true);
   const { declared, interop, features } = library;

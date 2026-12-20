@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "reka-ui",
+  "name": "Reka UI",
   "repository": "https://github.com/unovue/reka-ui",
   "verified": {
     "version": "2.11.0",
@@ -47,7 +48,8 @@
           "level": "tested",
           "depth": "D1",
           "environment": "vite build, Chrome 158",
-          "probe": "repros/reka-ui-as-child"
+          "probe": "repros/reka-ui-as-child",
+          "what": "DialogTrigger as-child on a button: the button gets the trigger attributes and a click opens the dialog"
         },
         {
           "level": "tested",

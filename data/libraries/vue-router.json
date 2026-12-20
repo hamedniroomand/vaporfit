@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "vue-router",
+  "name": "Vue Router",
   "repository": "https://github.com/vuejs/router",
   "verified": {
     "version": "5.4.0",

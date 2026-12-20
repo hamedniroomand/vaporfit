@@ -38,6 +38,7 @@ function demoData(status: Status, label: Status | null): CompatData {
     declared: null,
     features,
     interop: { evidence: [], status: 'partial' },
+    name: 'Demo UI',
     package: 'demo-ui',
     repository: 'https://example.com/demo-ui',
     schemaVersion: 0,

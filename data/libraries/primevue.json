@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "primevue",
+  "name": "PrimeVue",
   "repository": "https://github.com/primefaces/primevue",
   "verified": {
     "version": "5.0.4",
@@ -37,7 +38,8 @@
           "level": "tested",
           "depth": "D1",
           "environment": "vite build, Chrome 158",
-          "probe": "repros/primevue-v-tooltip"
+          "probe": "repros/primevue-v-tooltip",
+          "what": "v-tooltip on a button: the tooltip shows on hover"
         }
       ],
       "fixedIn": null

@@ -32,7 +32,8 @@ export type Evidence =
       depth: Depth;
       environment: string;
       probe: string | null;
-      what?: string;
+      /** What the test did. Pages show it next to the probe. */
+      what: string;
     }
   | { level: 'issue'; url: string; state: string }
   | { level: 'source'; url: string };
@@ -61,6 +62,8 @@ export interface Feature {
 export interface Library {
   schemaVersion: 0;
   package: string;
+  /** The name of the library in its own README, for example `Reka UI`. Pages and badges use it. */
+  name: string;
   repository: string;
   verified: Verified & { version: string };
   declared: {

@@ -26,6 +26,7 @@ function library(patch: Partial<Library> = {}): Library {
   return {
     schemaVersion: 0,
     package: 'pkg',
+    name: 'Pkg',
     repository: 'https://example.com/pkg',
     verified: { version: '1.2.3', vue: '3.6.0', date: '2026-11-10' },
     declared: null,
@@ -97,14 +98,32 @@ describe('tested cell', () => {
         interop: {
           status: 'partial',
           evidence: [
-            { level: 'tested', depth: 'D1', environment: 'vite build, Chrome 156', probe: null },
+            {
+              level: 'tested',
+              depth: 'D1',
+              environment: 'vite build, Chrome 156',
+              probe: null,
+              what: 'a mount',
+            },
             { level: 'issue', url: 'https://example.com/issue', state: 'open' },
-            { level: 'tested', depth: 'D2', environment: 'second place', probe: 'repros/pkg' },
+            {
+              level: 'tested',
+              depth: 'D2',
+              environment: 'second place',
+              probe: 'repros/pkg',
+              what: 'a matrix',
+            },
           ],
         },
         features: [
           feature('pkg/feature', 'broken', 'silent', [
-            { level: 'tested', depth: 'D3', environment: 'feature only', probe: null },
+            {
+              level: 'tested',
+              depth: 'D3',
+              environment: 'feature only',
+              probe: null,
+              what: 'a feature',
+            },
           ]),
         ],
       }),
