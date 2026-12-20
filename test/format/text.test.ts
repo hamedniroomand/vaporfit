@@ -7,7 +7,7 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 import { run } from '#cli/run.ts';
 import manifest from '#pkg' with { type: 'json' };
 import { captureIo } from '#test/capture.ts';
-import { newestDataDate } from '#test/pins.ts';
+import { hoistedVue, newestDataDate } from '#test/pins.ts';
 
 const readySentence =
   '"ready" means that vaporfit found no known problem. It does not test behavior.';
@@ -22,7 +22,7 @@ describe('text report header', () => {
     expect(pluginAt).toBeGreaterThanOrEqual(0);
     expect(headerAt).toBeGreaterThan(pluginAt);
     expect(text).toContain(
-      `vue 3.5.45\ncompiler ${manifest.dependencies['@vue/compiler-sfc']} from vaporfit\n`,
+      `vue ${hoistedVue()}\ncompiler ${manifest.dependencies['@vue/compiler-sfc']} from vaporfit\n`,
     );
     expect(text).toContain(`data ${newestDataDate()}`);
     expect(text).toContain('components 1');

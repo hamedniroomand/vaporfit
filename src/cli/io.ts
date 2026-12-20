@@ -12,10 +12,10 @@ export function processIo(): CliIo {
   return {
     color: process.stdout.isTTY === true && !noColor,
     cwd: process.cwd(),
-    stderr: text => {
+    stderr: (text): void => {
       process.stderr.write(text);
     },
-    stdout: text => {
+    stdout: (text): void => {
       process.stdout.write(text);
     },
   };

@@ -124,6 +124,9 @@ export default defineConfig({
         command: ['vpx scripts/docs-data.ts', 'vp run vaporfit-docs#build'],
         cache: false,
       },
+      // changelog-github reads GITHUB_TOKEN, which changesets/action passes to this command. A
+      // cached task or package.json script runs in a clean environment without it.
+      'changeset:version': { command: ['changeset version', 'vp fmt'], cache: false },
     },
   },
   test: {
