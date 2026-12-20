@@ -44,7 +44,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           branch="data-weekly-${GITHUB_RUN_ID}"
           git checkout -b "$branch"
-          git add data/libraries
+          git add data/libraries repros
           git commit -m "chore: update verified library versions"
           git push origin "$branch"
           gh pr create --title "Weekly data check" --body-file "${{ runner.temp }}/weekly/pr-body.md"

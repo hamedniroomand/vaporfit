@@ -61,6 +61,7 @@ describe('the reason of a probe that does not finish', () => {
       libraries: [{ file: 'libraries/example-lib.json', data: row }],
       npmLatest: { 'example-lib': '2.0.0' },
       vueTags: { latest: '3.5.25', rc: '3.6.0-rc.20' },
+      toolVue: '3.6.0-rc.20',
       probes: { 'repros/example-lib': { expected: 'breaks', observed: 'error', reason } },
       issueStates: {},
       date: '2026-12-20',

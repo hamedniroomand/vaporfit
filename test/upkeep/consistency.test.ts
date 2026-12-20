@@ -84,6 +84,16 @@ describe('probes named by the data', () => {
       'libraries/pinia.json: repros/pinia-store pins vue 3.6.0-rc.20, verified.vue is 3.6.0-rc.19',
     ]);
   });
+
+  it('fails when a probe pins another library version than verified.version', () => {
+    const copy = copyWith('libraries/pinia.json', value => {
+      (value.verified as Json).version = '4.2.0';
+    });
+
+    expect(probeProblems(readLibraries(copy), repoRoot)).toEqual([
+      'libraries/pinia.json: repros/pinia-store pins pinia 4.1.0, verified.version is 4.2.0',
+    ]);
+  });
 });
 
 describe('library names', () => {

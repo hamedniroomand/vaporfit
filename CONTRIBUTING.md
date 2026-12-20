@@ -36,6 +36,12 @@ The command does not change `data/`, `test/fixtures/` or the reports in `docs/4.
 2. Run `vp check` and `vp test`.
 3. Change `verified.vue` only in the rows that the probes verified.
 
+## The weekly data check
+
+Each Monday, `.github/workflows/weekly.yml` runs `scripts/weekly.ts`. For each row whose library has a newer version on npm, the script installs the probes of the row with that version and with the Vue version of the tool, and runs them in Chrome. When each probe gives its expected result, the row moves to the new version. The probe folders get the `package.json`, lockfile and README versions that the script tested. The changes go into a pull request named "Weekly data check".
+
+Everything else goes to the issue "The Vapor data is behind" for a person: a probe result that changed, a probe that did not finish, a row with no probe, an issue that closed, and a newer Vue version on npm. A new Vue version goes through `vp run bump-vue`, not through the weekly check.
+
 ## Work on the report page
 
 The page of `vaporfit ui` and `vaporfit report` is a Vue app in `ui/`. The CLI serves the build in `dist/ui`. Use two terminals.
@@ -102,7 +108,7 @@ vp test
 
 Evidence is a probe in `repros/`, a maintainer statement with a link, or an issue link. Only probes set `interop.status`: `works`, `partial`, and `broken` need probes in the same change. A statement or an issue keeps the row `unknown`. The rules are in "Interop status" in `data/README.md`.
 
-The data check computes the status from the evidence and fails when the file has another value. It also fails when a probe expects the wrong result for its place in the row, or pins another Vue version than `verified.vue`:
+The data check computes the status from the evidence and fails when the file has another value. It also fails when a probe expects the wrong result for its place in the row, or pins another library version than `verified.version` or another Vue version than `verified.vue`:
 
 ```sh
 vpx scripts/check-data.ts

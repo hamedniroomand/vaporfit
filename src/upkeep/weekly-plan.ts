@@ -1,5 +1,5 @@
 import type { Library } from '#data/types.ts';
-import { compareVersions, isNewerVersion, parseVersion } from '#semver.ts';
+import { compareVersions, isNewerVersion, isVue36OrLater } from '#semver.ts';
 
 import { testedProbePaths } from './probes.ts';
 
@@ -24,6 +24,8 @@ export interface WeeklyInput {
   libraries: WeeklyLibrary[];
   npmLatest: Record<string, string>;
   vueTags: VueTags;
+  /** The Vue version that the tool pins. The probes run with it, and verified.vue gets it. */
+  toolVue: string;
   probes: Record<string, ProbeRun>;
   issueStates: Record<string, string>;
   date: string;
@@ -35,7 +37,10 @@ export interface WeeklyPlan {
   description: string;
   personItems: string[];
   closeIssue: boolean;
-  vueInstalled: string | null;
+  /** A Vue tag on npm that is newer than the tool pin. `vp run bump-vue` moves to it. */
+  newerVue: string | null;
+  /** The probes of the rows that moved. Their repository copy gets the versions they tested. */
+  movedProbes: string[];
 }
 
 interface RowUpdate {
@@ -47,25 +52,17 @@ interface RowUpdate {
   updatedLine: string | null;
 }
 
-/** Vue version to install in a probe. Null means do not install Vue and do not write verified.vue. */
-export function vueVersionForProbe(tags: VueTags): string | null {
-  const candidates = [tags.rc, tags.latest].filter(version => isProbeVue(version));
-  let selected: string | null = null;
-  for (const candidate of candidates) {
-    if (selected === null || compareVersions(candidate, selected) === 1) selected = candidate;
+/**
+ * The newest Vue tag on npm when it is newer than the tool pin, else null. The weekly job does not
+ * test with it: a new Vue version goes through `vp run bump-vue`, which runs each probe.
+ */
+export function newerVue(tags: VueTags, toolVue: string): string | null {
+  let newest: string | null = null;
+  for (const tag of [tags.rc, tags.latest]) {
+    if (!isVue36OrLater(tag) || !isNewerVersion(tag, toolVue)) continue;
+    if (newest === null || compareVersions(tag, newest) === 1) newest = tag;
   }
-  return selected;
-}
-
-const probeVueFloor = '3.6.0-rc.14';
-
-function isProbeVue(version: string): boolean {
-  const parsed = parseVersion(version);
-  if (parsed === null) return false;
-  const [major, minor] = parsed.core;
-  if (major !== 3 || minor !== 6) return false;
-  const order = compareVersions(version, probeVueFloor);
-  return order !== null && order >= 0;
+  return newest;
 }
 
 function hasWorksStatus(library: Library): boolean {
@@ -146,18 +143,17 @@ function describe(options: {
   probeLines: readonly string[];
   closedLines: readonly string[];
   vueTags: VueTags;
-  vueInstalled: string | null;
+  toolVue: string;
   updated: readonly string[];
   extraLines: readonly string[];
 }): string {
-  const installed = options.vueInstalled ?? 'none';
   const blocks = [
     section('Probe results that differ from expected', options.probeLines),
     section('Closed issues', options.closedLines),
     section('Vue tags', [
       `latest: ${options.vueTags.latest}`,
       `rc: ${options.vueTags.rc}`,
-      `installed: ${installed}`,
+      `tested with: ${options.toolVue}`,
     ]),
     section('Updated rows', options.updated),
     section('Needs a person', options.extraLines),
@@ -190,7 +186,7 @@ function kept(draft: RowDraft, lines: RowLines): RowUpdate {
 /** The row moves to the new version. Its status does not change. */
 function applyVerified(
   draft: RowDraft,
-  verified: { version: string; date: string; vue: string | null },
+  verified: { version: string; date: string; vue: string },
   lines: RowLines,
 ): RowUpdate {
   const { data, entry } = draft;
@@ -198,7 +194,7 @@ function applyVerified(
   const previous = data.verified.version;
   data.verified.version = latest;
   data.verified.date = verified.date;
-  if (verified.vue !== null) data.verified.vue = verified.vue;
+  data.verified.vue = verified.vue;
   return {
     entry: { file: entry.file, data },
     changed: true,
@@ -209,11 +205,7 @@ function applyVerified(
   };
 }
 
-function updateRow(
-  entry: WeeklyLibrary,
-  input: WeeklyInput,
-  vueInstalled: string | null,
-): RowUpdate {
+function updateRow(entry: WeeklyLibrary, input: WeeklyInput): RowUpdate {
   const data = globalThis.structuredClone(entry.data);
   const draft: RowDraft = { data, entry };
   const closedLines = closedIssueLines(data, input.issueStates);
@@ -234,7 +226,7 @@ function updateRow(
     const note = `${data.package} ${data.verified.version} -> ${latest} does not inherit works`;
     return kept(draft, { closedLines, extraLines: [note], probeLines });
   }
-  const verified = { date: input.date, version: latest, vue: vueInstalled };
+  const verified = { date: input.date, version: latest, vue: input.toolVue };
   return applyVerified(draft, verified, { closedLines, probeLines });
 }
 
@@ -248,26 +240,32 @@ function unique(lines: readonly string[]): string[] {
 
 /** Plans the weekly data change. It does not install packages and it does not open a pull request. */
 export function planWeeklyUpdate(input: WeeklyInput): WeeklyPlan {
-  const vueInstalled = vueVersionForProbe(input.vueTags);
-  const rows = input.libraries.map(entry => updateRow(entry, input, vueInstalled));
+  const rows = input.libraries.map(entry => updateRow(entry, input));
+  const moved = rows.filter(row => row.changed);
+  const newer = newerVue(input.vueTags, input.toolVue);
+  const vueLines =
+    newer === null
+      ? []
+      : [`Vue ${newer} is on npm. The tool pins ${input.toolVue}. Run vp run bump-vue ${newer}.`];
   const probeLines = unique(rows.flatMap(row => row.probeLines));
   const closedLines = unique(rows.flatMap(row => row.closedLines));
-  const extraLines = unique(rows.flatMap(row => row.extraLines));
+  const extraLines = unique([...vueLines, ...rows.flatMap(row => row.extraLines)]);
   const updated = rows.flatMap(row => (row.updatedLine === null ? [] : [row.updatedLine]));
   const personItems = unique([...probeLines, ...closedLines, ...extraLines]);
   return {
     libraries: rows.map(row => row.entry),
-    changedFiles: rows.filter(row => row.changed).map(row => row.entry.file),
+    changedFiles: moved.map(row => row.entry.file),
     description: describe({
       probeLines,
       closedLines,
       vueTags: input.vueTags,
-      vueInstalled,
+      toolVue: input.toolVue,
       updated,
       extraLines,
     }),
     personItems,
     closeIssue: personItems.length === 0,
-    vueInstalled,
+    newerVue: newer,
+    movedProbes: unique(moved.flatMap(row => testedProbePaths(row.entry.data))),
   };
 }
