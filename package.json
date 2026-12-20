@@ -46,7 +46,6 @@
     "build": "vp pack && vp build --config ui/vite.config.ts",
     "bump-vue": "vpx ./scripts/bump-vue.ts",
     "changeset": "changeset",
-    "changeset:version": "changeset version && vp fmt",
     "repros": "vpx ./repros/check.mjs",
     "ui:watch": "vp build --config ui/vite.config.ts --watch",
     "prepare": "vp config"
