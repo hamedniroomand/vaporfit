@@ -7,6 +7,7 @@
 `app.cdnURL` is `./` and `experimental.payloadExtraction` is off, so the page has no absolute URLs and opens from any folder.
 
 `nuxt` 4.7.1 depends on `vue` `^3.5.46`, which does not include 3.6.0-rc versions. `pnpm-workspace.yaml` overrides `vue` with the `vue` pin of `package.json`.
+It also overrides `tar` with 8.1.10. `nuxt` installs `tar` 7.5.24 through `nitropack`, `@vercel/nft` and `@mapbox/node-pre-gyp`, and the advisories for `tar` 7 have a fix only in `tar` 8. The probe builds and passes with `tar` 8.1.10.
 
 ## Steps
 
