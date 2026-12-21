@@ -11,6 +11,7 @@ import {
 import type { Library } from '#data/types.ts';
 import { VaporfitError } from '#errors.ts';
 
+import { VUE_PACKAGES } from './bump-vue.ts';
 import { readLibraries } from './probes.ts';
 import type { LibraryFile } from './probes.ts';
 
@@ -55,16 +56,41 @@ function readExpected(file: string): Expected | null {
   return value === 'works' || value === 'breaks' ? value : null;
 }
 
-function readVuePin(file: string): string | null {
+/** The exact versions that a probe installs, by package name. */
+function readPins(file: string): Record<string, string> {
   const manifest = JSON.parse(readFileSync(file, 'utf8')) as {
     dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
   };
-  return manifest.dependencies?.vue ?? null;
+  return { ...manifest.devDependencies, ...manifest.dependencies };
 }
 
 /**
- * A probe must expect the result that the row gives it, and it must pin the Vue version of the
- * row. A missing probe folder is the job of assertProbeFolders.
+ * The probe must install the library version and the Vue version that the row names. Each package
+ * of the Vue repository that the probe pins has that Vue version too.
+ */
+function pinProblems(library: Library, probe: string, pins: Record<string, string>): string[] {
+  const problems: string[] = [];
+  const pinned = pins[library.package];
+  if (pinned !== library.verified.version) {
+    problems.push(
+      `${probe} pins ${library.package} ${pinned ?? 'none'}, verified.version is ${library.verified.version}`,
+    );
+  }
+  // `vue` is required. A package of the Vue repository that the probe pins has the same version.
+  for (const name of VUE_PACKAGES) {
+    const pin = pins[name];
+    if (pin === library.verified.vue || (pin === undefined && name !== 'vue')) continue;
+    problems.push(
+      `${probe} pins ${name} ${pin ?? 'none'}, verified.vue is ${library.verified.vue}`,
+    );
+  }
+  return problems;
+}
+
+/**
+ * A probe must expect the result that the row gives it, and it must pin the library version and
+ * the Vue version of the row. A missing probe folder is the job of assertProbeFolders.
  */
 export function probeProblems(rows: readonly LibraryFile[], repoRoot: string): string[] {
   const problems: string[] = [];
@@ -80,11 +106,8 @@ export function probeProblems(rows: readonly LibraryFile[], repoRoot: string): s
           `${row.file}: ${role.probe} expects ${expected ?? 'nothing'}, the row needs ${role.expected}`,
         );
       }
-      const vue = readVuePin(manifest);
-      if (vue !== row.library.verified.vue) {
-        problems.push(
-          `${row.file}: ${role.probe} pins vue ${vue ?? 'none'}, verified.vue is ${row.library.verified.vue}`,
-        );
+      for (const problem of pinProblems(row.library, role.probe, readPins(manifest))) {
+        problems.push(`${row.file}: ${problem}`);
       }
     }
   }

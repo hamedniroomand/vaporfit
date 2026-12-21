@@ -4,14 +4,22 @@
   "name": "Motion for Vue",
   "repository": "https://github.com/motiondivision/motion-vue",
   "verified": {
-    "version": "2.11.1",
-    "vue": "3.6.0-rc.14",
-    "date": "2026-11-10"
+    "version": "2.15.0",
+    "vue": "3.6.0-rc.20",
+    "date": "2026-12-21"
   },
   "declared": null,
   "interop": {
     "status": "unknown",
-    "evidence": []
+    "evidence": [
+      {
+        "level": "tested",
+        "depth": "D1",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/motion-v-animate",
+        "what": "motion.div with animate: a click changes the opacity"
+      }
+    ]
   },
   "features": []
 }

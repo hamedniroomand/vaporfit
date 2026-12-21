@@ -11,6 +11,7 @@ import {
   replaceReadmeVersion,
   replaceReportVersion,
   TOOL_PACKAGES,
+  VUE_PACKAGES,
 } from '#upkeep/bump-vue.ts';
 
 const from = '3.6.0-rc.14';
@@ -74,6 +75,13 @@ describe('replacePins', () => {
     expect(replacePins(text, ['vue'], from, to)).toBe(text);
   });
 
+  it('changes the Vue packages of a probe and keeps other @vue packages', () => {
+    const text = `{ "vue": "${from}", "@vue/server-renderer": "${from}", "@vue/test-utils": "2.6.0" }`;
+    expect(replacePins(text, VUE_PACKAGES, from, to)).toBe(
+      `{ "vue": "${to}", "@vue/server-renderer": "${to}", "@vue/test-utils": "2.6.0" }`,
+    );
+  });
+
   it('reads the dots of a version as text, not as a regex wildcard', () => {
     const text = '{ "vue": "3x6x0-rc.14" }';
     expect(replacePins(text, ['vue'], from, to)).toBe(text);
@@ -85,6 +93,13 @@ describe('replaceReadmeVersion', () => {
     const text = `- \`vue\` ${from}\n- \`vue-router\` ${from}\nVue ${from} is in the text.\n`;
     expect(replaceReadmeVersion(text, from, to)).toBe(
       `- \`vue\` ${to}\n- \`vue-router\` ${from}\nVue ${from} is in the text.\n`,
+    );
+  });
+
+  it('changes the lines of the other Vue packages', () => {
+    const text = `- \`@vue/server-renderer\` ${from}\n- \`@vue/test-utils\` 2.6.0\n`;
+    expect(replaceReadmeVersion(text, from, to)).toBe(
+      `- \`@vue/server-renderer\` ${to}\n- \`@vue/test-utils\` 2.6.0\n`,
     );
   });
 });

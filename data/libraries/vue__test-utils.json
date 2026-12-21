@@ -4,14 +4,45 @@
   "name": "Vue Test Utils",
   "repository": "https://github.com/vuejs/test-utils",
   "verified": {
-    "version": "2.5.1",
-    "vue": "3.6.0-rc.14",
-    "date": "2026-11-10"
+    "version": "2.6.0",
+    "vue": "3.6.0-rc.20",
+    "date": "2026-12-21"
   },
   "declared": null,
   "interop": {
-    "status": "unknown",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "level": "tested",
+        "depth": "D1",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/vue-test-utils-vapor-child",
+        "what": "mount() of a VDOM parent with a Vapor child: trigger() and text() on the child"
+      }
+    ]
   },
-  "features": []
+  "features": [
+    {
+      "id": "vue-test-utils/mount-vapor",
+      "match": {
+        "kind": "import",
+        "names": ["mount"],
+        "from": "@vue/test-utils"
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "mount() throws when the mounted component is a Vapor component. Mount a VDOM component that renders it",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/vue-test-utils-mount",
+          "what": "mount() of a Vapor component throws a TypeError"
+        }
+      ],
+      "fixedIn": null
+    }
+  ],
+  "notes": "vaporfit reports findings in .vue files only. It does not report mount() in a test file."
 }
