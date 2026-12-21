@@ -1,6 +1,7 @@
 name: Library request
 description: Ask for a library that is not in the compatibility table, or for a new test of one that is.
 title: 'Library request: [package]'
+labels: [data]
 body:
   - type: markdown
     attributes:
