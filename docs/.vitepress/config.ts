@@ -180,6 +180,10 @@ export default defineConfig({
   markdown: {
     config(md) {
       md.use(copyOrDownloadAsMarkdownButtons);
+      // A table is in a frame. The table scrolls on a narrow screen, and the frame keeps its crop
+      // marks outside the scroll area.
+      md.renderer.rules.table_open = () => '<div class="vf-table"><table>\n';
+      md.renderer.rules.table_close = () => '</table></div>\n';
       // The section, the title and the description of a page go into one header block.
       md.core.ruler.push('vf-head', state => {
         const tokens = state.tokens;
