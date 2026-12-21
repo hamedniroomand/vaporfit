@@ -79,6 +79,7 @@ The data check also reads each probe that a row names:
 - A probe of a feature that breaks expects `breaks`.
 - A probe of a feature that works or is fixed expects `works`.
 - Each probe pins the library version in `verified.version` and the Vue version in `verified.vue`. The probe then installs what the row names.
+- A probe can pin another package of the Vue repository, for example `@vue/server-renderer` for `@vue/test-utils`. That pin is the version in `verified.vue` too. `vp run bump-vue` changes these pins with the `vue` pin.
 
 ### Maintainer statement
 

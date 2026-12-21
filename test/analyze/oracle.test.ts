@@ -48,6 +48,9 @@ const ready = [
   'repros/reka-ui-dialog',
   'repros/primevue-button',
   'repros/element-plus-components',
+  'repros/ant-design-vue-button',
+  'repros/headlessui-vue-disclosure',
+  'repros/vee-validate-form',
   ...asChildFixed,
 ];
 
