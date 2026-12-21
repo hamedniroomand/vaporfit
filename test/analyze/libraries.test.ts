@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -10,6 +10,9 @@ import { analyze, getComponent } from '#index.ts';
 import { described, must } from './assert.ts';
 
 const fixtures = path.join(import.meta.dirname, '../fixtures');
+const elementPlus = JSON.parse(
+  readFileSync(path.join(import.meta.dirname, '../../data/libraries/element-plus.json'), 'utf8'),
+) as Library;
 
 function demoData(status: Status, label: Status | null): CompatData {
   const features: Feature[] = [
@@ -65,7 +68,11 @@ describe('library features', () => {
     );
     expect(loading.message).toBe('v-loading is an object directive. Vapor skips it');
     expect(loading.chain).toEqual(['src/Loading.vue', 'element-plus']);
-    expect(loading.package).toEqual({ name: 'element-plus', verified: '2.14.8', version: null });
+    expect(loading.package).toEqual({
+      name: 'element-plus',
+      verified: elementPlus.verified.version,
+      version: null,
+    });
     expect(
       getComponent(rules, 'src/Alias.vue')?.findings.some(
         item => item.rule === 'primevue/v-tooltip',

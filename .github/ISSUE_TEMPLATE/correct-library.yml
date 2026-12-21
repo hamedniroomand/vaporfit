@@ -1,6 +1,7 @@
 name: Correct the row of my library
 description: Correct one library row in the vaporfit table.
 title: 'Correct the row of [package]'
+labels: [data]
 body:
   - type: markdown
     attributes:

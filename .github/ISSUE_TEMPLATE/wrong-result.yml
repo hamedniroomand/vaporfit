@@ -36,6 +36,6 @@ body:
     id: versions
     attributes:
       label: vaporfit, Vue and library versions
-      placeholder: vaporfit 0.1.0, vue 3.6.0-rc.14, reka-ui 2.11.0
+      placeholder: vaporfit 0.2.0, vue 3.6.0-rc.20, reka-ui 2.11.0
     validations:
       required: true
