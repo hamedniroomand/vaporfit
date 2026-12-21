@@ -78,7 +78,7 @@ The data check also reads each probe that a row names:
 - A probe in `interop.evidence` expects `works`.
 - A probe of a feature that breaks expects `breaks`.
 - A probe of a feature that works or is fixed expects `works`.
-- Each probe pins the Vue version in `verified.vue`.
+- Each probe pins the library version in `verified.version` and the Vue version in `verified.vue`. The probe then installs what the row names.
 
 ### Maintainer statement
 

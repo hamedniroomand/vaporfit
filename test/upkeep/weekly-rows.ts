@@ -4,6 +4,8 @@ import { planWeeklyUpdate } from '#upkeep/weekly-plan.ts';
 
 export const date = '2026-11-10';
 export const vueTags = { latest: '3.5.25', rc: '3.6.0-rc.15' };
+/** The Vue version that the tool pins in these tests. npm has no newer tag. */
+export const toolVue = '3.6.0-rc.15';
 
 function tested(probe: string | null): Library['interop']['evidence'] {
   return [
@@ -71,6 +73,7 @@ export function update(
     libraries: [{ file: `libraries/${data.package}.json`, data }],
     npmLatest: { [data.package]: '2.0.0' },
     vueTags,
+    toolVue,
     probes: {},
     issueStates: {},
     date,
