@@ -37,17 +37,21 @@ jobs:
       - name: Open the pull request
         if: steps.plan.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          # GitHub starts no workflows for a pull request that github.token opens, so the required
+          # checks would not run. RELEASE_PR_TOKEN is the token of changesets.yml. Without it, close
+          # and reopen the pull request to start its checks.
+          GH_TOKEN: ${{ secrets.RELEASE_PR_TOKEN || github.token }}
+          DATE: ${{ steps.plan.outputs.date }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           branch="data-weekly-${GITHUB_RUN_ID}"
           git checkout -b "$branch"
-          git add data/libraries repros
-          git commit -m "chore: update verified library versions"
+          git add data/libraries repros .changeset
+          git commit -m "chore(data): update verified library versions"
           git push origin "$branch"
-          gh pr create --title "Weekly data check" --body-file "${{ runner.temp }}/weekly/pr-body.md"
+          gh pr create --title "chore(data): weekly data check $DATE" --body-file "${{ runner.temp }}/weekly/pr-body.md"
       - name: Open, update or close the issue
         if: steps.plan.outcome == 'success'
         env:

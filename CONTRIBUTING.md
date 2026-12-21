@@ -121,9 +121,11 @@ The command does not change `data/`, `test/fixtures/` or the reports in `docs/4.
 
 ## The weekly data check
 
-Each Monday, `.github/workflows/weekly.yml` runs `scripts/weekly.ts`. For each row whose library has a newer version on npm, the script installs the probes of the row with that version and with the Vue version of the tool, and runs them in Chrome. When each probe gives its expected result, the row moves to the new version. The probe folders get the `package.json`, lockfile and README versions that the script tested. The changes go into a pull request named "Weekly data check".
+Each Monday, `.github/workflows/weekly.yml` runs `scripts/weekly.ts`. For each row whose library has a newer version on npm, the script installs the probes of the row with that version and with the Vue version of the tool, and runs them in Chrome. When each probe gives its expected result, the row moves to the new version. The probe folders get the `package.json`, lockfile and README versions that the script tested. The changes go into a pull request named "chore(data): weekly data check" with the date. The pull request has a changeset that names each row that moved, because `data/` is part of the npm package.
 
 Everything else goes to the issue "The Vapor data is behind" for a person: a probe result that changed, a probe that did not finish, a row with no probe, an issue that closed, and a newer Vue version on npm. A new Vue version goes through `vp run bump-vue`, not through the weekly check.
+
+The workflow opens this pull request with the Actions secret `RELEASE_PR_TOKEN`, the token that `.github/workflows/changesets.yml` uses for the release pull request. The token is a fine-grained token for this repository, with read and write access to contents and pull requests. GitHub starts no workflows for a pull request that the default `github.token` opens, so without the secret the required checks do not run on these two pull requests. Then close and reopen the pull request to start them.
 
 ## Work on the report page
 
