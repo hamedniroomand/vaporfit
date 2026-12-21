@@ -16,7 +16,7 @@ import { loadData } from '#data/load.ts';
 import { interopLabel, librarySlug } from '#data/status.ts';
 import { TOOL_VUE } from '#data/tool-vue.ts';
 import type { Library } from '#data/types.ts';
-import { writeDocsData } from '#site/docs.ts';
+import { probeCount, writeDocsData } from '#site/docs.ts';
 import type { LibraryTable } from '#site/library-table.ts';
 
 const root = path.join(import.meta.dirname, '../..');
@@ -37,7 +37,7 @@ beforeAll(() => {
   writeFileSync(path.join(docs, 'libraries/removed-library.md'), '# old\n');
   mkdirSync(path.join(docs, 'public/badges'), { recursive: true });
   writeFileSync(path.join(docs, 'public/badges/removed-library.svg'), '<svg/>\n');
-  writeDocsData({ data, docs }, '2026-12-20');
+  writeDocsData({ data, docs, repros: path.join(root, 'repros') }, '2026-12-20');
 });
 
 function evidenceTexts(library: Library): string[] {
@@ -135,5 +135,28 @@ describe('writeDocsData badges', () => {
       );
     });
     expect(missing).toEqual([]);
+  });
+});
+
+describe('writeDocsData counts', () => {
+  it('counts the folders of repros that have a probe.mjs', () => {
+    const repros = mkdtempSync(path.join(tmpdir(), 'vaporfit-repros-'));
+    for (const name of ['a-probe', 'b-probe', 'no-probe']) mkdirSync(path.join(repros, name));
+    writeFileSync(path.join(repros, 'a-probe/probe.mjs'), '');
+    writeFileSync(path.join(repros, 'b-probe/probe.mjs'), '');
+    writeFileSync(path.join(repros, 'no-probe/package.json'), '{}');
+    writeFileSync(path.join(repros, 'check.mjs'), '');
+    expect(probeCount(repros)).toBe(2);
+  });
+
+  it('writes the numbers of libraries and probes that the why page includes', () => {
+    const read = (name: string): string =>
+      readFileSync(path.join(docs, '.vitepress/data', name), 'utf8');
+    expect(read('library-count.md')).toBe(String(libraries.length));
+    expect(read('probe-count.md')).toBe(String(probeCount(path.join(root, 'repros'))));
+    const why = readFileSync(path.join(root, 'docs/1.guide/0.why.md'), 'utf8');
+    expect(why).toContain('has <!--@include: ../.vitepress/data/library-count.md--> Vue libraries');
+    expect(why).toContain('has <!--@include: ../.vitepress/data/probe-count.md--> probes');
+    expect(why).not.toMatch(/\b\d+ (?:Vue )?(?:libraries|probes)\b/u);
   });
 });
