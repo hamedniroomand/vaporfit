@@ -10,6 +10,7 @@ import {
   replacePins,
   replaceReadmeVersion,
   replaceReportVersion,
+  SAMPLE_REPORT,
   TOOL_PACKAGES,
 } from '#upkeep/bump-vue.ts';
 
@@ -43,7 +44,8 @@ function repo(): string {
     'pnpm-workspace.yaml',
     `packages:\n  - .\nminimumReleaseAgeExclude:\n  - vite-plus@1.6.0\n  - '@vue/shared@${from}'\n`,
   );
-  write(root, 'README.md', `\`\`\`text\nvaporfit 0.0.0\nvue ${from}\ndata 2026-11-10\n\`\`\`\n`);
+  write(root, SAMPLE_REPORT, `\`\`\`text\nvaporfit 0.0.0\nvue ${from}\ndata 2026-11-10\n\`\`\`\n`);
+  write(root, 'README.md', `\`\`\`text\nvue ${from}\n\`\`\`\n`);
   write(root, 'repros/a-case/package.json', probeManifest(from));
   write(
     root,
@@ -123,7 +125,7 @@ describe('bumpFiles', () => {
     expect(plan.changed).toEqual([
       'package.json',
       'pnpm-workspace.yaml',
-      'README.md',
+      SAMPLE_REPORT,
       'repros/a-case/package.json',
       'repros/a-case/README.md',
       'repros/a-case/pnpm-workspace.yaml',
@@ -132,7 +134,8 @@ describe('bumpFiles', () => {
     expect(read(root, 'pnpm-workspace.yaml')).toBe(
       'packages:\n  - .\nminimumReleaseAgeExclude:\n  - vite-plus@1.6.0\n',
     );
-    expect(read(root, 'README.md')).toContain(`\nvue ${to}\ndata 2026-11-10\n`);
+    expect(read(root, SAMPLE_REPORT)).toContain(`\nvue ${to}\ndata 2026-11-10\n`);
+    expect(read(root, 'README.md')).toContain(`\nvue ${from}\n`);
     expect(read(root, 'repros/a-case/package.json')).toBe(probeManifest(to));
     expect(read(root, 'repros/a-case/README.md')).toContain(`- \`vue\` ${to}\n`);
     expect(read(root, 'repros/a-case/pnpm-workspace.yaml')).toBe('');

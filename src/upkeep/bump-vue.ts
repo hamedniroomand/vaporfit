@@ -53,7 +53,10 @@ export function replaceReadmeVersion(text: string, from: string, to: string): st
   );
 }
 
-/** Changes the `vue` line of a sample report, for example in the README. */
+/** The docs page with the sample report of a probe. Its `vue` line follows the tool pin. */
+export const SAMPLE_REPORT = 'docs/1.guide/1.verdicts.md';
+
+/** Changes the `vue` line of a sample report, for example in `SAMPLE_REPORT`. */
 export function replaceReportVersion(text: string, from: string, to: string): string {
   return text.replaceAll(new RegExp(`^vue ${escapeRegExp(from)}$`, 'gmu'), `vue ${to}`);
 }
@@ -134,7 +137,7 @@ function checkTarget(from: string, to: string): void {
 
 /**
  * Changes the Vue version in the tool pins, in each probe pin, in each probe README, and in the
- * sample report of the README. That sample is the report of a probe.
+ * sample report of the docs (`SAMPLE_REPORT`). That sample is the report of a probe.
  * It does not change data/, the test fixtures or the upstream reports.
  * It does not install packages.
  */
@@ -148,7 +151,7 @@ export function bumpFiles(repoRoot: string, to: string): BumpPlan {
 
   editFile(repoRoot, 'package.json', text => replacePins(text, TOOL_PACKAGES, from, to), changed);
   editFile(repoRoot, 'pnpm-workspace.yaml', prune, changed);
-  editFile(repoRoot, 'README.md', text => replaceReportVersion(text, from, to), changed);
+  editFile(repoRoot, SAMPLE_REPORT, text => replaceReportVersion(text, from, to), changed);
 
   for (const probe of probeFolders(repoRoot)) {
     const pin = dependencyOf(readJson(path.join(repoRoot, probe, 'package.json')), 'vue');
