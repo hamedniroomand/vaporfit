@@ -84,6 +84,37 @@ for (const project of ready) {
   });
 }
 
+// Each rule probe shows the failure of its rule in Chrome. The rule has no field for its probe, so
+// this list ties them: the tool reports the rule for the Vapor component of the probe.
+const ruleProbes: { project: string; rule: string; level: Finding['level'] }[] = [
+  { project: 'repros/vue-component-ref', rule: 'vapor/component-ref-instance', level: 'error' },
+  {
+    project: 'repros/vue-get-current-instance',
+    rule: 'vapor/get-current-instance',
+    level: 'unknown',
+  },
+  { project: 'repros/vue-slot-dry-run', rule: 'vapor/slot-dry-run', level: 'unknown' },
+  { project: 'repros/vue-v-memo', rule: 'vapor/v-memo', level: 'note' },
+  { project: 'repros/vue-vnode-hook', rule: 'vapor/vnode-hook', level: 'error' },
+];
+
+for (const item of ruleProbes) {
+  it(`${item.project} gets ${item.rule}`, () => {
+    const report = analyze(path.join(repoRoot, item.project));
+    const component = getComponent(report, 'src/VaporCase.vue');
+    const levels = component?.findings
+      .filter(finding => finding.rule === item.rule)
+      .map(finding => finding.level);
+    expect(levels).toContain(item.level);
+    expect(report.project.compiler.version).toBe(vuePin(path.join(repoRoot, item.project)));
+  });
+}
+
+it('repros/vue-missing-interop-plugin gets vapor/missing-interop-plugin', () => {
+  const report = analyze(path.join(repoRoot, 'repros/vue-missing-interop-plugin'));
+  expect(report.project.interopPlugin).toMatchObject({ level: 'error', state: 'not-installed' });
+});
+
 function tokenAt(project: string, finding: Finding | undefined, length: number): string {
   if (finding === undefined) return '';
   const source = readFileSync(path.join(repoRoot, project, 'src/VaporCase.vue'), 'utf8');
