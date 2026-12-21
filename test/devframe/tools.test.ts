@@ -39,7 +39,7 @@ function hostFor(root: string): Parameters<typeof createHostContext>[0] {
     cwd: root,
     host: {
       getStorageDir: () => root,
-      mountStatic: () => {
+      mountStatic: (): void => {
         state.mounted = true;
       },
       resolveOrigin: () => 'mcp://vaporfit',
