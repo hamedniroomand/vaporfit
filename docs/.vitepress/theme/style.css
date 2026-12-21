@@ -345,6 +345,19 @@ html[data-vf-hero] .VPNavBarSearchButton {
   border-color: var(--warning-border);
 }
 
+/* The labels of a library: partial is amber, and unknown is gray, as in the library table. */
+.vp-doc .vf-partial {
+  color: var(--warning);
+  background: var(--warning-tint);
+  border-color: var(--warning-border);
+}
+
+.vf-library .vp-doc .vf-unknown {
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border-color: var(--border);
+}
+
 .vp-doc table {
   font-size: 0.875rem;
 }

@@ -1,8 +1,8 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig, type HeadConfig } from 'vitepress';
+import { defineConfig, type HeadConfig, type PageData } from 'vitepress';
 import llmstxt, { copyOrDownloadAsMarkdownButtons } from 'vitepress-plugin-llms';
 
 const SITE = 'https://vaporfit.kitdev.space';
@@ -11,11 +11,17 @@ const TAGLINE = 'See what will silently break';
 const DESCRIPTION = 'Before you add vapor to a Vue component, see what will silently break.';
 const REPOSITORY = 'https://github.com/hamedniroomand/vaporfit';
 const DOCS = path.resolve(import.meta.dirname, '..');
-const VERDICTS = new Set(['ready', 'blocked', 'unknown']);
+// The verdicts of a component and the labels of a library.
+const VERDICTS = new Set(['ready', 'partial', 'blocked', 'unknown']);
+
+// Pages that are the index of a folder of generated pages. GitHub Pages cannot serve a page
+// `libraries.html` and a folder `libraries/` at one address, so the page is `libraries/index.md`.
+const FOLDER_INDEXES = new Set(['libraries.md']);
 
 // `1.guide/2.ui.md` gives `guide/ui.md`. The number sets the order in the sidebar only.
 function route(file: string): string {
-  return file.replace(/(^|\/)\d+\./g, '$1');
+  const name = file.replace(/(^|\/)\d+\./g, '$1');
+  return FOLDER_INDEXES.has(name) ? name.replace(/\.md$/, '/index.md') : name;
 }
 
 // The address of a page file. The home page and each section index end with a slash.
@@ -30,7 +36,7 @@ interface Item {
 
 // The sidebar title is `navigation.title` of the frontmatter, or the first heading.
 function title(source: string): string {
-  const short = /^navigation:\n\s+title:\s*'?(.+?)'?\s*$/m.exec(source)?.[1];
+  const short = /^navigation:\n\s+title:\s*['"]?(.+?)['"]?\s*$/m.exec(source)?.[1];
   return (short ?? /^# (.+)$/m.exec(source)?.[1] ?? '').replaceAll('`', '');
 }
 
@@ -48,6 +54,15 @@ function items(directory: string): Item[] {
 }
 
 const guide = items('1.guide');
+// scripts/docs-data.ts writes one page for each file in data/libraries.
+const libraryPages = existsSync(path.join(DOCS, 'libraries'))
+  ? items('libraries').toSorted((left, right) =>
+      // A scope sign does not count, as in the library table: @vueuse/core sorts under v.
+      left.text.replace(/^@/, '').localeCompare(right.text.replace(/^@/, ''), 'en', {
+        sensitivity: 'base',
+      }),
+    )
+  : [];
 const upstream = items('4.upstream').map(item =>
   item.link === '/upstream/' ? { ...item, text: 'Overview' } : item,
 );
@@ -57,14 +72,33 @@ const sidebar = [
   {
     text: 'Reference',
     items: [
-      { text: 'Libraries', link: '/libraries' },
+      { text: 'Libraries', link: '/libraries/', collapsed: true, items: libraryPages },
       { text: 'Rules', link: '/rules' },
     ],
   },
   { text: 'Upstream reports', collapsed: false, items: upstream },
 ];
 
-const sections: Record<string, string> = { guide: 'Guide', upstream: 'Upstream reports' };
+const sections: Record<string, string> = {
+  guide: 'Guide',
+  libraries: 'Libraries',
+  upstream: 'Upstream reports',
+};
+
+// The address of the index page of a section.
+function sectionIndex(section: string): string {
+  return `/${section}/`;
+}
+
+// A library page opens its file in data/libraries. Any other page opens its Markdown file.
+// VitePress sends the source of this function to the browser, so it names no outside value.
+function editUrl(page: PageData): string {
+  const repository = 'https://github.com/hamedniroomand/vaporfit';
+  const dataFile: unknown = page.frontmatter.dataFile;
+  return typeof dataFile === 'string'
+    ? `${repository}/edit/main/data/libraries/${dataFile}`
+    : `${repository}/edit/main/docs/${page.filePath}`;
+}
 
 function jsonLd(data: object): HeadConfig {
   return [
@@ -77,8 +111,8 @@ function jsonLd(data: object): HeadConfig {
 function breadcrumbs(address: string, pageTitle: string): object {
   const section = address.split('/')[1] ?? '';
   const trail = [{ name: NAME, item: `${SITE}/` }];
-  if (sections[section] !== undefined && address !== `/${section}/`) {
-    trail.push({ name: sections[section], item: `${SITE}/${section}/` });
+  if (sections[section] !== undefined && address !== sectionIndex(section)) {
+    trail.push({ name: sections[section], item: SITE + sectionIndex(section) });
   }
   trail.push({ name: pageTitle, item: SITE + address });
   return {
@@ -129,7 +163,7 @@ export default defineConfig({
     if (page.isNotFound) return;
     const isHome = page.relativePath === 'index.md';
     const address = link(page.relativePath);
-    const pageTitle = isHome ? `${NAME} - ${TAGLINE}` : `${page.title} | ${NAME}`;
+    const pageTitle = isHome ? page.title : `${page.title} | ${NAME}`;
     const description = String(page.frontmatter.description ?? DESCRIPTION).replaceAll('`', '');
     page.description = description;
     page.frontmatter.head ??= [];
@@ -159,12 +193,14 @@ export default defineConfig({
             : '';
         const end = new state.Token('html_block', '', 0);
         end.content = `${lead}</header>\n`;
-        const section = sections[route(String(state.env.relativePath)).split('/')[0] ?? ''];
-        const isIndex = String(state.env.relativePath).endsWith('index.md');
+        const folder = route(String(state.env.relativePath)).split('/');
+        const name = folder.length > 1 ? (folder[0] ?? '') : '';
+        const section = sections[name];
+        const isIndex = route(String(state.env.relativePath)).endsWith('index.md');
         const crumb =
           section === undefined || isIndex
             ? ''
-            : `<p class="vf-crumb"><a href="${link(`${String(state.env.relativePath).split('/')[0]}/index.md`)}">${section}</a></p>`;
+            : `<p class="vf-crumb"><a href="${sectionIndex(name)}">${section}</a></p>`;
         const start = new state.Token('html_block', '', 0);
         start.content = `<header class="vf-head">${crumb}\n`;
         tokens.splice(close + 1, 0, end);
@@ -197,13 +233,13 @@ export default defineConfig({
     logo: '/icon.svg',
     nav: [
       { text: 'Guide', link: '/guide/', activeMatch: '^/guide/' },
-      { text: 'Libraries', link: '/libraries' },
+      { text: 'Libraries', link: '/libraries/', activeMatch: '^/libraries/' },
       { text: 'Rules', link: '/rules' },
       { text: 'Upstream reports', link: '/upstream/', activeMatch: '^/upstream/' },
     ],
     sidebar: {
       '/guide/': sidebar,
-      '/libraries': sidebar,
+      '/libraries/': sidebar,
       '/rules': sidebar,
       '/upstream/': sidebar,
     },
@@ -211,7 +247,7 @@ export default defineConfig({
     search: { provider: 'local' },
     socialLinks: [{ icon: 'github', link: REPOSITORY }],
     editLink: {
-      pattern: `${REPOSITORY}/edit/main/docs/:path`,
+      pattern: editUrl,
       text: 'Edit this page on GitHub',
     },
     footer: {
