@@ -6,7 +6,7 @@ import type { Library } from '#data/types.ts';
 import { interopText, pureText } from './label.ts';
 import { inline } from './library-text.ts';
 
-/** One row of the library table on the home page and on `/libraries`. */
+/** One row of the library table on the home page and on `/libraries/`. */
 export interface TableRow {
   slug: string;
   name: string;

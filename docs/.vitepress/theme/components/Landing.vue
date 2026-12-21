@@ -34,7 +34,7 @@
     {
       icon: Library,
       title: 'Knows the libraries',
-      text: 'The <a href="/libraries">library table</a> has the verified version, the tests and the known broken features of each library.',
+      text: 'The <a href="/libraries/">library table</a> has the verified version, the tests and the known broken features of each library.',
     },
     {
       icon: FlaskConical,
@@ -60,7 +60,7 @@
 
   const PAGES = [
     { to: '/guide/', title: 'Get started', text: 'The commands, the options and the exit codes.' },
-    { to: '/libraries', title: 'Libraries', text: 'The known broken features of each library.' },
+    { to: '/libraries/', title: 'Libraries', text: 'The known broken features of each library.' },
     { to: '/rules', title: 'Rules', text: 'Each rule, with the failure type and the sources.' },
     {
       to: '/upstream/',

@@ -14,9 +14,14 @@ const DOCS = path.resolve(import.meta.dirname, '..');
 // The verdicts of a component and the labels of a library.
 const VERDICTS = new Set(['ready', 'partial', 'blocked', 'unknown']);
 
+// Pages that are the index of a folder of generated pages. GitHub Pages cannot serve a page
+// `libraries.html` and a folder `libraries/` at one address, so the page is `libraries/index.md`.
+const FOLDER_INDEXES = new Set(['libraries.md']);
+
 // `1.guide/2.ui.md` gives `guide/ui.md`. The number sets the order in the sidebar only.
 function route(file: string): string {
-  return file.replace(/(^|\/)\d+\./g, '$1');
+  const name = file.replace(/(^|\/)\d+\./g, '$1');
+  return FOLDER_INDEXES.has(name) ? name.replace(/\.md$/, '/index.md') : name;
 }
 
 // The address of a page file. The home page and each section index end with a slash.
@@ -67,7 +72,7 @@ const sidebar = [
   {
     text: 'Reference',
     items: [
-      { text: 'Libraries', link: '/libraries', collapsed: true, items: libraryPages },
+      { text: 'Libraries', link: '/libraries/', collapsed: true, items: libraryPages },
       { text: 'Rules', link: '/rules' },
     ],
   },
@@ -80,9 +85,9 @@ const sections: Record<string, string> = {
   upstream: 'Upstream reports',
 };
 
-// The address of the index page of a section. The library index has no slash at the end.
+// The address of the index page of a section.
 function sectionIndex(section: string): string {
-  return section === 'libraries' ? '/libraries' : `/${section}/`;
+  return `/${section}/`;
 }
 
 // A library page opens its file in data/libraries. Any other page opens its Markdown file.
@@ -191,7 +196,7 @@ export default defineConfig({
         const folder = route(String(state.env.relativePath)).split('/');
         const name = folder.length > 1 ? (folder[0] ?? '') : '';
         const section = sections[name];
-        const isIndex = String(state.env.relativePath).endsWith('index.md');
+        const isIndex = route(String(state.env.relativePath)).endsWith('index.md');
         const crumb =
           section === undefined || isIndex
             ? ''
@@ -228,13 +233,12 @@ export default defineConfig({
     logo: '/icon.svg',
     nav: [
       { text: 'Guide', link: '/guide/', activeMatch: '^/guide/' },
-      { text: 'Libraries', link: '/libraries', activeMatch: '^/libraries' },
+      { text: 'Libraries', link: '/libraries/', activeMatch: '^/libraries/' },
       { text: 'Rules', link: '/rules' },
       { text: 'Upstream reports', link: '/upstream/', activeMatch: '^/upstream/' },
     ],
     sidebar: {
       '/guide/': sidebar,
-      '/libraries': sidebar,
       '/libraries/': sidebar,
       '/rules': sidebar,
       '/upstream/': sidebar,

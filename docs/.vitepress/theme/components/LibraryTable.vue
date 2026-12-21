@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  // The library table of the home page and of /libraries. scripts/docs-data.ts writes the rows
+  // The library table of the home page and of /libraries/. scripts/docs-data.ts writes the rows
   // from data/libraries. The page has the full table without JavaScript. The filter and the
   // sort work in the browser.
   import { computed, ref } from 'vue';
@@ -196,7 +196,7 @@
     <p class="note">
       {{ table.rows.length }} libraries. Labels for Vue {{ table.toolVue }}, from the probes in the
       repository. Unproven means <code>unknown</code>.
-      <a href="/libraries#how-the-labels-work">How the labels work</a>
+      <a href="/libraries/#how-the-labels-work">How the labels work</a>
     </p>
   </div>
 </template>

@@ -54,7 +54,7 @@ function statusSection(input: PageInput): string[] {
     '',
     ...labelBlock('Interop mode', interopText(library, toolVue)),
     ...labelBlock('Pure mode', pureText(library)),
-    `Interop mode is an app made with \`createApp()\` that installs \`vaporInteropPlugin\`. Pure mode is an app made with \`createVaporApp()\`, with no VDOM runtime. The labels are for Vue ${inline(toolVue)}. [How the labels work](/libraries#how-the-labels-work)`,
+    `Interop mode is an app made with \`createApp()\` that installs \`vaporInteropPlugin\`. Pure mode is an app made with \`createVaporApp()\`, with no VDOM runtime. The labels are for Vue ${inline(toolVue)}. [How the labels work](/libraries/#how-the-labels-work)`,
     '',
   ];
 }
