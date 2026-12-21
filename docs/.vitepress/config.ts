@@ -14,9 +14,10 @@ const DOCS = path.resolve(import.meta.dirname, '..');
 // The verdicts of a component and the labels of a library.
 const VERDICTS = new Set(['ready', 'partial', 'blocked', 'unknown']);
 
-// Pages that are the index of a folder of generated pages. GitHub Pages cannot serve a page
-// `libraries.html` and a folder `libraries/` at one address, so the page is `libraries/index.md`.
-const FOLDER_INDEXES = new Set(['libraries.md']);
+// Pages that are the index of a folder of generated files: the library pages and the badges.
+// GitHub Pages cannot serve a page `libraries.html` and a folder `libraries/` at one address, so
+// the page is `libraries/index.md`.
+const FOLDER_INDEXES = new Set(['libraries.md', 'badges.md']);
 
 // `1.guide/2.ui.md` gives `guide/ui.md`. The number sets the order in the sidebar only.
 function route(file: string): string {
@@ -73,6 +74,7 @@ const sidebar = [
     text: 'Reference',
     items: [
       { text: 'Libraries', link: '/libraries/', collapsed: true, items: libraryPages },
+      { text: 'Badges', link: '/badges/' },
       { text: 'Rules', link: '/rules' },
     ],
   },
@@ -240,6 +242,7 @@ export default defineConfig({
     sidebar: {
       '/guide/': sidebar,
       '/libraries/': sidebar,
+      '/badges/': sidebar,
       '/rules': sidebar,
       '/upstream/': sidebar,
     },

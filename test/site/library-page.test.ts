@@ -175,6 +175,22 @@ describe('libraryPageMarkdown closing sections', () => {
     expect(libraryPageMarkdown(pageInput(empty))).not.toContain('## Notes');
   });
 
+  it('shows the badge and the Markdown for a README', () => {
+    const page = libraryPageMarkdown(
+      pageInput(
+        library({
+          package: '@scope/pkg',
+          features: [feature('pkg/a', 'broken', [probe('pkg-a')])],
+        }),
+      ),
+    );
+    expect(page).toContain('## Badge\n\n![vapor interop: blocked](/badges/scope-pkg.svg)');
+    expect(page).toContain(
+      '```md\n[![Vue Vapor interop label from vaporfit](https://vaporfit.kitdev.space/badges/scope-pkg.svg)](https://vaporfit.kitdev.space/libraries/scope-pkg)\n```',
+    );
+    expect(page).toContain('[How the badges work](/badges/)');
+  });
+
   it('links to the data file', () => {
     expect(libraryPageMarkdown(pageInput(library()))).toContain(
       'This page comes from [`data/libraries/pkg.json`](https://github.com/hamedniroomand/vaporfit/blob/main/data/libraries/pkg.json).',

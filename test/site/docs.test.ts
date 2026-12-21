@@ -1,4 +1,12 @@
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -27,6 +35,8 @@ beforeAll(() => {
   }
   mkdirSync(path.join(docs, 'libraries'));
   writeFileSync(path.join(docs, 'libraries/removed-library.md'), '# old\n');
+  mkdirSync(path.join(docs, 'public/badges'), { recursive: true });
+  writeFileSync(path.join(docs, 'public/badges/removed-library.svg'), '<svg/>\n');
   writeDocsData({ data, docs }, '2026-12-20');
 });
 
@@ -99,5 +109,31 @@ describe('writeDocsData table', () => {
     expect(markdown).toContain(`The labels are for Vue ${TOOL_VUE}. The build date is 2026-12-20.`);
     const links = libraries.map(library => `](/libraries/${librarySlug(library.package)})`);
     expect(links.filter(link => !markdown.includes(link))).toEqual([]);
+  });
+});
+
+describe('writeDocsData badges', () => {
+  it('writes one badge per library, with the interop label of the library', () => {
+    const folder = path.join(docs, 'public/badges');
+    expect(readdirSync(folder).toSorted()).toEqual(
+      libraries.map(library => `${librarySlug(library.package)}.svg`).toSorted(),
+    );
+    const labels = libraries.map(library => {
+      const svg = readFileSync(path.join(folder, `${librarySlug(library.package)}.svg`), 'utf8');
+      return /aria-label="vapor interop: (\w+)"/u.exec(svg)?.[1];
+    });
+    expect(labels).toEqual(libraries.map(library => interopLabel(library, TOOL_VUE)));
+  });
+
+  it('puts the badge and its Markdown on the page of the library', () => {
+    const missing = libraries.filter(library => {
+      const slug = librarySlug(library.package);
+      const text = page(library);
+      return !(
+        text.includes(`](/badges/${slug}.svg)`) &&
+        text.includes(`(https://vaporfit.kitdev.space/libraries/${slug})`)
+      );
+    });
+    expect(missing).toEqual([]);
   });
 });
