@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "vue": "3.6.0-rc.20",
-    "pinia": "4.1.0"
+    "pinia": "4.1.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.10",

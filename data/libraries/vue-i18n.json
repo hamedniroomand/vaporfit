@@ -4,9 +4,9 @@
   "name": "vue-i18n",
   "repository": "https://github.com/intlify/vue-i18n",
   "verified": {
-    "version": "11.4.22",
+    "version": "11.5.2",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-20"
+    "date": "2026-12-21"
   },
   "declared": {
     "scope": "full",

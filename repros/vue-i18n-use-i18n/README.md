@@ -24,6 +24,6 @@ The Vapor component changes locale the same way as the VDOM component.
 ## Versions
 
 - `vue` 3.6.0-rc.20
-- `vue-i18n` 11.4.22
+- `vue-i18n` 11.5.2
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

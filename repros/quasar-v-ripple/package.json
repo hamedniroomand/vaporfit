@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "vue": "3.6.0-rc.20",
-    "quasar": "2.35.3"
+    "quasar": "2.36.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.10",

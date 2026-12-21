@@ -4,9 +4,9 @@
   "name": "AutoAnimate",
   "repository": "https://github.com/formkit/auto-animate",
   "verified": {
-    "version": "0.10.2",
+    "version": "0.11.0",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-20"
+    "date": "2026-12-21"
   },
   "declared": null,
   "interop": {

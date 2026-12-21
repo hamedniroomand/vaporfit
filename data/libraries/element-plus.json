@@ -4,9 +4,9 @@
   "name": "Element Plus",
   "repository": "https://github.com/element-plus/element-plus",
   "verified": {
-    "version": "2.14.8",
+    "version": "2.14.10",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-20"
+    "date": "2026-12-21"
   },
   "declared": null,
   "interop": {

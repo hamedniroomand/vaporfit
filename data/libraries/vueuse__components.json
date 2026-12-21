@@ -4,9 +4,9 @@
   "name": "@vueuse/components",
   "repository": "https://github.com/vueuse/vueuse",
   "verified": {
-    "version": "15.0.0",
+    "version": "15.1.0",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-20"
+    "date": "2026-12-21"
   },
   "declared": null,
   "interop": {

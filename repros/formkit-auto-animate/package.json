@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "vue": "3.6.0-rc.20",
-    "@formkit/auto-animate": "0.10.2"
+    "@formkit/auto-animate": "0.11.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.10",

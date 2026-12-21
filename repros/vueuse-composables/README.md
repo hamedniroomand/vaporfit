@@ -28,6 +28,6 @@ The Vapor component does the same work as the VDOM component.
 ## Versions
 
 - `vue` 3.6.0-rc.20
-- `@vueuse/core` 15.0.0
+- `@vueuse/core` 15.1.0
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "vue": "3.6.0-rc.20",
-    "maska": "3.2.2"
+    "maska": "3.3.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.10",
