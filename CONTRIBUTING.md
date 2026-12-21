@@ -108,7 +108,7 @@ vp test
 
 Evidence is a probe in `repros/`, a maintainer statement with a link, or an issue link. Only probes set `interop.status`: `works`, `partial`, and `broken` need probes in the same change. A statement or an issue keeps the row `unknown`. The rules are in "Interop status" in `data/README.md`.
 
-The data check computes the status from the evidence and fails when the file has another value. It also fails when a probe expects the wrong result for its place in the row, or pins another library version than `verified.version` or another Vue version than `verified.vue`:
+The data check computes the status from the evidence and fails when the file has another value. It also fails when a probe expects the wrong result for its place in the row, or pins another library version than `verified.version` or another Vue version than `verified.vue`. A probe that pins another package of the Vue repository, for example `@vue/server-renderer`, pins the `verified.vue` version of it too:
 
 ```sh
 vpx scripts/check-data.ts

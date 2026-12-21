@@ -1,0 +1,32 @@
+# @vue/test-utils: mount() of a Vapor component
+
+`src/VdomCase.vue` and `src/VaporCase.vue` have the same content. The only difference is the `vapor` attribute on `<script setup>`.
+The probe has no `App.vue`. `src/main.js` calls `mount()` from `@vue/test-utils` in the browser, once for each component, with `vaporInteropPlugin` as a global plugin. Each call clicks the button with `trigger()` and reads the count with `text()`.
+`@vue/compiler-dom` and `@vue/server-renderer` are peer dependencies of `@vue/test-utils`.
+
+## Steps
+
+```sh
+pnpm install
+pnpm build
+pnpm preview
+```
+
+Open the page and run `await window.cases.vdom()` and `await window.cases.vapor()` in the console.
+
+## Expected
+
+Each call returns `{ before: '0', after: '1' }`.
+
+## Actual
+
+For the Vapor component, `mount()` throws `TypeError: Cannot read properties of undefined (reading 'devtoolsRawSetupState')` and returns no wrapper. The call returns that error. The call for the VDOM component returns `{ before: '0', after: '1' }`.
+
+## Versions
+
+- `vue` 3.6.0-rc.20
+- `@vue/test-utils` 2.6.0
+- `@vue/compiler-dom` 3.6.0-rc.20
+- `@vue/server-renderer` 3.6.0-rc.20
+- `@vitejs/plugin-vue` 6.0.10
+- `vite` 8.3.7

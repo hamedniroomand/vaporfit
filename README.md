@@ -28,7 +28,7 @@ vaporfit needs Node.js 22.18 or later. Each row of the data names the Vue versio
 
 - **It finds the failures that give no error.** With `as-child` from Reka UI and Vue 3.6.0-rc.14 or older, a Vapor button gets no attributes and no click listener. Vue prints no warning. vaporfit shows the file, the line, the rule, and the Vue version that fixes the problem.
 - **It knows your libraries.** The data has 25 Vue libraries: Reka UI, Element Plus, PrimeVue, Vuetify, Pinia, vue-i18n, VueUse and more. Each row has the verified version, the statement of the maintainers and the known broken features.
-- **Each claim has evidence.** A row gets its data from a probe that runs in a real browser, a maintainer text, or an issue link. The repository has 37 probes.
+- **Each claim has evidence.** A row gets its data from a probe that runs in a real browser, a maintainer text, or an issue link. The repository has 44 probes.
 - **It follows the chain.** A cause that is two wrappers away from your page shows at your page, with the path to the library.
 - **It plans the migration.** The report ranks the rules that hold back the most components and gives an order: convert the leaves first.
 - **It makes the safe changes for you.** `vaporfit fix --write` adds `vapor` to each component that is ready.
