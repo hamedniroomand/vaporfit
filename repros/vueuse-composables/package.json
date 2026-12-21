@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "vue": "3.6.0-rc.20",
-    "@vueuse/core": "15.0.0"
+    "@vueuse/core": "15.1.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.10",

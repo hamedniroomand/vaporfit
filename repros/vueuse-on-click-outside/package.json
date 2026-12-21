@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "vue": "3.6.0-rc.20",
-    "@vueuse/components": "15.0.0",
+    "@vueuse/components": "15.1.0",
     "@vueuse/core": "15.0.0"
   },
   "devDependencies": {

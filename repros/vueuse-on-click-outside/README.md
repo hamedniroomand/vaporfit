@@ -24,7 +24,7 @@ The count stays 0. The console is empty.
 ## Versions
 
 - `vue` 3.6.0-rc.20
-- `@vueuse/components` 15.0.0
+- `@vueuse/components` 15.1.0
 - `@vueuse/core` 15.0.0
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

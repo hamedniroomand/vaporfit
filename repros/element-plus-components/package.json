@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "vue": "3.6.0-rc.20",
-    "element-plus": "2.14.8"
+    "element-plus": "2.14.10"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.10",

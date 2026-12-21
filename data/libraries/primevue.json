@@ -4,9 +4,9 @@
   "name": "PrimeVue",
   "repository": "https://github.com/primefaces/primevue",
   "verified": {
-    "version": "5.0.4",
+    "version": "5.0.6",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-20"
+    "date": "2026-12-21"
   },
   "declared": null,
   "interop": {

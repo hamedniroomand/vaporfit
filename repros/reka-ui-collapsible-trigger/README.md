@@ -27,6 +27,6 @@ With `vue` 3.6.0-rc.14 and older, the result is different. The button gets no at
 ## Versions
 
 - `vue` 3.6.0-rc.20
-- `reka-ui` 2.11.0
+- `reka-ui` 2.12.0
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

@@ -4,9 +4,9 @@
   "name": "Maska",
   "repository": "https://github.com/beholdr/maska",
   "verified": {
-    "version": "3.2.2",
+    "version": "3.3.0",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-20"
+    "date": "2026-12-21"
   },
   "declared": null,
   "interop": {

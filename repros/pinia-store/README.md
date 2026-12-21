@@ -26,6 +26,6 @@ The Vapor component updates the store the same way as the VDOM component.
 ## Versions
 
 - `vue` 3.6.0-rc.20
-- `pinia` 4.1.0
+- `pinia` 4.1.1
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

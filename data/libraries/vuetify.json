@@ -4,9 +4,9 @@
   "name": "Vuetify",
   "repository": "https://github.com/vuetifyjs/vuetify",
   "verified": {
-    "version": "4.3.3",
+    "version": "4.4.1",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-20"
+    "date": "2026-12-21"
   },
   "declared": null,
   "interop": {
