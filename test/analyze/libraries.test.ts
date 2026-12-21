@@ -118,7 +118,9 @@ describe('component features', () => {
       ),
     ).toBe(false);
     expect(getComponent(rules, 'src/Forward.vue')?.findings[0]?.rule).toBe('reka-ui/forward-props');
-    expect(getComponent(rules, 'src/UnknownProp.vue')?.findings[0]?.rule).toBe('nuxt-ui/as-child');
+    expect(getComponent(rules, 'src/UnknownProp.vue')?.findings[0]?.rule).toBe(
+      'reka-ui/as-child-other',
+    );
     expect(getComponent(rules, 'src/UnknownProp.vue')?.interop).toBe('unknown');
   });
 

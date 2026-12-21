@@ -4,14 +4,22 @@
   "name": "Nuxt UI",
   "repository": "https://github.com/nuxt/ui",
   "verified": {
-    "version": "4.12.0",
-    "vue": "3.6.0-rc.14",
-    "date": "2026-11-10"
+    "version": "4.13.3",
+    "vue": "3.6.0-rc.20",
+    "date": "2026-12-21"
   },
   "declared": null,
   "interop": {
     "status": "unknown",
-    "evidence": []
+    "evidence": [
+      {
+        "level": "tested",
+        "depth": "D1",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/nuxt-ui-button",
+        "what": "UButton with a click listener: the button renders and a click changes its label"
+      }
+    ]
   },
   "features": [
     {
@@ -21,17 +29,25 @@
         "name": "as-child",
         "from": "@nuxt/ui"
       },
-      "status": "unknown",
+      "status": "broken",
       "failure": "silent",
-      "message": "A maintainer reports that components with an as-child trigger are broken in a Vapor component. Reka UI as-child had the same problem with Vue 3.6.0-rc.14 and older, and Vue 3.6.0-rc.15 fixes it there. Not tested with Nuxt UI",
+      "message": "UPopover does not pass attributes or listeners to the button in its default slot in a Vapor component with Vue 3.6.0-rc.14. UPopover puts that slot in a Reka UI PopoverTrigger with as-child, and Vue 3.6.0-rc.15 fixes as-child there. Other components with an as-child trigger, for example UModal, are not tested",
       "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/nuxt-ui-popover",
+          "what": "UPopover with a UButton in the default slot: the button gets aria-expanded and a click opens the popover"
+        },
         {
           "level": "issue",
           "url": "https://github.com/nuxt/ui/issues/6395",
           "state": "open"
         }
       ],
-      "fixedIn": null
+      "fixedIn": null,
+      "fixedInVue": "3.6.0-rc.15"
     }
   ]
 }

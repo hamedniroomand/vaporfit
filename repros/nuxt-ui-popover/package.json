@@ -1,0 +1,20 @@
+{
+  "name": "repro-nuxt-ui-popover",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@nuxt/ui": "4.13.3",
+    "tailwindcss": "4.3.5",
+    "vue": "3.6.0-rc.20",
+    "vue-router": "5.7.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.10",
+    "vite": "8.3.7"
+  }
+}

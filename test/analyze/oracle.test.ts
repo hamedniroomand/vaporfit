@@ -26,6 +26,16 @@ const blocked: { project: string; rule: string; token: string }[] = [
     rule: 'vue-router/global-properties',
     token: '$route',
   },
+  {
+    project: 'repros/reka-ui-forward-props',
+    rule: 'reka-ui/forward-props',
+    token: 'useForwardPropsEmits',
+  },
+  {
+    project: 'repros/reka-ui-forward-expose',
+    rule: 'reka-ui/forward-expose',
+    token: 'useForwardExpose',
+  },
 ];
 
 // The as-child probes pin a Vue version that has the fix, so the as-child rules give no finding.
