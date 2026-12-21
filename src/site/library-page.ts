@@ -155,7 +155,7 @@ function closingSections(input: PageInput): string[] {
     '',
     '## Correct this page',
     '',
-    `This page comes from [${code(`data/libraries/${input.file}`)}](${dataUrl}). To correct it, change that file and put the evidence in the same pull request. [CONTRIBUTING.md](${REPOSITORY}/blob/main/CONTRIBUTING.md) has the steps.`,
+    `This page comes from [${code(`data/libraries/${input.file}`)}](${dataUrl}). To correct it, change that file and put the evidence in the same pull request. "Add or correct a library" in [CONTRIBUTING.md](${REPOSITORY}/blob/main/CONTRIBUTING.md#add-or-correct-a-library) has the steps.`,
     '',
   ];
 }

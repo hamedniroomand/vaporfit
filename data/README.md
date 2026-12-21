@@ -10,6 +10,15 @@ The directory `libraries` has one file for each library.
 The loader rejects a file when a field is missing.
 The loader rejects a file when a field has the wrong type.
 
+The data check, `vpx scripts/check-data.ts`, runs the loader and then rejects:
+
+- a field that this file does not list, for example a typo of a field name;
+- a version that is not exact, for example `^1.2.0` in `verified.version`;
+- a date that is not `YYYY-MM-DD`, and a URL that is not https;
+- a library file whose name is not the package name without `@`, with `__` for the `/`;
+- a feature id that one file uses twice;
+- a row or a feature without evidence. See "Evidence".
+
 ## Rule file
 
 | Field           | Content                                                    |
@@ -146,6 +155,8 @@ Each string is a component name.
 Each evidence object has the field `level`.
 The value of `level` is `declared`, `tested`, `issue`, or `source`.
 
+Each library row needs evidence: an entry with the level `tested`, `issue` or `source` in `interop.evidence`, in `pure.evidence` or in the evidence of a feature, or a maintainer statement in the field `declared`. Each feature needs an entry with one of these levels in its own `evidence`. `works` needs one in its own list.
+
 ### tested
 
 | Field         | Content                                                                                                |
@@ -160,7 +171,7 @@ The value of `level` is `declared`, `tested`, `issue`, or `source`.
 | Field   | Content                                |
 | ------- | -------------------------------------- |
 | `url`   | A string. The string is the issue URL. |
-| `state` | A string. The files use `open`.        |
+| `state` | `open` or `closed`.                    |
 
 ### source
 
@@ -171,7 +182,7 @@ The value of `level` is `declared`, `tested`, `issue`, or `source`.
 ### declared
 
 No file uses the level `declared`.
-The loader requires no other field for this level.
+This level has no other field, and it is not evidence for the rules above.
 The library field `declared` holds the maintainer statement.
 
 ## Depth scale

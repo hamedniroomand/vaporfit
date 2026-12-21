@@ -1,0 +1,47 @@
+name: Library request
+description: Ask for a library that is not in the compatibility table, or for a new test of one that is.
+title: 'Library request: [package]'
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A row in the table needs evidence: a probe in `repros/`, a maintainer statement with a link, or an issue link. What you observed helps someone write the probe. Only a probe changes the status of a row: without one, the row is `unknown`.
+
+        To add the row yourself, see "Add or correct a library" in [CONTRIBUTING.md](https://github.com/hamedniroomand/vaporfit/blob/main/CONTRIBUTING.md#add-or-correct-a-library).
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: The npm package name.
+      placeholder: '@headlessui/vue'
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The library version that you used.
+      placeholder: 1.7.23
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What you observed
+      description: |
+        What you did in a Vapor component (`<script setup vapor>`), what happened, and what you expected. Name the components, directives or functions of the library that you used. "Not tested yet" is a valid answer.
+      placeholder: |
+        In a Vapor component, a click on DisclosureButton opens DisclosurePanel, as in a VDOM component.
+    validations:
+      required: true
+  - type: input
+    id: vue
+    attributes:
+      label: Vue version
+      placeholder: 3.6.0-rc.20
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: A small project, a playground, an issue, or a maintainer statement.
+      placeholder: https://github.com/org/repo/issues/1

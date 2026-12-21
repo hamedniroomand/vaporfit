@@ -2,17 +2,33 @@ import path from 'node:path';
 import process from 'node:process';
 
 import { loadData } from '#data/load.ts';
+import { VaporfitError } from '#errors.ts';
 
-import { assertConsistent } from './consistency.ts';
-import { assertWorksHasEvidence } from './evidence.ts';
-import { assertProbeFolders } from './probes.ts';
+import { consistencyProblems } from './consistency.ts';
+import { evidenceProblems } from './evidence.ts';
+import { probeFolderProblems, readLibraries } from './probes.ts';
+import { shapeProblems } from './shape.ts';
 
-export function checkData(repoRoot: string): void {
+/**
+ * Each problem in the data. The loader runs first and throws at the first field that is missing
+ * or has the wrong type, because the other checks need the types. The other checks list each
+ * problem, so one run shows all of them.
+ */
+export function dataProblems(repoRoot: string): string[] {
   const dataDirectory = path.join(repoRoot, 'data');
   loadData(dataDirectory);
-  assertWorksHasEvidence(dataDirectory);
-  assertProbeFolders(dataDirectory, repoRoot);
-  assertConsistent(dataDirectory, repoRoot);
+  const rows = readLibraries(dataDirectory);
+  return [
+    ...shapeProblems(dataDirectory),
+    ...evidenceProblems(rows),
+    ...probeFolderProblems(dataDirectory, repoRoot),
+    ...consistencyProblems(rows, repoRoot),
+  ];
+}
+
+export function checkData(repoRoot: string): void {
+  const problems = dataProblems(repoRoot);
+  if (problems.length > 0) throw new VaporfitError(problems.join('\n'));
 }
 
 function fail(error: unknown): void {

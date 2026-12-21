@@ -82,13 +82,15 @@ export function missingProbeFolders(dataDirectory: string, repoRoot: string): Mi
   return missing;
 }
 
-export function assertProbeFolders(dataDirectory: string, repoRoot: string): void {
-  const missing = missingProbeFolders(dataDirectory, repoRoot);
-  if (missing.length === 0) return;
-  const lines = missing.map(item =>
+export function probeFolderProblems(dataDirectory: string, repoRoot: string): string[] {
+  return missingProbeFolders(dataDirectory, repoRoot).map(item =>
     item.probe.length === 0
       ? `${item.file}: tested evidence names no probe`
       : `${item.file}: missing probe folder ${item.probe}`,
   );
-  throw new VaporfitError(lines.join('\n'));
+}
+
+export function assertProbeFolders(dataDirectory: string, repoRoot: string): void {
+  const problems = probeFolderProblems(dataDirectory, repoRoot);
+  if (problems.length > 0) throw new VaporfitError(problems.join('\n'));
 }
