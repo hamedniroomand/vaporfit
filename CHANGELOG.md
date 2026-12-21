@@ -1,5 +1,21 @@
 # vaporfit
 
+## 0.3.0
+
+### Minor Changes
+
+- [#42](https://github.com/hamedniroomand/vaporfit/pull/42) [`c5b7eb9`](https://github.com/hamedniroomand/vaporfit/commit/c5b7eb99a70218d675205a6a2cedc6179e44b5b6) - Each library file has a `name`, the title of the library README. Tested evidence needs `what`. `interop.status` now follows rules in `data/README.md`: the data check computes it from the probes and fails on another value, on a probe that expects the wrong result, and on a probe with another Vue version than `verified.vue`. With these rules, 11 rows change status. naive-ui, pinia, @vueuse/core and reka-ui become `unknown`: their probes are D1 and nothing breaks on Vue 3.6.0-rc.20. floating-vue, @formkit/auto-animate, maska, quasar, vuetify, @vueuse/components and @vueuse/motion become `broken`: a probe shows a feature that breaks and no probe shows a part that works. The CLI findings do not change.
+
+### Patch Changes
+
+- [#49](https://github.com/hamedniroomand/vaporfit/pull/49) [`02b0310`](https://github.com/hamedniroomand/vaporfit/commit/02b03101eb4cc41ca2407fbb7326625d70f44832) - Six library rows that cited no evidence now have a probe each, verified with Vue 3.6.0-rc.20: ant-design-vue, @headlessui/vue, motion-v, @tanstack/vue-query, vee-validate and @vue/test-utils. The first five stay `unknown`, because their probes are `D1`. @vue/test-utils becomes `partial`: `mount()` of a Vapor component throws, and `mount()` of a VDOM parent with a Vapor child works. The CLI reports the feature `vue-test-utils/mount-vapor` where a `.vue` file imports `mount` from `@vue/test-utils`.
+
+- [#44](https://github.com/hamedniroomand/vaporfit/pull/44) [`b96298a`](https://github.com/hamedniroomand/vaporfit/commit/b96298a4e0c5528fe7942990c0c0fe7b426c329f) - Use oxc-parser 0.163.0. The optional peer dependency `@vitejs/devtools-kit` also accepts 0.9. When `devframe` and `@devframes/agentic` are not installed, `vaporfit mcp` names version 1.5.0 of both.
+
+- [#37](https://github.com/hamedniroomand/vaporfit/pull/37) [`b4928d8`](https://github.com/hamedniroomand/vaporfit/commit/b4928d806cb3a2991c567968c5ad6b7155fa4c1d) - Use Vue 3.6.0-rc.20. The 37 probes of that time give the same result as with Vue 3.6.0-rc.15. In this release, all 44 probes run with Vue 3.6.0-rc.20, and the 22 library rows that have probes and the 4 rules with a probe are verified with it. The 3 rows with no probe (nuxt, @nuxt/ui and @unhead/vue) and the other 8 rules keep the Vue version of their last check, and the library table marks the 3 rows as stale.
+
+- [#55](https://github.com/hamedniroomand/vaporfit/pull/55) [`cc350a3`](https://github.com/hamedniroomand/vaporfit/commit/cc350a3c2ec6659d842353397efc2aaf181eeee0) - 12 library rows move to newer versions: element-plus 2.14.10, @formkit/auto-animate 0.11.0, maska 3.3.0, pinia 4.1.1, primevue 5.0.6, quasar 2.36.0, reka-ui 2.12.0, vue-i18n 11.5.2, vue-router 5.7.6, vuetify 4.4.1, @vueuse/components 15.1.0 and @vueuse/core 15.1.0. The weekly data check ran each probe of these rows with the new version and Vue 3.6.0-rc.20, and each probe gave its expected result. No status changes.
+
 ## 0.2.0
 
 ### Minor Changes
