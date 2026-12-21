@@ -5,13 +5,21 @@
   "repository": "https://github.com/vueComponent/ant-design-vue",
   "verified": {
     "version": "4.2.6",
-    "vue": "3.6.0-rc.14",
-    "date": "2026-11-10"
+    "vue": "3.6.0-rc.20",
+    "date": "2026-12-21"
   },
   "declared": null,
   "interop": {
     "status": "unknown",
-    "evidence": []
+    "evidence": [
+      {
+        "level": "tested",
+        "depth": "D1",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/ant-design-vue-button",
+        "what": "Button click and Input v-model:value"
+      }
+    ]
   },
   "features": []
 }
