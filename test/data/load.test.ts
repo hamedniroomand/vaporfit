@@ -43,10 +43,12 @@ describe('loadData', () => {
 
   it('never gives a library a status other than "unknown" without evidence', () => {
     const { libraries } = loadData(dataDirectory);
+    // The interop status comes from the interop evidence and from the evidence of the features.
     const withoutEvidence = [
       ...libraries
         .filter(library => library.interop.status !== 'unknown')
         .filter(library => library.interop.evidence.length === 0)
+        .filter(library => library.features.every(feature => feature.evidence.length === 0))
         .map(library => library.package),
       ...libraries
         .flatMap(library => library.features)
@@ -162,6 +164,36 @@ describe('loadData tested evidence', () => {
     });
 
     expect(() => loadData(copy)).toThrow('"interop.evidence[].what"');
+  });
+});
+
+describe('loadData text fields', () => {
+  it('rejects a tested evidence without what, or with an empty what', () => {
+    const missing = copyWith('libraries/pinia.json', value => {
+      Reflect.deleteProperty(evidenceByLevel(value, 'tested'), 'what');
+    });
+    const empty = copyWith('libraries/pinia.json', value => {
+      evidenceByLevel(value, 'tested').what = '';
+    });
+
+    expect(() => loadData(missing)).toThrow('"interop.evidence[].what"');
+    expect(() => loadData(empty)).toThrow('"interop.evidence[].what"');
+  });
+
+  it('rejects a library without a name, or with a name that a table cannot show', () => {
+    const missing = copyWith('libraries/pinia.json', value => {
+      Reflect.deleteProperty(value, 'name');
+    });
+    const spaced = copyWith('libraries/pinia.json', value => {
+      value.name = ' Pinia';
+    });
+    const pipe = copyWith('libraries/pinia.json', value => {
+      value.name = 'Pinia | store';
+    });
+
+    for (const copy of [missing, spaced, pipe]) {
+      expect(() => loadData(copy)).toThrow('"name" is missing or has the wrong type');
+    }
   });
 });
 

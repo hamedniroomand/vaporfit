@@ -6,6 +6,7 @@ import { failureReason, planWeeklyUpdate } from '#upkeep/weekly-plan.ts';
 const row: Library = {
   schemaVersion: 0,
   package: 'example-lib',
+  name: 'Example',
   repository: 'https://github.com/example/example-lib',
   verified: { version: '1.0.0', vue: '3.6.0-rc.14', date: '2026-11-01' },
   declared: null,
@@ -17,6 +18,7 @@ const row: Library = {
         depth: 'D1',
         environment: 'vite build, Chrome',
         probe: 'repros/example-lib',
+        what: 'a mount',
       },
     ],
   },

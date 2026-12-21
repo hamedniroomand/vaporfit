@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "@vueuse/components",
+  "name": "@vueuse/components",
   "repository": "https://github.com/vueuse/vueuse",
   "verified": {
     "version": "15.0.0",
@@ -9,7 +10,7 @@
   },
   "declared": null,
   "interop": {
-    "status": "unknown",
+    "status": "broken",
     "evidence": []
   },
   "features": [
@@ -29,7 +30,8 @@
           "level": "tested",
           "depth": "D1",
           "environment": "vite build, Chrome 158",
-          "probe": "repros/vueuse-on-click-outside"
+          "probe": "repros/vueuse-on-click-outside",
+          "what": "v-on-click-outside on a paragraph: a click outside the paragraph increases the count"
         },
         {
           "level": "issue",

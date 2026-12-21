@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "maska",
+  "name": "Maska",
   "repository": "https://github.com/beholdr/maska",
   "verified": {
     "version": "3.2.2",
@@ -9,7 +10,7 @@
   },
   "declared": null,
   "interop": {
-    "status": "unknown",
+    "status": "broken",
     "evidence": []
   },
   "features": [

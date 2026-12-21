@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "vue-i18n",
+  "name": "vue-i18n",
   "repository": "https://github.com/intlify/vue-i18n",
   "verified": {
     "version": "11.4.22",
@@ -42,7 +43,8 @@
           "level": "tested",
           "depth": "D1",
           "environment": "vite build, Chrome 158",
-          "probe": "repros/vue-i18n-v-t"
+          "probe": "repros/vue-i18n-v-t",
+          "what": "v-t on a paragraph: the paragraph shows the message"
         }
       ],
       "fixedIn": null

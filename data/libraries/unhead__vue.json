@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "@unhead/vue",
+  "name": "@unhead/vue",
   "repository": "https://github.com/unjs/unhead",
   "verified": {
     "version": "3.4.3",

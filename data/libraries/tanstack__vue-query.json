@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "@tanstack/vue-query",
+  "name": "TanStack Vue Query",
   "repository": "https://github.com/TanStack/query",
   "verified": {
     "version": "5.107.1",

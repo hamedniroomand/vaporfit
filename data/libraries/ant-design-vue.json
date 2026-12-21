@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "ant-design-vue",
+  "name": "Ant Design Vue",
   "repository": "https://github.com/vueComponent/ant-design-vue",
   "verified": {
     "version": "4.2.6",

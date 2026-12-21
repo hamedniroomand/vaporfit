@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "radix-vue",
+  "name": "Radix Vue",
   "repository": "https://github.com/unovue/radix-vue",
   "verified": {
     "version": "1.9.17",

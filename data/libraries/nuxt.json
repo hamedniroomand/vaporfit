@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "nuxt",
+  "name": "Nuxt",
   "repository": "https://github.com/nuxt/nuxt",
   "verified": {
     "version": "4.6.4",

@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "@formkit/auto-animate",
+  "name": "AutoAnimate",
   "repository": "https://github.com/formkit/auto-animate",
   "verified": {
     "version": "0.10.2",
@@ -9,7 +10,7 @@
   },
   "declared": null,
   "interop": {
-    "status": "unknown",
+    "status": "broken",
     "evidence": []
   },
   "features": [
@@ -29,7 +30,8 @@
           "level": "tested",
           "depth": "D1",
           "environment": "vite build, Chrome 158",
-          "probe": "repros/formkit-auto-animate"
+          "probe": "repros/formkit-auto-animate",
+          "what": "v-auto-animate on a list: the directive attaches to the list"
         }
       ],
       "fixedIn": null

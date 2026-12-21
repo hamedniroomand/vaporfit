@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "pinia",
+  "name": "Pinia",
   "repository": "https://github.com/vuejs/pinia",
   "verified": {
     "version": "4.1.0",
@@ -9,7 +10,7 @@
   },
   "declared": null,
   "interop": {
-    "status": "partial",
+    "status": "unknown",
     "evidence": [
       {
         "level": "tested",

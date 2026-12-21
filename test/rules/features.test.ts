@@ -32,6 +32,7 @@ function library(): Library {
       },
     ],
     interop: { evidence: [], status: 'unknown' },
+    name: 'Pkg',
     package: 'pkg',
     repository: 'https://example.com/pkg',
     schemaVersion: 0,

@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "@nuxt/ui",
+  "name": "Nuxt UI",
   "repository": "https://github.com/nuxt/ui",
   "verified": {
     "version": "4.12.0",

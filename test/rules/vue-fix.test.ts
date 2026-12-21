@@ -27,6 +27,7 @@ function library(fixedInVue: string | undefined): Library {
     declared: null,
     features: [feature],
     interop: { evidence: [], status: 'unknown' },
+    name: 'Pkg',
     package: 'pkg',
     repository: 'https://example.com/pkg',
     schemaVersion: 0,

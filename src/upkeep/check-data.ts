@@ -3,6 +3,7 @@ import process from 'node:process';
 
 import { loadData } from '#data/load.ts';
 
+import { assertConsistent } from './consistency.ts';
 import { assertWorksHasEvidence } from './evidence.ts';
 import { assertProbeFolders } from './probes.ts';
 
@@ -11,6 +12,7 @@ export function checkData(repoRoot: string): void {
   loadData(dataDirectory);
   assertWorksHasEvidence(dataDirectory);
   assertProbeFolders(dataDirectory, repoRoot);
+  assertConsistent(dataDirectory, repoRoot);
 }
 
 function fail(error: unknown): void {

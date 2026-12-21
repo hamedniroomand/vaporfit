@@ -1,6 +1,7 @@
 {
   "schemaVersion": 0,
   "package": "@vue/test-utils",
+  "name": "Vue Test Utils",
   "repository": "https://github.com/vuejs/test-utils",
   "verified": {
     "version": "2.5.1",
