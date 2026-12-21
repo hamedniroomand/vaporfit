@@ -20,6 +20,12 @@ function repoWithProbe(): string {
   return root;
 }
 
+/** The versions that repros/pinia-store pins in its package.json. */
+function pinsOf(root: string): { pinia: string; vue: string } {
+  const manifest = readFileSync(path.join(root, 'repros/pinia-store/package.json'), 'utf8');
+  return (JSON.parse(manifest) as { dependencies: { pinia: string; vue: string } }).dependencies;
+}
+
 afterEach(() => {
   for (const folder of folders.splice(0)) rmSync(folder, { recursive: true, force: true });
 });
@@ -46,12 +52,14 @@ describe('writing a tested probe back', () => {
   it('writes the install files and the README versions, and lists the changed files', () => {
     const root = repoWithProbe();
     const probe = 'repros/pinia-store';
+    const pins = pinsOf(root);
     const manifest = readFileSync(path.join(root, probe, 'package.json'), 'utf8');
-    const tested = manifest.replace('"pinia": "4.1.0"', '"pinia": "4.2.0"');
+    const tested = manifest.replace(`"pinia": "${pins.pinia}"`, '"pinia": "99.0.0"');
+    expect(tested).not.toBe(manifest);
     const workspace = readFileSync(path.join(root, probe, 'pnpm-workspace.yaml'), 'utf8');
 
     const changed = writeInstalledProbe(root, probe, {
-      pins: { pinia: '4.2.0', vue: '3.6.0-rc.20' },
+      pins: { pinia: '99.0.0', vue: pins.vue },
       files: {
         'package.json': tested,
         'pnpm-lock.yaml': 'lockfile\n',
@@ -67,8 +75,8 @@ describe('writing a tested probe back', () => {
     expect(readFileSync(path.join(root, probe, 'package.json'), 'utf8')).toBe(tested);
     expect(readFileSync(path.join(root, probe, 'pnpm-lock.yaml'), 'utf8')).toBe('lockfile\n');
     const readme = readFileSync(path.join(root, probe, 'README.md'), 'utf8');
-    expect(readme).toContain('- `pinia` 4.2.0\n');
-    expect(readme).toContain('- `vue` 3.6.0-rc.20\n');
+    expect(readme).toContain('- `pinia` 99.0.0\n');
+    expect(readme).toContain(`- \`vue\` ${pins.vue}\n`);
   });
 
   it('changes nothing when the tested files are the files of the repository', () => {
@@ -81,7 +89,7 @@ describe('writing a tested probe back', () => {
     writeFileSync(path.join(root, probe, 'extra.txt'), 'x');
 
     const changed = writeInstalledProbe(root, probe, {
-      pins: { pinia: '4.1.0', vue: '3.6.0-rc.20' },
+      pins: pinsOf(root),
       files,
     });
 

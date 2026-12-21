@@ -12,6 +12,10 @@ const dataDirectory = path.join(repoRoot, 'data');
 
 type Json = Record<string, unknown>;
 
+interface Manifest {
+  dependencies: { pinia: string };
+}
+
 function copyWith(file: string, edit: (value: Json) => void): string {
   const copy = mkdtempSync(path.join(tmpdir(), 'vaporfit-consistency-'));
   cpSync(dataDirectory, copy, { recursive: true });
@@ -100,12 +104,14 @@ describe('versions that a probe pins', () => {
   });
 
   it('fails when a probe pins another library version than verified.version', () => {
+    const manifest = path.join(repoRoot, 'repros/pinia-store/package.json');
+    const pin = (JSON.parse(readFileSync(manifest, 'utf8')) as Manifest).dependencies.pinia;
     const copy = copyWith('libraries/pinia.json', value => {
-      (value.verified as Json).version = '4.2.0';
+      (value.verified as Json).version = '0.0.1';
     });
 
     expect(probeProblems(readLibraries(copy), repoRoot)).toEqual([
-      'libraries/pinia.json: repros/pinia-store pins pinia 4.1.0, verified.version is 4.2.0',
+      `libraries/pinia.json: repros/pinia-store pins pinia ${pin}, verified.version is 0.0.1`,
     ]);
   });
 });
