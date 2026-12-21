@@ -1,24 +1,106 @@
 # Contributing
 
-## Add a library
+## Add or correct a library
 
-Add one JSON file under `data/libraries/`. The fields are listed in `data/README.md`. Use `__` in the file name where the package name has a `/`. Set `name` to the title of the library README, for example `Reka UI`. Each `tested` entry needs `what`: the case the probe builds and the result it checks.
+The [compatibility table](https://vaporfit.kitdev.space/libraries/) has one row for each library. A row is one JSON file in `data/libraries/`. The library page, the badge and the findings of the CLI come from that file. Each claim in a row needs evidence in this repository, so a change to a row and its evidence go in the same pull request.
 
-A maintainer statement needs a link. Put it in `declared`. The table shows that the row is declared, not tested. The statement does not set `works` by itself.
+You can also ask for a row: open a [library request](https://github.com/hamedniroomand/vaporfit/issues/new?template=library-request.yml) with the package name, the version and what you observed. A maintainer with a statement about their library can use [Correct the row of my library](https://github.com/hamedniroomand/vaporfit/issues/new?template=correct-library.yml).
 
-## Add a probe
+### Steps
 
-Add a folder under `repros/`. The folder has `probe.mjs`. That file exports `check` and `expected`. `expected` is `breaks` or `works`.
+1. **Find the file.** Each library page ends with "Correct this page", which links to the file of the row. A new library gets a new file. Its name is the package name without `@`, with `__` for the `/`: `@headlessui/vue` is `data/libraries/headlessui__vue.json`.
+2. **Write a probe** in `repros/`, as "Write a probe" below says. Only a probe changes the status of a row.
+3. **Run the probe** in Chrome:
 
-`breaks` means the Vapor result and the VDOM result are different. `works` means the two results are equal. Each probe keeps a VDOM component that must work.
+   ```sh
+   vpx ./repros/check.mjs my-library-case
+   ```
 
-Point the `tested` evidence `probe` field at the folder, for example `repros/my-library-case`.
+4. **Write the row.** `verified.version` and `verified.vue` are the versions that the probes pin, and `verified.date` is the date of the run. "The row" below has an example.
+5. **Run the data check.** It computes `interop.status` from the evidence, and it prints each problem of each file:
 
-`vp run repros` installs each probe, builds it, and opens the build in Chrome. Pass folder names to run only those probes:
+   ```sh
+   vpx scripts/check-data.ts
+   ```
 
-```sh
-vpx ./repros/check.mjs my-library-case
+6. **Run the tests**, as "Run the tests" below says, and add a changeset with `vp run changeset`. The data is part of the npm package.
+7. **Open a pull request.** The workflow `Data` runs the data check and the probes of the changed rows, and adds the result to the pull request.
+
+### The row
+
+This row has one probe, which passes. To start a new row, copy a file in `data/libraries/` and change it.
+
+```json
+{
+  "schemaVersion": 0,
+  "package": "@headlessui/vue",
+  "name": "@headlessui/vue",
+  "repository": "https://github.com/tailwindlabs/headlessui",
+  "verified": {
+    "version": "1.7.23",
+    "vue": "3.6.0-rc.20",
+    "date": "2026-12-21"
+  },
+  "declared": null,
+  "interop": {
+    "status": "unknown",
+    "evidence": [
+      {
+        "level": "tested",
+        "depth": "D1",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/headlessui-vue-disclosure",
+        "what": "Disclosure: a click on DisclosureButton opens DisclosurePanel"
+      }
+    ]
+  },
+  "features": []
+}
 ```
+
+| Field              | Content                                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `package`          | The npm package name.                                                                                                    |
+| `name`             | The title of the library README.                                                                                         |
+| `repository`       | The https URL of the repository.                                                                                         |
+| `verified`         | The exact library version and Vue version that the probes pin, and the date of the run as `YYYY-MM-DD`.                  |
+| `declared`         | `null`, or the maintainer statement: `scope`, `since`, `url` and `quote`.                                                |
+| `interop.status`   | The status that the data check computes.                                                                                 |
+| `interop.evidence` | The evidence for the library in a Vapor component.                                                                       |
+| `features`         | The parts of the library that break. Each feature has its own evidence. `data/libraries/vue-router.json` has an example. |
+| `notes`            | Optional text for the library page.                                                                                      |
+
+`data/README.md` lists each field and the rules for the status. The row above is `unknown`, although its probe passes: a row with `D1` probes only is `unknown`, and `ready` needs a probe of depth `D2` or `D3`.
+
+The data check fails on a field that `data/README.md` does not list, on a version that is not exact, on a date that is not `YYYY-MM-DD`, on a link that is not https, and on a file name that does not match the package.
+
+### What counts as evidence
+
+| Evidence                                      | Where it goes                                                    | Sets the status |
+| --------------------------------------------- | ---------------------------------------------------------------- | --------------- |
+| A probe in `repros/` that runs in Chrome      | A `tested` entry with `depth`, `environment`, `probe` and `what` | Yes             |
+| A maintainer statement with a link            | The field `declared`                                             | No              |
+| A link to an issue                            | An `issue` entry with `url` and `state`                          | No              |
+| A link to the source line that causes a break | A `source` entry with `url`                                      | No              |
+
+Each row needs at least one of these, and each feature needs its own. The data check fails on a row or a feature without evidence.
+
+These are not evidence: what you know about a library without a probe, a test that is not in this repository, a statement that is not from a maintainer, and the Vue range in `peerDependencies`.
+
+A statement, an issue or a source link keeps the row `unknown`. `works`, `partial` and `broken` need probes in the same pull request. The rules are in "Interop status" in `data/README.md`.
+
+### Write a probe
+
+A probe is a folder in `repros/`, for example `repros/my-library-case`. Copy a probe that is close to your case, for example `repros/headlessui-vue-disclosure`.
+
+- `package.json` pins exact versions of `vue`, the library, `@vitejs/plugin-vue` and `vite`. A package of the Vue repository, for example `@vue/server-renderer`, has the version of `vue`.
+- `src/VdomCase.vue` and `src/VaporCase.vue` have the same content. The only difference is the `vapor` attribute on `<script setup>`. `src/App.vue` renders the two components in `#vdom` and `#vapor`, and the app uses `vaporInteropPlugin`.
+- `probe.mjs` exports `check(page, side)`, which returns the result of one side, and `expected`. `works` means that the two results are equal. `breaks` means that they are different. The VDOM component must work.
+- `README.md` has the sections Steps, Expected, Actual and Versions. `vp run bump-vue` and the weekly data check change the Versions list.
+
+A probe in `interop.evidence` expects `works`. A probe of a feature that breaks expects `breaks`. The data check fails when a probe expects the other result, or pins another version than `verified.version` or `verified.vue`.
+
+`vp run repros` installs each probe, builds it, and opens the build in Chrome. `vpx ./repros/check.mjs` with folder names runs only those probes.
 
 ## Change the Vue version
 
@@ -104,28 +186,10 @@ vp run repros
 vp test
 ```
 
-## Evidence for each status
-
-Evidence is a probe in `repros/`, a maintainer statement with a link, or an issue link. Only probes set `interop.status`: `works`, `partial`, and `broken` need probes in the same change. A statement or an issue keeps the row `unknown`. The rules are in "Interop status" in `data/README.md`.
-
-The data check computes the status from the evidence and fails when the file has another value. It also fails when a probe expects the wrong result for its place in the row, or pins another library version than `verified.version` or another Vue version than `verified.vue`. A probe that pins another package of the Vue repository, for example `@vue/server-renderer`, pins the `verified.vue` version of it too:
-
-```sh
-vpx scripts/check-data.ts
-```
-
-`unknown` may have an empty evidence list.
-
-## Correct a row
-
-Each library page on the docs site ends with "Correct this page", which links to the JSON file of the row, and its "Edit this page on GitHub" link opens that file in the editor. You can also open an issue with the template "Correct the row of my library". The fields are package, version, statement, and link.
-
-A pull request that changes `data/` runs the loader checks and the probes of the libraries in that change. The result is added to the pull request.
-
 ## Build the docs site
 
 The site in `docs/` uses [VitePress](https://vitepress.dev). `vp run docs:dev` starts the site on your machine. `vp run docs:build` writes it to `docs/.vitepress/dist`.
 
-Both commands first run `scripts/docs-data.ts`. That script writes the library table and the rule table into `docs/2.libraries.md` and `docs/3.rules.md` from the files in `data/`. Do not edit the tables by hand.
+Both commands first run `scripts/docs-data.ts`. From the files in `data/`, that script writes a page for each library in `docs/libraries/`, a badge for each library in `docs/public/badges/`, the library table in `docs/.vitepress/data/`, and the rule table in `docs/3.rules.md`. Do not edit these files by hand: change the data file.
 
 The demo in the README is `docs/public/demo.gif`. To make it again, install [vhs](https://github.com/charmbracelet/vhs) and run `vp run build && vhs docs/demo.tape`.

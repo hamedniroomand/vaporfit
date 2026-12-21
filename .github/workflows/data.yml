@@ -7,7 +7,9 @@ on:
       - 'repros/**'
       - 'scripts/check-data.ts'
       - 'scripts/changed-probes.ts'
+      - 'src/data/**'
       - 'src/upkeep/**'
+      - '.github/workflows/data.yml'
 
 permissions:
   contents: read
@@ -29,9 +31,14 @@ jobs:
           cache: true
       - name: Install Chrome
         uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2
-      - name: Loader checks
-        run: vpx scripts/check-data.ts | tee "$RUNNER_TEMP/data-check.txt"
+      - name: Data check
+        # pipefail: the step fails when the check fails, not only when tee fails.
+        run: |
+          set -euo pipefail
+          vpx scripts/check-data.ts 2>&1 | tee "$RUNNER_TEMP/data-check.txt"
       - name: Probes of the changed libraries
+        # Runs after a failed data check too, so the comment has both results.
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD -- data/libraries repros > "$RUNNER_TEMP/changed.txt"

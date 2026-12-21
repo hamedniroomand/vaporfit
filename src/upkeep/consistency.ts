@@ -133,12 +133,12 @@ export function nameProblems(rows: readonly LibraryFile[]): string[] {
   return problems;
 }
 
+/** The status, the probes and the names of the rows. */
+export function consistencyProblems(rows: readonly LibraryFile[], repoRoot: string): string[] {
+  return [...statusProblems(rows), ...probeProblems(rows, repoRoot), ...nameProblems(rows)];
+}
+
 export function assertConsistent(dataDirectory: string, repoRoot: string): void {
-  const rows = readLibraries(dataDirectory);
-  const problems = [
-    ...statusProblems(rows),
-    ...probeProblems(rows, repoRoot),
-    ...nameProblems(rows),
-  ];
+  const problems = consistencyProblems(readLibraries(dataDirectory), repoRoot);
   if (problems.length > 0) throw new VaporfitError(problems.join('\n'));
 }
