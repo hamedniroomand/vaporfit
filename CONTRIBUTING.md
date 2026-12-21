@@ -118,7 +118,7 @@ The command does not change `data/`, `test/fixtures/` or the reports in `docs/4.
 
 1. Run `vp run repros`. A probe that gives a different result needs a person. Do not change `expected` only to make the run pass.
 2. Run `vp check` and `vp test`.
-3. Change `verified.vue` only in the rows that the probes verified.
+3. Change `verified.vue` only in the rows and the rules that the probes verified. `test/analyze/oracle.test.ts` lists the probe of each rule. A rule with no probe, for example `vapor/options-api`, needs a check of its sources at the new version.
 
 ## The weekly data check
 
@@ -178,7 +178,7 @@ A function has no more than four parameters. Put values that go together in one 
 
 ### Add a rule
 
-A rule that needs one file is a function `(file: FileContext) => Finding[]` in `src/rules/`. Add the function to the list in `src/rules/file-rules.ts`. A rule that needs more than one file is a function `(link: LinkContext, file: FileAnalysis) => PlacedFinding[]` in `src/link/`. Add it to the list in `src/link/link.ts`. Add the rule data in `data/rules/` and a test that fails without the rule.
+A rule that needs one file is a function `(file: FileContext) => Finding[]` in `src/rules/`. Add the function to the list in `src/rules/file-rules.ts`. A rule that needs more than one file is a function `(link: LinkContext, file: FileAnalysis) => PlacedFinding[]` in `src/link/`. Add it to the list in `src/link/link.ts`. Add the rule data in `data/rules/` and a test that fails without the rule. When the failure shows in a browser, add a probe in `repros/` and add it to the list in `test/analyze/oracle.test.ts`.
 
 ## Run the tests
 
