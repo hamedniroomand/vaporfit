@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: false
+overrides:
+  tar: 8.1.10
+  vue: $vue
