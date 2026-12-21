@@ -111,7 +111,13 @@ function issueBody(items: readonly string[]): string {
   return `${items.map(item => `- ${item}`).join('\n')}\n`;
 }
 
-function writeBodies(plan: WeeklyPlan): void {
+/** Writes the changeset of the moved rows, so the weekly commit has one. */
+function writeChangeset(repoRoot: string, plan: WeeklyPlan, date: string): void {
+  if (plan.changeset === null) return;
+  writeFileSync(path.join(repoRoot, '.changeset', `weekly-data-${date}.md`), plan.changeset);
+}
+
+function writeBodies(plan: WeeklyPlan, date: string): void {
   const outDir = process.env.WEEKLY_OUT ?? mkdtempSync(path.join(tmpdir(), 'vaporfit-weekly-'));
   mkdirSync(outDir, { recursive: true });
   writeFileSync(path.join(outDir, 'pr-body.md'), `${plan.description}\n`);
@@ -119,6 +125,7 @@ function writeBodies(plan: WeeklyPlan): void {
   setOutput('changed', plan.changedFiles.length > 0 ? 'true' : 'false');
   setOutput('close_issue', plan.closeIssue ? 'true' : 'false');
   setOutput('out', outDir);
+  setOutput('date', date);
   writeLine(plan.description);
 }
 
@@ -133,6 +140,7 @@ export async function runWeekly(): Promise<void> {
     const npmLatest = await readNpmLatest(rows);
     const vueTags = await readVueTags();
     const toolVue = currentVue(repoRoot);
+    const date = today();
     const selected = selectedProbes(rows, npmLatest);
     const { probes, installed } = await observeSelected(repoRoot, selected, toolVue);
     const issueStates = await readIssueStates(rows);
@@ -143,11 +151,12 @@ export async function runWeekly(): Promise<void> {
       toolVue,
       probes,
       issueStates,
-      date: today(),
+      date,
     });
     writeChanged(path.join(repoRoot, 'data'), plan);
     writeMovedProbes(repoRoot, plan, installed);
-    writeBodies(plan);
+    writeChangeset(repoRoot, plan, date);
+    writeBodies(plan, date);
   } catch (error) {
     fail(error);
   }

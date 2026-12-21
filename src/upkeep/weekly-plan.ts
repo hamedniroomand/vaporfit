@@ -2,6 +2,7 @@ import type { Library } from '#data/types.ts';
 import { compareVersions, isNewerVersion, isVue36OrLater } from '#semver.ts';
 
 import { testedProbePaths } from './probes.ts';
+import { weeklyChangeset } from './weekly-changeset.ts';
 
 export interface VueTags {
   latest: string;
@@ -41,6 +42,8 @@ export interface WeeklyPlan {
   newerVue: string | null;
   /** The probes of the rows that moved. Their repository copy gets the versions they tested. */
   movedProbes: string[];
+  /** The text of `.changeset/weekly-data-<date>.md`, or null when no row moved. */
+  changeset: string | null;
 }
 
 interface RowUpdate {
@@ -267,5 +270,12 @@ export function planWeeklyUpdate(input: WeeklyInput): WeeklyPlan {
     closeIssue: personItems.length === 0,
     newerVue: newer,
     movedProbes: unique(moved.flatMap(row => testedProbePaths(row.entry.data))),
+    changeset: weeklyChangeset(
+      moved.map(row => ({
+        package: row.entry.data.package,
+        version: row.entry.data.verified.version,
+      })),
+      input.toolVue,
+    ),
   };
 }
