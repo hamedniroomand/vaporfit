@@ -1,5 +1,4 @@
-@import '@fontsource-variable/fraunces/full.css';
-@import '@fontsource-variable/geist';
+@import '@fontsource-variable/archivo/wdth.css';
 @import '@fontsource-variable/geist-mono';
 @import 'tailwindcss/theme.css';
 @import 'tailwindcss/utilities.css';
@@ -13,85 +12,97 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-card: var(--card);
-  --color-accent: var(--accent);
-  --color-ring: var(--ring);
   --color-brand: var(--brand);
-  --color-success: var(--success);
-  --color-success-tint: var(--success-tint);
-  --color-success-border: var(--success-border);
-  --color-warning: var(--warning);
-  --color-warning-tint: var(--warning-tint);
-  --color-warning-border: var(--warning-border);
-  --color-danger: var(--danger);
-  --shadow-small: 0 1px 2px rgb(0 0 0 / 0.06);
-  --shadow-menu:
-    0 1px 1px rgb(0 0 0 / 0.02), 0 4px 8px -4px rgb(0 0 0 / 0.04),
-    0 16px 24px -8px rgb(0 0 0 / 0.06);
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+/*
+ * The site is a proof sheet. The four process inks have fixed jobs:
+ * key is the text, magenta is the mark of the proofreader (links, the open page, a caret),
+ * cyan is the focus ring and yellow is the highlight of a selection.
+ * Crop marks and registration marks print in registration color, which is the key ink.
+ */
 :root {
-  --vf-display: 'Fraunces Variable', ui-serif, Georgia, serif;
-  --vf-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --vf-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --vf-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --ink-c: #00a3e0;
+  --ink-m: #e5007d;
+  --ink-y: #ffe100;
+  --ink-k: #16181d;
 
   --background: #fff;
-  --foreground: #1a1330;
-  --muted: #f2f1f7;
-  --muted-foreground: #565170;
-  --border: rgb(26 19 48 / 0.11);
-  --card: #faf9fd;
-  --accent: #eae8f2;
-  --ring: #0072f5;
-  --brand: oklch(51.4% 0.128 54.3);
-  --success: #297a3a;
-  --success-tint: #effbef;
-  --success-border: #c6f1c7;
-  --warning: #a35200;
-  --warning-tint: #fff6e0;
-  --warning-border: #f5d99a;
-  --danger: #cb2a2f;
-  --danger-tint: #fdeeee;
-  --danger-border: #f6c9cb;
+  --foreground: #16181d;
+  --muted: #f2f3f5;
+  --muted-foreground: #555b66;
+  --border: rgb(22 24 29 / 0.12);
+  --card: #f8f9fa;
+  --accent: #eceef1;
+  --ring: #0089c4;
+  --brand: #c4006c;
+  --mark: color-mix(in oklab, var(--foreground) 50%, transparent);
+  --highlight: #fff27a;
+
+  --success: #1d7a3e;
+  --success-tint: #ecf8ef;
+  --success-border: #b9e4c6;
+  --warning: #9a5200;
+  --warning-tint: #fff5dc;
+  --warning-border: #f1d394;
+  --danger: #c81e3a;
+  --danger-tint: #fdedf0;
+  --danger-border: #f4c4cd;
+
+  /* A registration mark: a circle with a cross through it. Used as a mask, so it takes currentcolor. */
+  --vf-reg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.25'%3E%3Ccircle cx='12' cy='12' r='6.5'/%3E%3Ccircle cx='12' cy='12' r='2.6'/%3E%3Cpath d='M12 0v24M0 12h24'/%3E%3C/svg%3E");
 }
 
 .dark {
-  --background: #0b0d24;
-  --foreground: #eeedf7;
-  --muted: #1b1e42;
-  --muted-foreground: #a9abc9;
-  --border: rgb(186 192 255 / 0.15);
-  --card: #131636;
-  --accent: #262a55;
-  --ring: #52a8ff;
-  --brand: oklch(79.9% 0.17 73.2);
-  --success: #62c073;
-  --success-tint: #0b2212;
-  --success-border: #0c451b;
-  --warning: #f2a20d;
-  --warning-tint: #2a1a00;
-  --warning-border: #5c3b00;
-  --danger: #ff6166;
-  --danger-tint: #2d0f14;
-  --danger-border: #5c1a22;
+  --ink-c: #29c2f2;
+  --ink-m: #ff4fae;
+  --ink-y: #ffe94d;
+  --ink-k: #eceef1;
+
+  --background: #111317;
+  --foreground: #eceef1;
+  --muted: #1b1e24;
+  --muted-foreground: #a3a8b3;
+  --border: rgb(236 238 241 / 0.13);
+  --card: #16191e;
+  --accent: #23272e;
+  --ring: #4cc9f0;
+  --brand: #ff6cbf;
+  --highlight: rgb(255 233 77 / 0.32);
+
+  --success: #5fca82;
+  --success-tint: #0e2417;
+  --success-border: #1d4a2c;
+  --warning: #f2b04a;
+  --warning-tint: #2a1c05;
+  --warning-border: #5a3e0c;
+  --danger: #ff6f86;
+  --danger-tint: #2c1016;
+  --danger-border: #5e1d2a;
 }
 
-/* The VitePress theme reads the same colors as the landing page. */
+/* The VitePress theme reads the same colors. */
 :root,
 .dark {
   --vp-c-bg: var(--background);
   --vp-c-bg-alt: var(--card);
-  --vp-c-bg-elv: var(--card);
+  --vp-c-bg-elv: var(--background);
   --vp-c-bg-soft: var(--muted);
   --vp-c-text-1: var(--foreground);
   --vp-c-text-2: var(--muted-foreground);
+  --vp-c-text-3: color-mix(in oklab, var(--muted-foreground) 80%, var(--background));
   --vp-c-divider: var(--border);
   --vp-c-gutter: var(--border);
   --vp-c-border: var(--border);
   --vp-c-brand-1: var(--brand);
-  --vp-c-brand-2: color-mix(in oklab, var(--brand) 85%, var(--foreground));
+  --vp-c-brand-2: color-mix(in oklab, var(--brand) 82%, var(--foreground));
   --vp-c-brand-3: var(--brand);
-  --vp-c-brand-soft: color-mix(in oklab, var(--brand) 14%, transparent);
+  --vp-c-brand-soft: color-mix(in oklab, var(--brand) 12%, transparent);
   --vp-button-brand-bg: var(--foreground);
   --vp-button-brand-text: var(--background);
   --vp-sidebar-bg-color: var(--background);
@@ -101,115 +112,164 @@
   --vp-code-bg: var(--muted);
   --vp-font-family-base: var(--font-sans);
   --vp-font-family-mono: var(--font-mono);
+  --vp-c-tip-1: var(--brand);
 }
 
-.vp-doc h1,
-.vp-doc h2,
-.landing h1,
-.landing h2,
-.vf-display {
-  font-family: var(--vf-display);
-  font-variation-settings:
-    'SOFT' 70,
-    'WONK' 0;
-  letter-spacing: -0.015em;
+html {
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 28%, transparent) transparent;
+  caret-color: var(--ink-m);
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--brand) 35%, transparent);
+  color: var(--foreground);
+  background: var(--highlight);
 }
 
-/* The header of the landing page is on the dark sky of the hero, in the light theme too. */
-html[data-vf-hero] .VPNav {
-  --vp-c-text-1: #fafafa;
-  --vp-c-text-2: rgb(255 255 255 / 0.78);
-  --vp-c-text-3: rgb(255 255 255 / 0.6);
-  --vp-c-brand-1: #fff;
-  --vp-c-divider: transparent;
-  --vp-c-gutter: transparent;
-  --vp-c-bg-alt: rgb(255 255 255 / 0.12);
-  --vp-nav-bg-color: transparent;
+:focus-visible {
+  outline-color: var(--ring);
 }
 
-html[data-vf-hero] .VPNavBar,
-html[data-vf-hero] .VPNavBar .content-body {
-  background: transparent !important;
-  backdrop-filter: none;
+/* Display type: Archivo, wide. The reading text stays at the normal width. */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vf-display {
+  font-family: var(--font-sans);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-html[data-vf-hero] .VPNavBarHamburger .container > span {
-  background-color: #fff;
+/* ---------------------------------------------------------------------------------------------
+ * Print marks
+ * ------------------------------------------------------------------------------------------- */
+
+/* Crop marks at the four corners, outside the box, in line with its edges. */
+.vf-crop {
+  --crop-gap: 5px;
+  --crop-len: 11px;
+  --crop: var(--mark);
+
+  position: relative;
 }
 
-html[data-vf-hero] .VPNavBarSearchButton {
-  color: #fff;
-}
+.vf-crop::before {
+  --o: calc(var(--crop-gap) + var(--crop-len));
 
-/* Vapor behind the top of a docs page. It has the colors of the sky of the landing page. */
-.Layout {
-  isolation: isolate;
-}
-
-.vf-wash {
   position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: 30rem;
-  overflow: hidden;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
-  mask-image: linear-gradient(to bottom, #000 30%, transparent);
-}
-
-/* Each layer has its pattern two times, so the move to the left has no seam. */
-.vf-wash::before,
-.vf-wash::after {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 200%;
+  inset: calc(-1 * var(--o));
+  z-index: 0;
   content: '';
-  background-repeat: repeat-x;
-  background-size: 50% 100%;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--crop) 0 0) left 0 top var(--o) / var(--crop-len) 1px,
+    linear-gradient(var(--crop) 0 0) left var(--o) top 0 / 1px var(--crop-len),
+    linear-gradient(var(--crop) 0 0) right 0 top var(--o) / var(--crop-len) 1px,
+    linear-gradient(var(--crop) 0 0) right var(--o) top 0 / 1px var(--crop-len),
+    linear-gradient(var(--crop) 0 0) left 0 bottom var(--o) / var(--crop-len) 1px,
+    linear-gradient(var(--crop) 0 0) left var(--o) bottom 0 / 1px var(--crop-len),
+    linear-gradient(var(--crop) 0 0) right 0 bottom var(--o) / var(--crop-len) 1px,
+    linear-gradient(var(--crop) 0 0) right var(--o) bottom 0 / 1px var(--crop-len);
+  background-repeat: no-repeat;
 }
 
-.vf-wash::before {
-  background-image:
-    radial-gradient(ellipse 22% 60% at 30% -8%, rgb(168 80 106 / 0.3), transparent 70%),
-    radial-gradient(ellipse 26% 70% at 58% -14%, rgb(245 166 35 / 0.36), transparent 70%),
-    radial-gradient(ellipse 20% 56% at 84% -6%, rgb(95 58 108 / 0.3), transparent 70%);
-  filter: blur(24px);
-  animation: vf-drift 70s linear infinite;
+/* A registration mark as an element. Its size is the font size. */
+.vf-reg {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  color: var(--mark);
+  background: currentcolor;
+  -webkit-mask: var(--vf-reg) center / contain no-repeat;
+  mask: var(--vf-reg) center / contain no-repeat;
 }
 
-.vf-wash::after {
-  display: none;
-  background-image:
-    radial-gradient(1.2px 1.2px at 12% 22%, #fff, transparent),
-    radial-gradient(1px 1px at 27% 48%, rgb(255 255 255 / 0.7), transparent),
-    radial-gradient(1.4px 1.4px at 41% 14%, #fff, transparent),
-    radial-gradient(1px 1px at 56% 36%, rgb(255 255 255 / 0.7), transparent),
-    radial-gradient(1.3px 1.3px at 68% 9%, #fff, transparent),
-    radial-gradient(1px 1px at 79% 42%, rgb(255 255 255 / 0.8), transparent),
-    radial-gradient(1.2px 1.2px at 91% 27%, #fff, transparent);
-  background-size: 37rem 23rem;
-  opacity: 0.7;
+/* A rule with a registration mark in the middle. The ends break into dashes. */
+.vf-rule {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  color: var(--mark);
 }
 
-.dark .vf-wash::before {
-  background-image:
-    radial-gradient(ellipse 22% 60% at 30% -8%, rgb(168 80 106 / 0.42), transparent 70%),
-    radial-gradient(ellipse 26% 70% at 58% -14%, rgb(234 138 76 / 0.3), transparent 70%),
-    radial-gradient(ellipse 20% 56% at 84% -6%, rgb(120 130 255 / 0.34), transparent 70%);
+.vf-rule::before,
+.vf-rule::after {
+  flex: 1;
+  height: 1px;
+  content: '';
+  background:
+    linear-gradient(currentcolor 0 0) var(--solid-side, right) / 70% 1px no-repeat,
+    repeating-linear-gradient(to right, currentcolor 0 10px, transparent 10px 18px);
+  opacity: 0.6;
+  -webkit-mask: linear-gradient(to var(--fade-to, left), #000 55%, transparent);
+  mask: linear-gradient(to var(--fade-to, left), #000 55%, transparent);
 }
 
-.dark .vf-wash::after {
-  display: block;
+.vf-rule::after {
+  --solid-side: left;
+  --fade-to: right;
 }
 
-@keyframes vf-drift {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+.vf-rule .vf-reg {
+  font-size: 1.125rem;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Header and sidebar
+ * ------------------------------------------------------------------------------------------- */
+
+.VPNavBar .title {
+  font-stretch: 118%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.VPNavBarMenuLink.active {
+  text-decoration: underline 2px;
+  text-decoration-color: var(--ink-m);
+  text-underline-offset: 0.55em;
+}
+
+.VPNavBarSearchButton {
+  border-radius: 4px !important;
+}
+
+/* The group titles of the sidebar are wide, as the headings are. */
+.VPSidebar .VPSidebarItem.level-0 > .item .text {
+  font-size: 0.8125rem;
+  font-stretch: 118%;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.VPSidebar .VPSidebarItem.level-1 > .item,
+.VPSidebar .VPSidebarItem.level-2 > .item {
+  position: relative;
+}
+
+/* The open page has a registration mark in magenta beside its name. */
+.VPSidebar .VPSidebarItem.is-active:not(.level-0) > .item::before {
+  position: absolute;
+  top: 50%;
+  left: -1.05rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  content: '';
+  background: var(--ink-m);
+  -webkit-mask: var(--vf-reg) center / contain no-repeat;
+  mask: var(--vf-reg) center / contain no-repeat;
+  transform: translateY(-50%);
+}
+
+.VPSidebar .VPSidebarItem.is-active > .item .link > .text {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.VPSidebar .VPSidebarItem .link:hover > .text {
+  color: var(--brand);
 }
 
 @media (min-width: 60rem) {
@@ -218,26 +278,80 @@ html[data-vf-hero] .VPNavBarSearchButton {
   }
 }
 
+.VPDocAsideOutline .outline-marker {
+  width: 2px;
+  background-color: var(--ink-m);
+  border-radius: 0;
+}
+
+.VPDocAsideOutline .outline-link.active {
+  color: var(--foreground);
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Docs pages: a calm column in the frame of the proof
+ * ------------------------------------------------------------------------------------------- */
+
 /* The header of a docs page: the section, the title, the lead text and the copy button. */
 .vp-doc .vf-head {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 0 1.5rem;
   align-items: start;
-  padding-bottom: 1.75rem;
-  margin-bottom: 1.75rem;
-  border-bottom: 1px solid var(--border);
+  padding-bottom: 2rem;
+  margin-bottom: 2.25rem;
+}
+
+/* The rule under the header ends in a registration mark at the left. */
+.vp-doc .vf-head::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.75rem;
+  content: '';
+  background: var(--mark);
+  -webkit-mask:
+    var(--vf-reg) left center / 0.75rem 0.75rem no-repeat,
+    linear-gradient(rgb(0 0 0 / 0.35) 0 0) left 1.1rem center / 100% 1px no-repeat;
+  mask:
+    var(--vf-reg) left center / 0.75rem 0.75rem no-repeat,
+    linear-gradient(rgb(0 0 0 / 0.35) 0 0) left 1.1rem center / 100% 1px no-repeat;
+  transform: translateY(50%);
+}
+
+/* A strip of the four inks at the right end of the rule under the header. */
+.vp-doc .vf-head::before {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 3.5rem;
+  height: 0.5rem;
+  content: '';
+  background: linear-gradient(
+    to right,
+    var(--ink-c) 0 22%,
+    transparent 22% 26%,
+    var(--ink-m) 26% 48%,
+    transparent 48% 52%,
+    var(--ink-y) 52% 74%,
+    transparent 74% 78%,
+    var(--ink-k) 78%
+  );
+  box-shadow: 0 0 0 0.4rem var(--vp-c-bg);
+  transform: translateY(50%);
 }
 
 .vp-doc .vf-crumb {
   grid-column: 1 / -1;
-  margin: 0 0 0.75rem;
-  font-size: 0.875rem;
+  margin: 0 0 0.9rem;
+  font-size: 0.8125rem;
+  font-stretch: 112%;
+  font-weight: 600;
   line-height: 1.4;
 }
 
 .vp-doc .vf-crumb a {
-  font-weight: 500;
   color: var(--muted-foreground);
   text-decoration: none;
 }
@@ -248,14 +362,11 @@ html[data-vf-hero] .VPNavBarSearchButton {
 
 .vp-doc .vf-head h1 {
   grid-column: 1;
-  font-size: clamp(2.25rem, 4.4vw, 3rem);
-  font-weight: 500;
-  font-variation-settings:
-    'SOFT' 100,
-    'WONK' 0;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+  font-size: clamp(2.125rem, 4.2vw, 2.875rem);
+  font-stretch: 116%;
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 .vp-doc .vf-head h1 code {
@@ -269,7 +380,7 @@ html[data-vf-hero] .VPNavBarSearchButton {
 
 .vp-doc .vf-head .markdown-copy-buttons {
   grid-column: 2;
-  margin: 0.5rem 0 0;
+  margin: 0.4rem 0 0;
 }
 
 .vp-doc .vf-head .vf-lead {
@@ -283,48 +394,161 @@ html[data-vf-hero] .VPNavBarSearchButton {
 
 .vp-doc h2 {
   padding-top: 0;
-  margin-top: 3.25rem;
-  font-size: 1.75rem;
-  font-weight: 500;
+  margin-top: 3.5rem;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
   border-top: 0;
 }
 
 .vp-doc h3 {
-  font-weight: 600;
+  margin-top: 2.25rem;
+  font-size: 1.1875rem;
+  font-stretch: 108%;
+  font-weight: 650;
+}
+
+/* The anchor of a heading is a registration mark that shows on hover. */
+.vp-doc .header-anchor::before {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  content: '';
+  background: var(--ink-m);
+  -webkit-mask: var(--vf-reg) center / contain no-repeat;
+  mask: var(--vf-reg) center / contain no-repeat;
+  vertical-align: 0.05em;
 }
 
 .vp-doc p,
 .vp-doc li {
   max-width: 68ch;
+  line-height: 1.7;
+}
+
+.vp-doc a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.vp-doc a:hover {
+  text-decoration-color: var(--ink-m);
+  text-decoration-thickness: 2px;
+}
+
+.vp-doc strong {
+  font-weight: 650;
 }
 
 .vp-doc :not(pre) > code {
+  padding: 0.12em 0.38em;
+  font-size: 0.86em;
   border: 1px solid var(--border);
+  border-radius: 3px;
 }
 
-/* A code block and a table have the frame of the report on the landing page. */
+/* A code block and a table are proofs: a flat frame with crop marks. */
 .vp-doc div[class*='language-'],
-.vp-doc table {
+.vp-doc .vf-table {
+  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 1rem;
-  box-shadow: 0 0 0 0.3rem color-mix(in oklab, var(--muted) 55%, transparent);
 }
 
-.vp-doc table {
+.vp-doc div[class*='language-'] > span.lang {
+  top: 0.55rem;
+  right: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.vp-doc div[class*='language-'] > button.copy {
+  border-radius: 3px;
+}
+
+@media (min-width: 40rem) {
+  .vp-doc div[class*='language-'] {
+    margin: 1.75rem 0;
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .vp-doc div[class*='language-']::before,
+  .vp-doc .vf-table::before {
+    --o: 16px;
+
+    position: absolute;
+    inset: -17px;
+    content: '';
+    pointer-events: none;
+    background:
+      linear-gradient(var(--mark) 0 0) left 0 top var(--o) / 11px 1px,
+      linear-gradient(var(--mark) 0 0) left var(--o) top 0 / 1px 11px,
+      linear-gradient(var(--mark) 0 0) right 0 top var(--o) / 11px 1px,
+      linear-gradient(var(--mark) 0 0) right var(--o) top 0 / 1px 11px,
+      linear-gradient(var(--mark) 0 0) left 0 bottom var(--o) / 11px 1px,
+      linear-gradient(var(--mark) 0 0) left var(--o) bottom 0 / 1px 11px,
+      linear-gradient(var(--mark) 0 0) right 0 bottom var(--o) / 11px 1px,
+      linear-gradient(var(--mark) 0 0) right var(--o) bottom 0 / 1px 11px;
+    background-repeat: no-repeat;
+  }
+}
+
+.vp-doc .vf-table {
   width: fit-content;
   max-width: 100%;
-  margin: 1.5rem 0.3rem;
+  margin: 1.75rem 0;
+}
+
+.vp-doc .vf-table table {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  background: transparent;
+  border: 0;
+}
+
+.vp-doc tr,
+.vp-doc tr:nth-child(2n) {
+  background: transparent;
+  border-top: 0;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .vp-doc tr:last-child td {
   border-bottom: 0;
 }
 
+/* The head of a table sits on a rule of key ink, as in a printed table. */
+.vp-doc th {
+  font-size: 0.8125rem;
+  font-stretch: 108%;
+  font-weight: 650;
+  color: var(--foreground);
+  text-align: left;
+  background: transparent;
+  border-bottom: 1.5px solid var(--foreground);
+}
+
+.vp-doc td code {
+  white-space: nowrap;
+}
+
+/* The verdict words are stamps: a frame with an inner rule, as on a rubber stamp. */
 .vp-doc .vf-verdict {
-  padding-inline: 0.5em;
-  font-weight: 500;
-  border-radius: 999px;
+  padding: 0.14em 0.5em;
+  font-weight: 600;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px var(--background);
 }
 
 .vp-doc .vf-ready {
@@ -339,98 +563,66 @@ html[data-vf-hero] .VPNavBarSearchButton {
   border-color: var(--danger-border);
 }
 
-.vp-doc .vf-unknown {
-  color: var(--warning);
-  background: var(--warning-tint);
-  border-color: var(--warning-border);
-}
-
-/* The labels of a library: partial is amber, and unknown is gray, as in the library table. */
+.vp-doc .vf-unknown,
 .vp-doc .vf-partial {
   color: var(--warning);
   background: var(--warning-tint);
   border-color: var(--warning-border);
 }
 
+/* On a library page, unknown is gray, as in the library table. */
 .vf-library .vp-doc .vf-unknown {
   color: var(--muted-foreground);
   background: var(--muted);
   border-color: var(--border);
 }
 
-.vp-doc table {
-  font-size: 0.875rem;
+.vp-doc blockquote {
+  border-left: 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  background: linear-gradient(var(--ink-m) 0 0) left / 2px 100% no-repeat;
 }
 
-.vp-doc tr,
-.vp-doc tr:nth-child(2n) {
-  background: transparent;
+.vp-doc hr {
+  height: 0.75rem;
+  margin: 3rem 0;
+  border: 0;
+  background: var(--mark);
+  -webkit-mask:
+    var(--vf-reg) center / 0.75rem no-repeat,
+    linear-gradient(#000 0 0) left 0 center / calc(50% - 1.2rem) 1px no-repeat,
+    linear-gradient(#000 0 0) right 0 center / calc(50% - 1.2rem) 1px no-repeat;
+  mask:
+    var(--vf-reg) center / 0.75rem no-repeat,
+    linear-gradient(#000 0 0) left 0 center / calc(50% - 1.2rem) 1px no-repeat,
+    linear-gradient(#000 0 0) right 0 center / calc(50% - 1.2rem) 1px no-repeat;
+}
+
+/* The links to the previous and the next page. */
+.VPDocFooter .prev-next {
   border-top: 0;
 }
 
-.vp-doc th,
-.vp-doc td {
-  border: 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.vp-doc th {
-  font-weight: 600;
-  color: var(--muted-foreground);
-  text-align: left;
-  background: transparent;
-}
-
-/* The sidebar: a serif title for each group, and the mark of the logo at the open page. */
-.VPSidebar .VPSidebarItem.level-0 > .item .text {
-  font-family: var(--vf-display);
-  font-size: 1.0625rem;
-  font-weight: 500;
-  font-variation-settings:
-    'SOFT' 70,
-    'WONK' 0;
-}
-
-.VPSidebar .VPSidebarItem.is-active > .item .link > .text {
-  font-weight: 500;
-}
-
-.VPSidebar .VPSidebarItem.level-1.is-active > .item::before {
-  position: absolute;
-  top: 50%;
-  left: -0.875rem;
-  width: 0.375rem;
-  height: 0.375rem;
-  content: '';
-  background: var(--brand);
-  border-radius: 50%;
-  box-shadow:
-    0.3rem -0.45rem 0 -0.06rem color-mix(in oklab, var(--brand) 55%, transparent),
-    0.5rem -0.85rem 0 -0.11rem color-mix(in oklab, var(--brand) 30%, transparent);
-  transform: translateY(-50%);
-}
-
-.VPSidebar .VPSidebarItem.level-1 > .item {
-  position: relative;
-}
-
-/* The links to the previous page and the next page are rows, as on the landing page. */
 .VPDocFooter .pager-link {
-  padding: 1.1rem 0.25rem;
-  border: 0;
-  border-top: 1px solid var(--border);
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
   border-radius: 0;
-  transition: padding 0.3s var(--vf-ease);
+  transition: border-color 0.2s;
 }
 
 .VPDocFooter .pager-link:hover {
-  padding-inline: 0.75rem;
+  border-color: var(--foreground);
+}
+
+.VPDocFooter .pager-link .desc {
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 .VPDocFooter .pager-link .title {
-  font-family: var(--vf-display);
-  font-size: 1.25rem;
-  font-weight: 500;
+  font-size: 1.125rem;
+  font-stretch: 112%;
+  font-weight: 700;
   color: var(--foreground);
 }
 
@@ -438,8 +630,8 @@ html[data-vf-hero] .VPNavBarSearchButton {
   color: var(--brand);
 }
 
-.VPDocFooter .prev-next {
-  border-top: 0;
+.VPDocFooter .edit-link-button {
+  font-weight: 500;
 }
 
 @media (max-width: 47.99rem) {
@@ -453,20 +645,6 @@ html[data-vf-hero] .VPNavBarSearchButton {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .vf-wash::before {
-    animation: none;
-  }
-
-  .VPDocFooter .pager-link {
-    transition: none;
-  }
-}
-
-.VPSidebar {
-  border-right: 1px solid var(--border);
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -476,44 +654,20 @@ html[data-vf-hero] .VPNavBarSearchButton {
   white-space: nowrap;
 }
 
-/* A block with `data-reveal` shows its `.vf-r` children one after the other. `--i` sets the order. */
-[data-reveal='out'] .vf-r {
-  opacity: 0;
-  transform: translateY(18px);
-}
-
-[data-reveal='in'] .vf-r {
-  animation: vf-rise 0.8s var(--vf-ease) both;
-  animation-delay: calc(var(--i, 0) * 90ms);
-}
-
-@keyframes vf-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-
-/* The line at the top of a docs page that shows how far the reader is. */
+/* The line at the top of a page that shows how far the reader is. */
 .vf-progress {
   position: fixed;
   inset: 0 0 auto;
   z-index: 60;
   height: 2px;
-  background: var(--brand);
+  background: var(--ink-m);
   transform: scaleX(var(--vf-progress, 0));
   transform-origin: left;
   pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] .vf-r {
-    animation: none;
-    opacity: 1;
-    transform: none;
+  .VPDocFooter .pager-link {
+    transition: none;
   }
-}
-
-.vp-doc td code {
-  white-space: nowrap;
 }

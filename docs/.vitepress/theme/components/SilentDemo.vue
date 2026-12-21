@@ -6,48 +6,56 @@
 
   // The attribute that the Vapor button does not get.
   const ATTRIBUTE = ' aria-haspopup="dialog"';
-  const GHOST_MS = 2800;
+  const GHOST_MS = 2600;
 
   const root = ref<HTMLElement | null>(null);
   const reveal = useReveal(root);
   const open = ref(false);
   const clicks = ref(0);
-  // The page shows `<button>` at all times. When the demo comes into view, the attribute shows
-  // for a short time and then goes away.
+  // When the demo comes into view, the attribute shows for a short time and goes away. Then a
+  // caret, the mark of a proofreader, shows the place where it was. Without the animation, the
+  // caret shows from the start.
   const ghost = ref(false);
+  const marked = ref(true);
 
   watch(reveal, state => {
+    if (state === 'out') {
+      marked.value = false;
+    }
     if (state === 'in') {
       ghost.value = true;
       setTimeout(() => {
         ghost.value = false;
+        marked.value = true;
       }, GHOST_MS);
     }
   });
-
-  const button =
-    'rounded-md border border-border bg-background px-3.5 py-2 text-sm font-medium text-foreground ' +
-    'shadow-small transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 </script>
 
 <template>
   <figure
     ref="root"
-    class="silent-demo my-6"
-    :data-reveal="reveal"
+    class="demo"
   >
-    <div class="border-border shadow-menu grid overflow-hidden rounded-2xl border md:grid-cols-2">
+    <div class="vf-crop proofs">
       <section
-        class="vf-r bg-card flex flex-col gap-5 p-6 sm:p-8"
+        class="proof"
         aria-label="VDOM component"
       >
-        <code class="text-muted-foreground font-mono text-sm">&lt;script setup&gt;</code>
-        <div class="flex min-h-24 flex-col items-start gap-3">
+        <div class="top">
+          <code class="source">&lt;script setup&gt;</code>
+          <span
+            class="plates"
+            aria-hidden="true"
+            ><i class="c" /><i class="m" /><i class="y" /><i class="k"
+          /></span>
+        </div>
+        <div class="stage">
           <button
             type="button"
+            class="try"
             aria-haspopup="dialog"
             :aria-expanded="open"
-            :class="button"
             @click="open = !open"
           >
             Open dialog
@@ -55,32 +63,37 @@
           <Transition name="pop">
             <p
               v-if="open"
-              class="border-success-border bg-success-tint text-success m-0 w-full rounded-md border px-3 py-2 text-sm"
+              class="result is-ok"
             >
               The dialog is open.
             </p>
           </Transition>
         </div>
-        <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-mono text-xs">
-          <dt class="text-muted-foreground">HTML</dt>
-          <dd class="text-foreground m-0">&lt;button aria-haspopup="dialog"&gt;</dd>
-          <dt class="text-muted-foreground">Console</dt>
-          <dd class="text-foreground m-0">(empty)</dd>
+        <dl class="facts">
+          <dt>HTML</dt>
+          <dd>&lt;button aria-haspopup="dialog"&gt;</dd>
+          <dt>Console</dt>
+          <dd>(empty)</dd>
         </dl>
       </section>
 
       <section
-        class="vf-r border-border bg-card flex flex-col gap-5 border-t p-6 sm:p-8 md:border-t-0 md:border-l"
-        style="--i: 2"
+        class="proof"
         aria-label="Vapor component"
       >
-        <code class="text-muted-foreground font-mono text-sm">
-          &lt;script setup <span class="text-brand">vapor</span>&gt;
-        </code>
-        <div class="flex min-h-24 flex-col items-start gap-3">
+        <div class="top">
+          <code class="source">&lt;script setup <span class="flag">vapor</span>&gt;</code>
+          <!-- The same plates, with one plate missing. -->
+          <span
+            class="plates"
+            aria-hidden="true"
+            ><i class="c" /><i class="m missing" /><i class="y" /><i class="k"
+          /></span>
+        </div>
+        <div class="stage">
           <button
             type="button"
-            :class="button"
+            class="try"
             @click="clicks++"
           >
             Open dialog
@@ -88,16 +101,16 @@
           <Transition name="pop">
             <p
               v-if="clicks > 0"
-              class="border-warning-border bg-warning-tint text-warning m-0 w-full rounded-md border px-3 py-2 text-sm"
+              class="result is-dead"
               aria-live="polite"
             >
               Clicks: {{ clicks }}. Nothing opens.
             </p>
           </Transition>
         </div>
-        <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-mono text-xs">
-          <dt class="text-muted-foreground">HTML</dt>
-          <dd class="text-foreground m-0 whitespace-nowrap">
+        <dl class="facts">
+          <dt>HTML</dt>
+          <dd class="html">
             &lt;button<span
               v-if="ghost"
               class="ghost"
@@ -108,23 +121,226 @@
                 :style="{ '--i': index }"
                 >{{ char }}</span
               ></span
-            >&gt;
+            ><span
+              class="slot"
+              :data-marked="marked"
+              aria-hidden="true"
+              ><svg
+                class="caret"
+                viewBox="0 0 12 9"
+              >
+                <path d="M1 8 6 1.5 11 8" /></svg></span
+            >&gt;<span
+              class="note"
+              :data-marked="marked"
+              >no attribute</span
+            >
           </dd>
-          <dt class="text-muted-foreground">Console</dt>
-          <dd class="text-foreground m-0">(empty)</dd>
+          <dt>Console</dt>
+          <dd>(empty)</dd>
         </dl>
       </section>
     </div>
-    <figcaption
-      class="vf-r text-muted-foreground mt-4 text-sm"
-      style="--i: 4"
-    >
+    <figcaption class="caption">
       <slot />
     </figcaption>
   </figure>
 </template>
 
 <style scoped>
+  .demo {
+    margin: 0;
+  }
+
+  .proofs {
+    display: grid;
+    background: var(--background);
+    border: 1px solid var(--border);
+  }
+
+  .proof {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.75rem 1.5rem 1.5rem;
+  }
+
+  .proof + .proof {
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 48rem) {
+    .proofs {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .proof {
+      padding: 2rem 2.25rem 1.75rem;
+    }
+
+    .proof + .proof {
+      border-top: 0;
+      border-left: 1px solid var(--border);
+    }
+
+    /* A registration mark sits on the gutter between the two proofs. */
+    .proof + .proof::before {
+      position: absolute;
+      top: -0.5rem;
+      left: -0.5rem;
+      width: 1rem;
+      height: 1rem;
+      content: '';
+      background: var(--mark);
+      -webkit-mask: var(--vf-reg) center / contain no-repeat;
+      mask: var(--vf-reg) center / contain no-repeat;
+    }
+  }
+
+  .top {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* The plates of the proof. The Vapor proof has an empty place where a plate should be. */
+  .plates {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .plates i {
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--plate);
+  }
+
+  .plates .c {
+    --plate: var(--ink-c);
+  }
+
+  .plates .m {
+    --plate: var(--ink-m);
+  }
+
+  .plates .y {
+    --plate: var(--ink-y);
+  }
+
+  .plates .k {
+    --plate: var(--ink-k);
+  }
+
+  .plates .missing {
+    background: none;
+    outline: 1px dashed color-mix(in oklab, var(--ink-m) 70%, transparent);
+    outline-offset: -1px;
+  }
+
+  .source {
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    background: none;
+    border: 0;
+  }
+
+  .flag {
+    color: var(--brand);
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+    min-height: 4.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .stage {
+      min-height: 6rem;
+    }
+  }
+
+  .try {
+    height: 2.4rem;
+    padding-inline: 1rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--foreground);
+    cursor: pointer;
+    background: var(--background);
+    border: 1px solid color-mix(in oklab, var(--foreground) 28%, transparent);
+    border-radius: 4px;
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--foreground) 10%, transparent);
+    transition:
+      border-color 0.2s ease,
+      transform 0.16s var(--vf-ease);
+  }
+
+  .try:hover {
+    border-color: var(--foreground);
+  }
+
+  .try:active {
+    transform: scale(0.97);
+  }
+
+  .try:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .result {
+    width: 100%;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    border: 1px solid;
+    border-radius: 3px;
+  }
+
+  .is-ok {
+    color: var(--success);
+    background: var(--success-tint);
+    border-color: var(--success-border);
+  }
+
+  .is-dead {
+    color: var(--warning);
+    background: var(--warning-tint);
+    border-color: var(--warning-border);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem 1rem;
+    margin: 0;
+    padding-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    border-top: 1px dashed var(--border);
+  }
+
+  .facts dt {
+    color: var(--muted-foreground);
+  }
+
+  .facts dd {
+    margin: 0;
+    color: var(--foreground);
+  }
+
+  .html {
+    white-space: nowrap;
+  }
+
   /* Each character of the attribute goes up and away, then gives its space back. */
   .ghost span {
     display: inline-block;
@@ -132,7 +348,7 @@
     white-space: pre;
     color: var(--brand);
     animation: evaporate 1s ease-in both;
-    animation-delay: calc(0.9s + var(--i) * 35ms);
+    animation-delay: calc(0.8s + var(--i) * 32ms);
   }
 
   @keyframes evaporate {
@@ -142,6 +358,7 @@
       filter: blur(3px);
       transform: translateY(-1.2em);
     }
+
     100% {
       width: 0;
       opacity: 0;
@@ -149,19 +366,112 @@
     }
   }
 
+  /* The caret of a proofreader: it marks the place of the missing attribute, under the line. */
+  .slot {
+    position: relative;
+    display: inline-block;
+    width: 0.45ch;
+  }
+
+  .caret {
+    position: absolute;
+    top: 0.2em;
+    left: 50%;
+    width: 0.8rem;
+    height: 0.55rem;
+    overflow: visible;
+    fill: none;
+    stroke: var(--ink-m);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px) scale(0.7);
+    transform-origin: 50% 0;
+    transition:
+      opacity 0.25s var(--vf-ease),
+      transform 0.35s var(--vf-ease);
+  }
+
+  .slot[data-marked='true'] .caret {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+
+  /* The note in the margin, after a dashed leader. */
+  /* It sits on the top of the line, so the sans-serif text does not make the line taller. */
+  .note {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-left: 0.6rem;
+    vertical-align: top;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--brand);
+    opacity: 0;
+    transition: opacity 0.3s var(--vf-ease) 0.15s;
+  }
+
+  .note::before {
+    width: 1.5rem;
+    height: 0;
+    content: '';
+    border-top: 1px dashed currentcolor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--vf-ease) 0.1s;
+  }
+
+  .note[data-marked='true'] {
+    opacity: 1;
+  }
+
+  .note[data-marked='true']::before {
+    transform: none;
+  }
+
+  .caption {
+    max-width: 46rem;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+
+  .caption :deep(code) {
+    padding: 0.1em 0.35em;
+    font-size: 0.86em;
+    background: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+
+  .caption :deep(a) {
+    font-weight: 600;
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
   .pop-enter-active {
     transition:
-      opacity 0.25s ease-out,
-      transform 0.25s ease-out;
+      opacity 0.22s var(--vf-ease),
+      transform 0.22s var(--vf-ease);
   }
 
   .pop-enter-from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-4px);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pop-enter-active {
+    .pop-enter-active,
+    .try,
+    .caret,
+    .note,
+    .note::before {
       transition: none;
     }
   }
