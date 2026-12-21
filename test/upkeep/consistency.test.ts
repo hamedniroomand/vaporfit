@@ -74,7 +74,9 @@ describe('probes named by the data', () => {
       'libraries/radix-vue.json: repros/radix-vue-as-child expects works, the row needs breaks',
     );
   });
+});
 
+describe('versions that a probe pins', () => {
   it('fails when a probe pins another Vue version than verified.vue', () => {
     const copy = copyWith('libraries/pinia.json', value => {
       (value.verified as Json).vue = '3.6.0-rc.19';
@@ -82,6 +84,28 @@ describe('probes named by the data', () => {
 
     expect(probeProblems(readLibraries(copy), repoRoot)).toEqual([
       'libraries/pinia.json: repros/pinia-store pins vue 3.6.0-rc.20, verified.vue is 3.6.0-rc.19',
+    ]);
+  });
+
+  it('fails when a probe pins another package of the Vue repository than verified.vue', () => {
+    const copy = copyWith('libraries/vue__test-utils.json', value => {
+      (value.verified as Json).vue = '3.6.0-rc.19';
+    });
+
+    const problems = probeProblems(readLibraries(copy), repoRoot);
+    expect(problems).toContain(
+      'libraries/vue__test-utils.json: repros/vue-test-utils-mount pins @vue/server-renderer 3.6.0-rc.20, verified.vue is 3.6.0-rc.19',
+    );
+    expect(problems).toHaveLength(6);
+  });
+
+  it('fails when a probe pins another library version than verified.version', () => {
+    const copy = copyWith('libraries/pinia.json', value => {
+      (value.verified as Json).version = '4.2.0';
+    });
+
+    expect(probeProblems(readLibraries(copy), repoRoot)).toEqual([
+      'libraries/pinia.json: repros/pinia-store pins pinia 4.1.0, verified.version is 4.2.0',
     ]);
   });
 });

@@ -1,36 +1,16 @@
 import { spawn } from 'node:child_process';
-import {
-  appendFileSync,
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { appendFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
 
-import { isNewerVersion } from '#semver.ts';
-
-import { eachSeries, npmDistTags, run } from './command.ts';
-import { launchChrome, observeProbe } from './observe-probe.ts';
+import { currentVue } from './bump-vue.ts';
+import { eachSeries, npmDistTags } from './command.ts';
 import type { LibraryFile } from './probes.ts';
-import { readLibraries, testedProbePaths } from './probes.ts';
-import { failureReason, planWeeklyUpdate, vueVersionForProbe } from './weekly-plan.ts';
-import type { ProbeRun, VueTags, WeeklyPlan } from './weekly-plan.ts';
-
-interface PackageJson {
-  dependencies?: Record<string, string>;
-  devDependencies?: Record<string, string>;
-}
-
-interface SelectedProbe {
-  probe: string;
-  packageName: string;
-  version: string;
-}
+import { readLibraries } from './probes.ts';
+import { planWeeklyUpdate } from './weekly-plan.ts';
+import type { VueTags, WeeklyPlan } from './weekly-plan.ts';
+import { observeSelected, selectedProbes, writeMovedProbes } from './weekly-probes.ts';
 
 function writeLine(text: string): void {
   process.stdout.write(`${text}\n`);
@@ -57,97 +37,6 @@ async function readVueTags(): Promise<VueTags> {
   const tags = await npmDistTags('vue');
   if (tags.latest === undefined) throw new Error('npm vue has no latest tag');
   return { latest: tags.latest, rc: tags.rc ?? '(none)' };
-}
-
-function selectedProbes(
-  rows: readonly LibraryFile[],
-  npmLatest: Record<string, string>,
-): SelectedProbe[] {
-  const selected: SelectedProbe[] = [];
-  const seen = new Set<string>();
-  for (const row of rows) {
-    const latest = npmLatest[row.library.package];
-    if (latest === undefined || !isNewerVersion(latest, row.library.verified.version)) continue;
-    for (const probe of testedProbePaths(row.library)) {
-      if (seen.has(probe)) continue;
-      seen.add(probe);
-      selected.push({ probe, packageName: row.library.package, version: latest });
-    }
-  }
-  return selected;
-}
-
-function copyProbe(source: string, dest: string): void {
-  cpSync(source, dest, {
-    recursive: true,
-    filter: from => {
-      const base = path.basename(from);
-      return base !== 'node_modules' && base !== 'dist' && base !== 'pnpm-lock.yaml';
-    },
-  });
-}
-
-function pinVersions(packagePath: string, versions: Record<string, string>): string[] {
-  const pkg = JSON.parse(readFileSync(packagePath, 'utf8')) as PackageJson;
-  const missing: string[] = [];
-  for (const [name, version] of Object.entries(versions)) {
-    if (pkg.dependencies !== undefined && Object.hasOwn(pkg.dependencies, name)) {
-      pkg.dependencies[name] = version;
-    } else if (pkg.devDependencies !== undefined && Object.hasOwn(pkg.devDependencies, name)) {
-      pkg.devDependencies[name] = version;
-    } else missing.push(name);
-  }
-  writeFileSync(packagePath, `${JSON.stringify(pkg, null, 2)}\n`);
-  return missing;
-}
-
-async function installProbe(dest: string, versions: Record<string, string>): Promise<void> {
-  const missing = pinVersions(path.join(dest, 'package.json'), versions);
-  if (missing.length > 0) throw new Error(`the probe does not depend on ${missing.join(', ')}`);
-  await run('vp', ['install'], dest);
-  await run('vp', ['run', 'build'], dest);
-}
-
-function versionsFor(item: SelectedProbe, vueInstalled: string | null): Record<string, string> {
-  const versions: Record<string, string> = { [item.packageName]: item.version };
-  if (vueInstalled !== null) versions.vue = vueInstalled;
-  return versions;
-}
-
-async function observeSelected(
-  repoRoot: string,
-  selected: readonly SelectedProbe[],
-  vueInstalled: string | null,
-): Promise<Record<string, ProbeRun>> {
-  const probes: Record<string, ProbeRun> = {};
-  if (selected.length === 0) return probes;
-  const browser = await launchChrome();
-  try {
-    await eachSeries(selected, async item => {
-      const source = path.join(repoRoot, item.probe);
-      const dest = mkdtempSync(path.join(tmpdir(), 'vaporfit-probe-'));
-      try {
-        copyProbe(source, dest);
-        await installProbe(dest, versionsFor(item, vueInstalled));
-        probes[item.probe] = await observeProbe(
-          browser,
-          path.join(dest, 'dist'),
-          path.join(source, 'probe.mjs'),
-        );
-        writeLine(`${item.probe}: ${probes[item.probe]?.observed ?? 'error'}`);
-      } catch (error) {
-        const message = error instanceof Error ? error.message : 'the probe failed';
-        const reason = failureReason(message, dest);
-        probes[item.probe] = { expected: 'breaks', observed: 'error', reason };
-        writeLine(`${item.probe}: the probe did not finish\n${message}`);
-      } finally {
-        rmSync(dest, { recursive: true, force: true });
-      }
-    });
-  } finally {
-    await browser.close();
-  }
-  return probes;
 }
 
 function issueUrls(rows: readonly LibraryFile[]): string[] {
@@ -243,18 +132,21 @@ export async function runWeekly(): Promise<void> {
     const rows = readLibraries(path.join(repoRoot, 'data'));
     const npmLatest = await readNpmLatest(rows);
     const vueTags = await readVueTags();
-    const vueInstalled = vueVersionForProbe(vueTags);
-    const probes = await observeSelected(repoRoot, selectedProbes(rows, npmLatest), vueInstalled);
+    const toolVue = currentVue(repoRoot);
+    const selected = selectedProbes(rows, npmLatest);
+    const { probes, installed } = await observeSelected(repoRoot, selected, toolVue);
     const issueStates = await readIssueStates(rows);
     const plan = planWeeklyUpdate({
       libraries: rows.map(row => ({ file: row.file, data: row.library })),
       npmLatest,
       vueTags,
+      toolVue,
       probes,
       issueStates,
       date: today(),
     });
     writeChanged(path.join(repoRoot, 'data'), plan);
+    writeMovedProbes(repoRoot, plan, installed);
     writeBodies(plan);
   } catch (error) {
     fail(error);
