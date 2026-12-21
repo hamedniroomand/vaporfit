@@ -97,6 +97,7 @@ A probe is a folder in `repros/`, for example `repros/my-library-case`. Copy a p
 - `src/VdomCase.vue` and `src/VaporCase.vue` have the same content. The only difference is the `vapor` attribute on `<script setup>`. `src/App.vue` renders the two components in `#vdom` and `#vapor`, and the app uses `vaporInteropPlugin`.
 - `probe.mjs` exports `check(page, side)`, which returns the result of one side, and `expected`. `works` means that the two results are equal. `breaks` means that they are different. The VDOM component must work.
 - `README.md` has the sections Steps, Expected, Actual and Versions. `vp run bump-vue` and the weekly data check change the Versions list.
+- `pnpm-workspace.yaml` lists each dependency with an install script under `allowBuilds`: `true` runs the script, `false` skips it. It lists a package version published in the last 24 hours under `minimumReleaseAgeExclude`. CI installs the probes with pnpm 11, which fails without these entries. A local pnpm 10 only warns.
 
 A probe in `interop.evidence` expects `works`. A probe of a feature that breaks expects `breaks`. The data check fails when a probe expects the other result, or pins another version than `verified.version` or `verified.vue`.
 
