@@ -15,6 +15,25 @@ export const TOOL_PACKAGES = [
   '@vue/shared',
 ] as const;
 
+/**
+ * The packages of the Vue repository. Each one has the version of `vue`. A probe that depends on
+ * one of them, for example `@vue/server-renderer` for `@vue/test-utils`, pins the version of `vue`.
+ */
+export const VUE_PACKAGES = [
+  'vue',
+  '@vue/compiler-core',
+  '@vue/compiler-dom',
+  '@vue/compiler-sfc',
+  '@vue/compiler-ssr',
+  '@vue/compiler-vapor',
+  '@vue/reactivity',
+  '@vue/runtime-core',
+  '@vue/runtime-dom',
+  '@vue/runtime-vapor',
+  '@vue/server-renderer',
+  '@vue/shared',
+] as const;
+
 /** The pin that gives the current Vue version of the tool. */
 const SOURCE_PIN = '@vue/compiler-sfc';
 
@@ -45,10 +64,11 @@ export function replacePins(
   return text.replaceAll(pattern, (_match, head: string) => `${head}${to}"`);
 }
 
-/** Changes the Vue line of the "Versions" list in a probe README. */
+/** Changes the line of each Vue package in the "Versions" list of a probe README. */
 export function replaceReadmeVersion(text: string, from: string, to: string): string {
+  const keys = VUE_PACKAGES.map(name => escapeRegExp(name)).join('|');
   return text.replaceAll(
-    new RegExp(`^(- \`vue\` )${escapeRegExp(from)}$`, 'gmu'),
+    new RegExp(`^(- \`(?:${keys})\` )${escapeRegExp(from)}$`, 'gmu'),
     (_match, head: string) => `${head}${to}`,
   );
 }
@@ -158,7 +178,7 @@ export function bumpFiles(repoRoot: string, to: string): BumpPlan {
       continue;
     }
     const manifest = path.join(probe, 'package.json');
-    editFile(repoRoot, manifest, text => replacePins(text, ['vue'], from, to), changed);
+    editFile(repoRoot, manifest, text => replacePins(text, VUE_PACKAGES, from, to), changed);
     editFile(
       repoRoot,
       path.join(probe, 'README.md'),

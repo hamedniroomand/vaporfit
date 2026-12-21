@@ -11,6 +11,7 @@ import {
 import type { Library } from '#data/types.ts';
 import { VaporfitError } from '#errors.ts';
 
+import { VUE_PACKAGES } from './bump-vue.ts';
 import { readLibraries } from './probes.ts';
 import type { LibraryFile } from './probes.ts';
 
@@ -64,7 +65,10 @@ function readPins(file: string): Record<string, string> {
   return { ...manifest.devDependencies, ...manifest.dependencies };
 }
 
-/** The probe must install the library version and the Vue version that the row names. */
+/**
+ * The probe must install the library version and the Vue version that the row names. Each package
+ * of the Vue repository that the probe pins has that Vue version too.
+ */
 function pinProblems(library: Library, probe: string, pins: Record<string, string>): string[] {
   const problems: string[] = [];
   const pinned = pins[library.package];
@@ -73,9 +77,12 @@ function pinProblems(library: Library, probe: string, pins: Record<string, strin
       `${probe} pins ${library.package} ${pinned ?? 'none'}, verified.version is ${library.verified.version}`,
     );
   }
-  if (pins.vue !== library.verified.vue) {
+  // `vue` is required. A package of the Vue repository that the probe pins has the same version.
+  for (const name of VUE_PACKAGES) {
+    const pin = pins[name];
+    if (pin === library.verified.vue || (pin === undefined && name !== 'vue')) continue;
     problems.push(
-      `${probe} pins vue ${pins.vue ?? 'none'}, verified.vue is ${library.verified.vue}`,
+      `${probe} pins ${name} ${pin ?? 'none'}, verified.vue is ${library.verified.vue}`,
     );
   }
   return problems;
