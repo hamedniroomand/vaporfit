@@ -112,7 +112,7 @@ vpx scripts/check-data.ts
 
 ## Correct a row
 
-Each row of the library table has a link, "edit this row". That link opens the JSON file. You can also open an issue with the template "Correct the row of my library". The fields are package, version, statement, and link.
+Each library page on the docs site ends with "Correct this page", which links to the JSON file of the row, and its "Edit this page on GitHub" link opens that file in the editor. You can also open an issue with the template "Correct the row of my library". The fields are package, version, statement, and link.
 
 A pull request that changes `data/` runs the loader checks and the probes of the libraries in that change. The result is added to the pull request.
 
