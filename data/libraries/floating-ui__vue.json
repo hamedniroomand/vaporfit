@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 0,
+  "package": "@floating-ui/vue",
+  "name": "@floating-ui/vue",
+  "repository": "https://github.com/floating-ui/floating-ui",
+  "verified": {
+    "version": "2.0.2",
+    "vue": "3.6.0-rc.20",
+    "date": "2026-12-21"
+  },
+  "declared": null,
+  "interop": {
+    "status": "unknown",
+    "evidence": [
+      {
+        "level": "tested",
+        "depth": "D1",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/floating-ui-vue-use-floating",
+        "what": "useFloating with offset and flip: a click shows the floating element 8px below the reference"
+      }
+    ]
+  },
+  "features": []
+}
