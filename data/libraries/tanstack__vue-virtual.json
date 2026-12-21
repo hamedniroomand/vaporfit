@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 0,
+  "package": "@tanstack/vue-virtual",
+  "name": "@tanstack/vue-virtual",
+  "repository": "https://github.com/TanStack/virtual",
+  "verified": {
+    "version": "3.14.4",
+    "vue": "3.6.0-rc.20",
+    "date": "2026-12-21"
+  },
+  "declared": null,
+  "interop": {
+    "status": "unknown",
+    "evidence": [
+      {
+        "level": "tested",
+        "depth": "D1",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/tanstack-vue-virtual-list",
+        "what": "useVirtualizer with 1000 rows: 5 rows render, and a scroll renders the rows at the new offset"
+      }
+    ]
+  },
+  "features": []
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 0,
+  "package": "@tiptap/vue-3",
+  "name": "@tiptap/vue-3",
+  "repository": "https://github.com/ueberdosis/tiptap",
+  "verified": {
+    "version": "3.35.3",
+    "vue": "3.6.0-rc.20",
+    "date": "2026-12-21"
+  },
+  "declared": null,
+  "interop": {
+    "status": "unknown",
+    "evidence": [
+      {
+        "level": "tested",
+        "depth": "D1",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/tiptap-vue-3-editor",
+        "what": "useEditor and EditorContent with StarterKit: the editor renders, and the bold command makes the text bold"
+      }
+    ]
+  },
+  "features": []
+}
