@@ -4,9 +4,9 @@
   "name": "@unhead/vue",
   "repository": "https://github.com/unjs/unhead",
   "verified": {
-    "version": "3.4.3",
-    "vue": "3.6.0-rc.14",
-    "date": "2026-11-10"
+    "version": "3.5.5",
+    "vue": "3.6.0-rc.20",
+    "date": "2026-12-21"
   },
   "declared": {
     "scope": "partial",
@@ -16,7 +16,15 @@
   },
   "interop": {
     "status": "unknown",
-    "evidence": []
+    "evidence": [
+      {
+        "level": "tested",
+        "depth": "D1",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/unhead-vue-use-head",
+        "what": "useHead() with a ref: the meta tag is added, and it changes with the ref"
+      }
+    ]
   },
   "features": []
 }

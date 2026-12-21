@@ -10,7 +10,7 @@
   },
   "declared": null,
   "interop": {
-    "status": "unknown",
+    "status": "partial",
     "evidence": [
       {
         "level": "tested",
@@ -167,13 +167,46 @@
       "id": "reka-ui/forward-props",
       "match": {
         "kind": "import",
-        "names": ["useForwardProps", "useForwardPropsEmits", "useForwardExpose"],
+        "names": ["useForwardProps", "useForwardPropsEmits"],
         "from": "reka-ui"
       },
-      "status": "unknown",
-      "failure": "runtime-error",
-      "message": "One user report says that the forwarding helpers fail in a Vapor component because they call getCurrentInstance(). Not tested",
+      "status": "broken",
+      "failure": "silent",
+      "message": "useForwardProps() and useForwardPropsEmits() forward no props and no events in a Vapor component. They read the props and emits of getCurrentInstance(), which returns null there. A wrapper loses what it passes on, for example default-open and update:open",
       "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/reka-ui-forward-props",
+          "what": "a CollapsibleRoot wrapper with useForwardPropsEmits: default-open and update:open do not pass"
+        },
+        {
+          "level": "issue",
+          "url": "https://github.com/unovue/shadcn-vue/issues/2006",
+          "state": "open"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "reka-ui/forward-expose",
+      "match": {
+        "kind": "import",
+        "names": ["useForwardExpose"],
+        "from": "reka-ui"
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "useForwardExpose() throws in a Vapor component: it reads instance.exposed, and getCurrentInstance() returns null there. The component renders nothing",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/reka-ui-forward-expose",
+          "what": "a CollapsibleRoot wrapper with useForwardExpose: the component throws and renders nothing"
+        },
         {
           "level": "issue",
           "url": "https://github.com/unovue/shadcn-vue/issues/2006",
