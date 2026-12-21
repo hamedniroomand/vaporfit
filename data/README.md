@@ -60,16 +60,18 @@ The check looks at each feature with the Vue version in `verified.vue`:
 
 A **working probe** is a probe in `interop.evidence`, or a probe of a feature that works or is fixed.
 
-| `interop.status` | Rule                                                                                          |
-| ---------------- | --------------------------------------------------------------------------------------------- |
-| `broken`         | A feature breaks. No working probe shows another part of the library working.                 |
-| `partial`        | A feature breaks. A working probe shows another part of the library working.                  |
-| `works`          | No feature breaks or is reported, and `interop.evidence` has a probe with depth `D2` or `D3`. |
-| `unknown`        | Any other case. A row with `D1` probes only is `unknown`, also when each probe passes.        |
+| `interop.status` | Rule                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------ |
+| `broken`         | At least one feature breaks, and no working probe shows another part of the library working.           |
+| `partial`        | At least one feature breaks, and at least one working probe shows another part of the library working. |
+| `works`          | No feature breaks or is reported, and an interop probe has depth D2 or D3.                             |
+| `unknown`        | No feature breaks, and a feature is reported or no interop probe has depth D2 or D3.                   |
+
+The four rules cover each row once. A row with `D1` probes only is `unknown`, also when each probe passes.
 
 `broken` does not mean that each part of the library breaks. It means that a tested part breaks and no tested part works. Parts that no probe tests are not tested.
 
-The docs pages and the badges show a label for the Vue version of the tool: `ready` for `works`, `partial`, `blocked` for `broken`, and `unknown`. A row with a `verified.vue` that is not the Vue version of the tool has the label `unknown`.
+The docs pages and the badges show a label for the Vue version of the tool: `ready` for `works`, `partial`, `blocked` for `broken`, and `unknown`. A row whose `verified.vue` is not the Vue version that vaporfit checks is `unknown`, whatever its evidence.
 
 ### Probes of a row
 

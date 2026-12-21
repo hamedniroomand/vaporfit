@@ -1,7 +1,8 @@
 import { isStale } from '#data/freshness.ts';
-import { probeEvidence } from '#data/status.ts';
+import { librarySlug, probeEvidence } from '#data/status.ts';
 import type { Library } from '#data/types.ts';
 
+import { badgeMarkdown } from './badge.ts';
 import { interopText, pureText } from './label.ts';
 import type { LabelText } from './label.ts';
 import { featureSections } from './library-features.ts';
@@ -124,6 +125,24 @@ function statementSection(library: Library): string[] {
   ];
 }
 
+function badgeSection(input: PageInput): string[] {
+  const { library, toolVue } = input;
+  const slug = librarySlug(library.package);
+  const label = interopText(library, toolVue).label;
+  return [
+    '## Badge',
+    '',
+    `![vapor interop: ${label}](/badges/${slug}.svg)`,
+    '',
+    `The badge shows the interop label of this page. It changes when the label changes. To show it in the README of ${inline(library.name)}, add this Markdown. [How the badges work](/badges/)`,
+    '',
+    '```md',
+    badgeMarkdown(slug),
+    '```',
+    '',
+  ];
+}
+
 function closingSections(input: PageInput): string[] {
   const notes = input.library.notes;
   const dataUrl = `${REPOSITORY}/blob/main/data/libraries/${input.file}`;
@@ -155,6 +174,7 @@ export function libraryPageMarkdown(input: PageInput): string {
     ...featureSections(input),
     ...testsSection(input),
     ...statementSection(input.library),
+    ...badgeSection(input),
     ...closingSections(input),
     ':::',
     '',

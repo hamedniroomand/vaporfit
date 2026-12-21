@@ -25,6 +25,25 @@ export const STATUS_OF_LABEL: Record<Label, Status> = {
   unknown: 'unknown',
 };
 
+/**
+ * The rule of each label, in the words of `data/README.md`: a feature **breaks**, is
+ * **reported**, and a **working probe** are defined there. The four rules cover each case once,
+ * as `evidenceLabel` does. `data/README.md`, the libraries page and the badges page use these
+ * sentences, and a test checks that they do.
+ */
+export const LABEL_RULES: Record<Label, string> = {
+  ready: 'No feature breaks or is reported, and an interop probe has depth D2 or D3.',
+  partial:
+    'At least one feature breaks, and at least one working probe shows another part of the library working.',
+  blocked:
+    'At least one feature breaks, and no working probe shows another part of the library working.',
+  unknown: 'No feature breaks, and a feature is reported or no interop probe has depth D2 or D3.',
+};
+
+/** The rule that `interopLabel` adds to the four rules of `LABEL_RULES`. */
+export const VUE_RULE =
+  'A row whose `verified.vue` is not the Vue version that vaporfit checks is `unknown`, whatever its evidence.';
+
 /** A row can be `ready` only with interop tests of these depths. */
 export const READY_DEPTHS: readonly Depth[] = ['D2', 'D3'];
 
