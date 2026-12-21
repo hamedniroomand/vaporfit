@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  // A part of the report of `test/fixtures/shadcn`, set as a proof with notes in the margin.
+  // A part of the report of `test/fixtures/shadcn`, as the log of the weather station, with
+  // circles and notes in amber.
   // The lines are the lines that vaporfit printed. The notes come from the page
   // "Verdicts and findings". A pointer on a note shows its mark in the line, and the reverse.
   import { CornerDownRight } from '@lucide/vue';
@@ -56,8 +57,13 @@
 </script>
 
 <template>
-  <figure class="vf-crop report">
+  <figure class="report">
     <figcaption class="head">
+      <span
+        class="lights"
+        aria-hidden="true"
+        ><i /><i /><i
+      /></span>
       <span>A part of the report of test/fixtures/shadcn</span>
     </figcaption>
     <div class="body">
@@ -106,21 +112,43 @@
 <style scoped>
   .report {
     margin: 0;
-    background: var(--background);
+    overflow: hidden;
+    background: linear-gradient(180deg, #18143f, #110e30);
     border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow:
+      0 40px 80px -50px rgb(0 0 0 / 0.8),
+      inset 0 1px 0 rgb(255 255 255 / 0.05);
+    container-type: inline-size;
   }
 
   .head {
     display: flex;
-    gap: 1rem;
+    gap: 0.9rem;
     align-items: center;
-    justify-content: space-between;
-    padding: 0.7rem 1.25rem;
+    padding: 0.85rem 1.25rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--muted-foreground);
-    background: var(--card);
-    border-bottom: 1.5px solid var(--foreground);
+    color: var(--faint);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Three small lights of the station: the third one is the lantern. */
+  .lights {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+
+  .lights i {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: rgb(196 184 255 / 0.25);
+    border-radius: 50%;
+  }
+
+  .lights i:last-child {
+    background: var(--vf-lantern);
+    box-shadow: 0 0 0.5rem rgb(245 166 35 / 0.7);
   }
 
   .body {
@@ -141,7 +169,7 @@
   .number {
     padding-right: 0.25rem;
     font-size: 0.6875rem;
-    color: color-mix(in oklab, var(--muted-foreground) 65%, transparent);
+    color: color-mix(in oklab, var(--faint) 70%, transparent);
     text-align: right;
     border-right: 1px solid var(--border);
     user-select: none;
@@ -159,18 +187,18 @@
   }
 
   .tone-danger {
-    color: var(--danger);
+    color: var(--wx-storm);
   }
 
   .tone-warning {
-    color: var(--warning);
+    color: var(--wx-partly);
   }
 
   /* The circle of a proofreader around the part that a note is about. */
   .mark {
     padding: 0.08em 0.4em;
     margin-inline: -0.15em;
-    border: 1.5px solid color-mix(in oklab, var(--ink-m) 75%, transparent);
+    border: 1.5px solid color-mix(in oklab, var(--vf-lantern) 70%, transparent);
     border-radius: 999px;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
@@ -187,7 +215,7 @@
     font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1.35;
-    color: var(--brand);
+    color: var(--vf-glow);
     transition: color 0.18s ease;
   }
 
@@ -203,11 +231,11 @@
   }
 
   .line.active .mark {
-    background: color-mix(in oklab, var(--ink-m) 12%, transparent);
+    background: color-mix(in oklab, var(--vf-lantern) 16%, transparent);
   }
 
-  /* On a wide screen the notes stand in the right margin, at the end of a dashed leader. */
-  @media (min-width: 64rem) {
+  /* In a wide frame the notes stand in the right margin, at the end of a dashed leader. */
+  @container (min-width: 50rem) {
     .line {
       grid-template-columns: 2.75rem minmax(0, 1fr) 3rem 15.5rem;
     }
@@ -216,7 +244,7 @@
       display: block;
       align-self: start;
       height: 0.8rem;
-      border-bottom: 1px dashed color-mix(in oklab, var(--ink-m) 55%, transparent);
+      border-bottom: 1px dashed color-mix(in oklab, var(--vf-lantern) 50%, transparent);
       transition: border-color 0.18s ease;
     }
 
@@ -231,7 +259,7 @@
 
     .line.active .leader {
       border-bottom-style: solid;
-      border-color: var(--ink-m);
+      border-color: var(--vf-lantern);
     }
   }
 

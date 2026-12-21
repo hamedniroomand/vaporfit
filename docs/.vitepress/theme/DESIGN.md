@@ -1,40 +1,50 @@
 # The design of the docs site
 
-The site is a printer's proof sheet. A proof is the sheet a printer checks before the run: it has crop marks, registration marks, a control strip of the inks and the notes of a proofreader. vaporfit does the same job for a Vue project. It checks the components before you add `vapor`, and it marks what will break.
+vaporfit is the weather service for Vapor mode. The home page is one evening: a town at dusk where each lit house is a library, Plume the cloud who reads the probes, the forecast board at night, and the town asleep before the dawn at the foot of the page. The docs pages are the same world in a quieter form.
 
-## Inks
+## Weather
 
-The four process inks have fixed jobs. Do not give an ink a second job.
+A label is a kind of weather. Each weather has one color and one icon, and they have no other job.
 
-| Ink     | Token         | Job                                                                           |
-| ------- | ------------- | ----------------------------------------------------------------------------- |
-| Key     | `--ink-k`     | The text. Crop marks and registration marks print in key.                     |
-| Magenta | `--ink-m`     | The mark of the proofreader: links, the open page, a circle, a caret, a note. |
-| Cyan    | `--ring`      | The focus ring.                                                               |
-| Yellow  | `--highlight` | The highlight of a selection.                                                 |
+| Label     | Weather       | Token         | Icon               |
+| --------- | ------------- | ------------- | ------------------ |
+| `ready`   | clear         | `--wx-clear`  | `--wx-icon-clear`  |
+| `partial` | partly cloudy | `--wx-partly` | `--wx-icon-partly` |
+| `blocked` | storm         | `--wx-storm`  | `--wx-icon-storm`  |
+| `unknown` | fog           | `--wx-fog`    | `--wx-icon-fog`    |
 
-`--brand` is the magenta for text. It has enough contrast on the background. Use `--ink-m` for lines and marks only.
+`forecast/types.ts` has the same mapping for the components: `WEATHER` gives the name and `MOOD` gives the mood of Plume. A label that is not one of the four shows as fog.
 
-The verdict colors (`--success`, `--warning` and `--danger`) are for verdicts only.
+## Colors
+
+- The night: `#0c0b26`, `#100d29` and `#161338`. The home page is the night in both themes. `pageClass: vf-home` gives it the dark tokens.
+- The lantern, `--vf-lantern`, is the one warm color: the main button, the active item, the light of Plume. `--vf-glow` is its softer light for text on the night.
+- `--vf-dusk` is the evening sky: the reading progress line and the band under a docs page header.
+- The light theme of the docs pages uses `#fbf9ff` with `#1e1840` text, and `--brand` (`#9a5b00`) for links.
 
 ## Type
 
-- Archivo, a variable font with a width axis, for headings and text. Headings are wide: `font-stretch` 112% to 125%.
-- Geist Mono for code, commands, paths and data.
+- Fraunces for headings, with `SOFT` 100 and `WONK` 0.
+- Geist for text.
+- Geist Mono for code, commands, paths, labels and data.
 
-## Marks
+## Plume
 
-- `.vf-crop` draws crop marks at the four corners of a box. Code blocks and tables have them on a wide screen.
-- `.vf-reg` is a registration mark. `--vf-reg` is its mask, so it takes `currentcolor`.
-- `.vf-rule` is a rule with a registration mark at the start and the four inks at the end.
-- `ColorBar.vue` is the control strip of the landing page.
+`forecast/Plume.vue` is the character. Its moods are `idle`, `perk`, `check`, `storm`, `partly`, `clear`, `fog`, `sleep` and `yawn`. Plume shows a fact of the page: the weather of a filter, fog when nothing matches, a storm when the Vapor button does nothing. Plume does not decorate an empty space. Outside the "Meet Plume" sheet, use one Plume for each screen.
 
 ## Motion
 
-- One authored moment: the four plates of the word `vaporfit` come into register when the page opens. The other motion is feedback only.
+- Only `transform` and `opacity` move. A filter never animates.
+- A loop runs only while its part is on screen and the tab is shown.
 - Easing: `--vf-ease`. A button that you press scales to 0.97.
 - With `prefers-reduced-motion`, nothing moves.
+
+## Pictures
+
+The scenes are SVG and CSS from fixed seeds in `forecast/scene.ts`, so the server and the browser draw the same picture. A random value is made only after the page mounts.
 
 ## Scoped CSS
 
 In a scoped `<style>`, write `.dark .x`, not `:global(.dark) .x`. Vue compiles `:global(.dark) .x` to `.dark`, and the rule then applies to the whole page.
+
+A custom property takes its value where it is declared. So `.vf-home` declares the `--vp-c-*` colors again, and it sets `color` itself.

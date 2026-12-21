@@ -1,71 +1,56 @@
 <script setup lang="ts">
-  // The home page. It is a proof sheet: crop marks on each frame, registration marks on the
-  // rules, a control strip of the inks, and a slug line with the data of this build.
+  // The home page. vaporfit is the weather service for Vapor mode. The evening goes down the page:
+  // the town at dusk with a light for each library, Plume the cloud that reads the probes, the
+  // forecast board at night, and the town asleep before the dawn at the foot of the page.
   import { version } from '../../../../package.json';
   import table from '../../data/libraries.json';
   import probeCount from '../../data/probe-count.md?raw';
-  import ColorBar from './ColorBar.vue';
   import CopyCommand from './CopyCommand.vue';
+  import Barometer from './forecast/Barometer.vue';
+  import ForecastHero from './forecast/ForecastHero.vue';
+  import NightFooter from './forecast/NightFooter.vue';
+  import PlumeSheet from './forecast/PlumeSheet.vue';
+  import SkyBand from './forecast/SkyBand.vue';
+  import type { Row, Verdict } from './forecast/types';
   import LibraryTable from './LibraryTable.vue';
-  import PlateWord from './PlateWord.vue';
   import ReportProof from './ReportProof.vue';
   import SilentDemo from './SilentDemo.vue';
 
   const COMMAND = 'npx vaporfit';
-  const libraries = table.rows.length;
+  const rows = table.rows as Row[];
+  const libraries = rows.length;
   const probes = Number(probeCount.trim());
 
-  // `figure` is a command, or a number with its unit.
-  const FEATURES: {
-    title: string;
-    text: string;
-    command?: string;
-    count?: { value: number; unit: string };
-  }[] = [
+  const counts = { ready: 0, partial: 0, blocked: 0, unknown: 0 } satisfies Record<Verdict, number>;
+  for (const row of rows) {
+    counts[row.interop] += 1;
+  }
+
+  // The other commands, under the report.
+  const TOOLS = [
     {
-      title: 'Finds silent failures',
-      text: 'A lost listener gives no error and no warning. For a finding in a component, the report shows the file, the line and the rule.',
-      command: 'npx vaporfit',
-    },
-    {
-      title: 'Knows the libraries',
-      text: 'The <a href="/libraries/">library table</a> has the verified version, the tests and the known broken features of each library.',
-      count: { value: libraries, unit: 'libraries' },
-    },
-    {
-      title: 'Shows the evidence',
-      text: 'A row gets its data from a probe in <code>repros/</code>, a maintainer text or an issue link. The <a href="/upstream/">upstream reports</a> have the steps.',
-      count: { value: probes, unit: 'probes' },
-    },
-    {
-      title: 'Edits the ready components',
-      text: '<code>vaporfit fix</code> prints the changes. <code>--write</code> writes them only when the app already installs <code>vaporInteropPlugin</code>.',
       command: 'vaporfit fix --write',
+      text: 'Edits the ready components. It writes only when the app already installs <code>vaporInteropPlugin</code>.',
     },
     {
-      title: 'Opens a local report',
-      text: '<code>vaporfit ui</code> opens the report in a browser. <code>vaporfit report</code> writes the same page as static files.',
       command: 'vaporfit ui',
+      text: 'Opens the report in a browser. <code>vaporfit report</code> writes the same page as static files.',
     },
     {
-      title: 'Works with agents',
-      text: '<code>vaporfit mcp</code> serves three read-only tools over stdio. <code>--json</code> prints the report as JSON.',
       command: 'vaporfit mcp',
+      text: 'Serves three read-only tools to an agent over stdio. <code>--json</code> prints the report as JSON.',
     },
   ];
 
   const PAGES = [
-    { to: '/guide/', title: 'Get started', text: 'The commands, the options and the exit codes.' },
-    { to: '/libraries/', title: 'Libraries', text: 'The known broken features of each library.' },
-    { to: '/rules', title: 'Rules', text: 'Each rule, with the failure type and the sources.' },
-    {
-      to: '/upstream/',
-      title: 'Upstream reports',
-      text: 'The steps and the cause of each failure.',
-    },
+    { to: '/guide/', title: 'Guide' },
+    { to: '/libraries/', title: 'Libraries' },
+    { to: '/rules', title: 'Rules' },
+    { to: '/upstream/', title: 'Upstream reports' },
   ];
 
-  const SLUG = [
+  // The data of this build, at the foot of the page.
+  const STATION = [
     { name: 'vaporfit', value: version },
     { name: 'Vue', value: table.toolVue },
     { name: 'Data', value: table.builtOn },
@@ -76,50 +61,74 @@
 
 <template>
   <div class="landing">
-    <section
-      class="hero container"
-      aria-labelledby="vf-title"
+    <ForecastHero
+      :rows="rows"
+      :tool-vue="table.toolVue"
     >
-      <div
-        class="trim"
-        aria-hidden="true"
-      >
-        <span class="vf-reg" />
-        <span class="trim-line" />
-        <ColorBar />
-        <span class="trim-line" />
-        <span class="vf-reg" />
-      </div>
-      <PlateWord />
-      <div class="intro">
-        <h1
-          id="vf-title"
-          class="title vf-display"
+      <h1 class="title vf-display">Which Vue libraries work in Vapor&nbsp;mode?</h1>
+      <p class="lead">
+        Vapor mode skips some library features with no error and no warning. vaporfit checks your
+        components and shows what will silently break.
+      </p>
+      <div class="actions">
+        <a
+          href="/guide/"
+          class="button"
+          >Get started</a
         >
-          Which Vue libraries work in Vapor mode?
-        </h1>
-        <div class="intro-side">
-          <p class="lead">
+        <CopyCommand :command="COMMAND" />
+      </div>
+    </ForecastHero>
+
+    <PlumeSheet />
+
+    <SkyBand kind="fog" />
+
+    <section
+      class="section container"
+      aria-labelledby="vf-weather"
+    >
+      <div class="weather">
+        <Barometer :counts="counts" />
+        <div class="section-head">
+          <h2
+            id="vf-weather"
+            class="heading vf-display"
+          >
+            Four kinds of weather
+          </h2>
+          <p class="copy">
             Each label comes from a probe in the vaporfit repository: the same case as a VDOM
-            component and as a Vapor component, compared in Chrome. Unproven means
-            <code>unknown</code>.
+            component and as a Vapor component, compared in Chrome. With no probe, the forecast is
+            fog.
           </p>
-          <div class="actions">
-            <a
-              href="/guide/"
-              class="button"
-              >Get started</a
-            >
-            <CopyCommand :command="COMMAND" />
-          </div>
         </div>
       </div>
-      <LibraryTable />
     </section>
 
-    <div class="container">
-      <div class="vf-rule"><span class="vf-reg" /></div>
-    </div>
+    <section
+      class="section container"
+      aria-labelledby="vf-board"
+    >
+      <div class="section-head">
+        <h2
+          id="vf-board"
+          class="heading vf-display"
+        >
+          Tonight&rsquo;s forecast board
+        </h2>
+        <p class="copy">
+          {{ libraries }} libraries for Vue {{ table.toolVue }}, each with an interop label and a
+          pure label. Open a library for the tests and the known broken features.
+        </p>
+      </div>
+      <LibraryTable
+        :limit="8"
+        perch
+      />
+    </section>
+
+    <SkyBand kind="hills" />
 
     <section
       class="section container"
@@ -132,10 +141,7 @@
         >
           The same button, with and without vapor
         </h2>
-        <p class="copy">
-          The only difference is the <code>vapor</code> attribute on
-          <code>&lt;script setup&gt;</code>. Click each button.
-        </p>
+        <p class="copy">Click both buttons. Then look at the HTML and the console.</p>
       </div>
       <SilentDemo>
         <p class="m-0">
@@ -153,286 +159,161 @@
       </SilentDemo>
     </section>
 
-    <div class="container">
-      <div class="vf-rule"><span class="vf-reg" /></div>
-    </div>
+    <SkyBand kind="stars" />
 
     <section
       class="section container"
       aria-labelledby="vf-report"
     >
-      <div class="section-head">
-        <h2
-          id="vf-report"
-          class="heading vf-display"
-        >
-          The report shows the place
-        </h2>
-        <div class="copy">
-          <p>
+      <div class="split">
+        <div class="section-head">
+          <h2
+            id="vf-report"
+            class="heading vf-display"
+          >
+            It points to the place
+          </h2>
+          <p class="copy">
             For a finding in a component, the report shows the file, the line and the rule. Some
             findings also show a chain of components.
           </p>
-          <p>"ready" means that vaporfit found no known problem. It does not test behavior.</p>
+          <ul class="tools">
+            <li
+              v-for="tool in TOOLS"
+              :key="tool.command"
+            >
+              <code class="tool-command">{{ tool.command }}</code>
+              <!-- eslint-disable-next-line vue/no-v-html -->
+              <p v-html="tool.text" />
+            </li>
+          </ul>
         </div>
+        <ReportProof />
       </div>
-      <ReportProof />
     </section>
 
-    <div class="container">
-      <div class="vf-rule"><span class="vf-reg" /></div>
-    </div>
-
-    <section
-      class="section container"
-      aria-labelledby="vf-does"
-    >
-      <div class="section-head">
-        <h2
-          id="vf-does"
-          class="heading vf-display"
+    <NightFooter>
+      <h2
+        id="vf-close"
+        class="close-title vf-display"
+      >
+        Check your own project
+      </h2>
+      <p class="close-copy">
+        vaporfit checks the components in your project and reports the problems it knows about, with
+        the file, the line and the rule.
+      </p>
+      <div class="actions">
+        <a
+          href="/guide/"
+          class="button"
+          >Get started</a
         >
-          What vaporfit does
-        </h2>
+        <CopyCommand :command="COMMAND" />
       </div>
-      <ul class="ticket">
-        <li
-          v-for="feature in FEATURES"
-          :key="feature.title"
-        >
-          <h3 class="vf-display">{{ feature.title }}</h3>
-          <!-- eslint-disable-next-line vue/no-v-html -->
-          <p v-html="feature.text" />
-          <div class="figure">
-            <code v-if="feature.command">{{ feature.command }}</code>
-            <template v-else-if="feature.count">
-              <span class="count vf-display">{{ feature.count.value }}</span>
-              <span class="unit">{{ feature.count.unit }}</span>
-            </template>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <div class="container">
-      <div class="vf-rule"><span class="vf-reg" /></div>
-    </div>
-
-    <section
-      class="section container"
-      aria-labelledby="vf-pages"
-    >
-      <div class="section-head">
-        <h2
-          id="vf-pages"
-          class="heading vf-display"
-        >
-          Read the pages
-        </h2>
-      </div>
-      <ul class="contents">
-        <li
+      <nav
+        class="pages"
+        aria-label="Documentation"
+      >
+        <a
           v-for="page in PAGES"
           :key="page.to"
+          :href="page.to"
+          >{{ page.title }}</a
         >
-          <a :href="page.to">
-            <span class="entry vf-display">{{ page.title }}</span>
-            <span
-              class="leader"
-              aria-hidden="true"
-            />
-            <span class="path">{{ page.to }}</span>
-            <span class="about">{{ page.text }}</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <section
-      class="close"
-      aria-labelledby="vf-close"
-    >
-      <div
-        class="halftone"
-        aria-hidden="true"
-      >
-        <span />
-      </div>
-      <div class="close-body container">
-        <div>
-          <h2
-            id="vf-close"
-            class="heading vf-display"
-          >
-            Check your own project
-          </h2>
-          <p class="copy">
-            Vue 3.6 can compile a component that has <code>vapor</code> and print nothing when a
-            feature is skipped. vaporfit checks the components in a project and reports the problems
-            it knows about.
-          </p>
+      </nav>
+      <dl class="station">
+        <div
+          v-for="item in STATION"
+          :key="item.name"
+        >
+          <dt>{{ item.name }}</dt>
+          <dd>{{ item.value }}</dd>
         </div>
-        <div class="close-actions">
-          <CopyCommand
-            :command="COMMAND"
-            large
-          />
-          <a
-            href="/guide/"
-            class="button"
-            >Get started</a
-          >
-        </div>
-      </div>
-    </section>
-
-    <div class="container">
-      <footer class="slug">
-        <span
-          class="vf-reg"
-          aria-hidden="true"
-        />
-        <dl>
-          <div
-            v-for="item in SLUG"
-            :key="item.name"
-          >
-            <dt>{{ item.name }}</dt>
-            <dd>{{ item.value }}</dd>
-          </div>
-        </dl>
-        <ColorBar />
-        <span
-          class="vf-reg"
-          aria-hidden="true"
-        />
-      </footer>
-    </div>
+      </dl>
+      <p class="license">
+        Released under the
+        <a href="https://github.com/hamedniroomand/vaporfit/blob/main/LICENSE">MIT License</a>.
+      </p>
+    </NightFooter>
   </div>
 </template>
 
 <style scoped>
+  /* The night gets deeper down the page, and the foot of the page warms toward the dawn. */
   .landing {
     overflow-x: clip;
     font-family: var(--font-sans);
     color: var(--foreground);
+    background: linear-gradient(
+      180deg,
+      #0c0b26 0%,
+      #0b0a23 30%,
+      #09081e 55%,
+      #0d0b25 80%,
+      #100d29 100%
+    );
+  }
+
+  /* The hero starts at the top of the page, under the header. */
+  .landing > :first-child {
+    margin-top: calc(-1 * var(--vp-nav-height));
   }
 
   .container {
-    max-width: 80rem;
-    padding-inline: 1.25rem;
+    width: min(75rem, 100% - clamp(2.5rem, 10vw, 6rem));
     margin-inline: auto;
   }
 
-  @media (min-width: 48rem) {
-    .container {
-      padding-inline: 2.5rem;
-    }
-  }
-
-  .landing code,
-  .ticket p :deep(code) {
-    padding: 0.1em 0.35em;
-    font-family: var(--font-mono);
-    font-size: 0.86em;
-    background: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-  }
-
-  .figure code {
-    padding: 0.2em 0.5em;
-  }
-
-  .ticket p :deep(a) {
-    color: var(--brand);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-  }
-
-  .ticket p :deep(a:hover) {
-    text-decoration-thickness: 2px;
-  }
-
-  /* The hero: the trim line, the name in four plates, the question and the table. */
-  .hero {
-    padding-top: 1.5rem;
-    padding-bottom: 5rem;
-  }
-
-  .trim {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
-    margin-bottom: 1.25rem;
-    color: var(--mark);
-  }
-
-  .trim .vf-reg {
-    font-size: 1.125rem;
-  }
-
-  .trim-line {
-    flex: 1;
-    height: 1px;
-    background: currentcolor;
-    opacity: 0.35;
-  }
-
-  .intro {
-    display: grid;
-    gap: 1.5rem 3rem;
-    align-items: end;
-    padding-top: 2rem;
-    margin-top: 1.75rem;
-    margin-bottom: 3.5rem;
-    border-top: 1.5px solid var(--foreground);
-  }
-
+  /* The hero copy sits in the slot of the hero. */
   .title {
-    max-width: 15ch;
+    max-width: 13ch;
     margin: 0;
-    font-size: clamp(2.25rem, 5.2vw, 4rem);
-    font-stretch: 115%;
-    font-weight: 750;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.375rem, 4.4vw, 3.75rem);
+    font-weight: 650;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: #fff7f0;
+    text-shadow: 0 2px 30px rgb(12 11 38 / 0.5);
   }
 
   .lead {
     max-width: 34rem;
-    margin: 0;
+    margin: 1.1rem 0 0;
     font-size: 1.0625rem;
     line-height: 1.6;
-    color: var(--muted-foreground);
+    color: #ddd5f5;
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 1.5rem;
+    align-items: center;
+    margin-top: 1.75rem;
   }
 
   .button {
     display: inline-flex;
     align-items: center;
-    height: 2.75rem;
-    padding-inline: 1.25rem;
-    font-size: 0.9375rem;
-    font-weight: 650;
-    color: var(--background);
+    height: 3rem;
+    padding: 0 1.4rem;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: #2a1406;
     text-decoration: none;
-    background: var(--foreground);
-    border-radius: 4px;
+    background: var(--vf-lantern);
+    border-radius: 999px;
+    box-shadow:
+      0 8px 28px -8px rgb(245 166 35 / 0.7),
+      inset 0 1px 0 rgb(255 255 255 / 0.45);
     transition:
-      background-color 0.2s ease,
-      transform 0.16s var(--vf-ease);
+      transform 0.16s var(--vf-ease),
+      background-color 0.2s ease;
   }
 
   .button:hover {
-    background: var(--brand);
+    background: #ffb53d;
   }
 
   .button:active {
@@ -440,358 +321,217 @@
   }
 
   .button:focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid #fff;
     outline-offset: 3px;
   }
 
-  @media (min-width: 64rem) {
-    .intro {
-      grid-template-columns: 7fr 5fr;
-    }
+  /* Sections */
+  .section {
+    position: relative;
+    padding-top: clamp(5rem, 10vw, 8.5rem);
   }
 
-  /* A section: a wide heading at the left, and the short text at the right. */
-  .section {
-    padding-block: 5rem 5.5rem;
+  /* A band of sky already makes space, so the section after it starts closer. */
+  .sb + .section {
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .section + .sb {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
   }
 
   .section-head {
-    display: grid;
-    gap: 1rem 3rem;
-    align-items: end;
-    margin-bottom: 2.75rem;
-  }
-
-  @media (min-width: 64rem) {
-    .section-head {
-      grid-template-columns: 7fr 5fr;
-    }
+    max-width: 44rem;
+    margin-bottom: 2.25rem;
   }
 
   .heading {
-    max-width: 18ch;
     margin: 0;
-    font-size: clamp(1.875rem, 3.6vw, 2.75rem);
-    font-stretch: 115%;
-    font-weight: 750;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.125rem, 4.2vw, 3.375rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff7f0;
   }
 
   .copy {
-    max-width: 34rem;
-    margin: 0;
-    line-height: 1.65;
+    max-width: 60ch;
+    margin: 0.9rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
     color: var(--muted-foreground);
   }
 
-  .copy p {
-    margin: 0;
-  }
-
-  .copy p + p {
-    margin-top: 0.75rem;
-  }
-
-  /* What vaporfit does: the rows of a job ticket. */
-  .ticket {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-    border-top: 1.5px solid var(--foreground);
-  }
-
-  .ticket li {
-    display: grid;
-    gap: 0.5rem 2rem;
-    padding-block: 1.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .ticket h3 {
-    margin: 0;
-    font-size: 1.1875rem;
-    font-stretch: 112%;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  .ticket p {
-    max-width: 38rem;
-    margin: 0;
-    line-height: 1.65;
-    color: var(--muted-foreground);
-  }
-
-  .figure {
-    display: flex;
-    gap: 0.45rem;
-    align-items: baseline;
-  }
-
-  .figure code {
-    font-size: 0.8125rem;
-    color: var(--foreground);
-    white-space: nowrap;
-  }
-
-  .count {
-    font-size: 2rem;
-    font-stretch: 125%;
-    font-weight: 750;
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-
-  .unit {
-    font-size: 0.875rem;
-    color: var(--muted-foreground);
-  }
-
-  @media (min-width: 56rem) {
-    .ticket li {
-      grid-template-columns: 15rem 1fr 13rem;
-      align-items: baseline;
-    }
-
-    .figure {
-      justify-content: flex-end;
-    }
-  }
-
-  /* Read the pages: a table of contents with dot leaders. */
-  .contents {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-    border-top: 1.5px solid var(--foreground);
-  }
-
-  .contents a {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 0.35rem 1rem;
-    align-items: baseline;
-    padding-block: 1.35rem;
-    color: inherit;
-    text-decoration: none !important;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .entry {
-    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-    font-stretch: 115%;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    transition: color 0.18s ease;
-  }
-
-  .leader {
-    align-self: end;
-    height: 0.4rem;
-    margin-bottom: 0.3rem;
-    color: color-mix(in oklab, var(--foreground) 35%, transparent);
-    background: radial-gradient(circle, currentcolor 1px, transparent 1.4px) left center / 0.5rem
-      0.4rem repeat-x;
-    transition: color 0.18s ease;
-  }
-
-  .path {
+  .copy code,
+  .tools p :deep(code) {
+    padding: 0.1em 0.4em;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    color: var(--muted-foreground);
-    transition:
-      color 0.18s ease,
-      transform 0.25s var(--vf-ease);
-  }
-
-  .about {
-    grid-column: 1 / -1;
-    color: var(--muted-foreground);
-  }
-
-  .contents a:hover .entry,
-  .contents a:focus-visible .entry {
-    color: var(--brand);
-  }
-
-  .contents a:hover .leader,
-  .contents a:focus-visible .leader {
-    color: var(--ink-m);
-  }
-
-  .contents a:hover .path,
-  .contents a:focus-visible .path {
+    font-size: 0.85em;
     color: var(--foreground);
-    transform: translateX(-0.25rem);
+    background: var(--muted);
+    border-radius: 6px;
   }
 
-  .contents a:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 4px;
-  }
-
-  @media (min-width: 56rem) {
-    .about {
-      grid-column: 1;
-    }
-  }
-
-  /* The close: the command on a field of magenta halftone. */
-  .close {
-    position: relative;
-    isolation: isolate;
-    padding-block: 5.5rem;
-    background: var(--card);
-    border-block: 1px solid var(--border);
-  }
-
-  /*
-   * A halftone screen: the dots grow from nothing at the left to large at the right. The span is a
-   * soft dot screen over a ramp, made hard with contrast. The group then turns black into magenta.
-   * In the dark theme the screen is inverted and the group adds light instead of ink.
-   */
-  .halftone {
-    position: absolute;
-    inset: 0 0 0 30%;
-    z-index: -1;
-    overflow: hidden;
-    background: var(--ink-m);
-    opacity: 0.7;
-    mix-blend-mode: multiply;
-  }
-
-  .halftone span {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(closest-side, #000, #fff 150%) 0 0 / 10px 10px,
-      linear-gradient(to right, #808080 4%, #000);
-    background-blend-mode: screen;
-    filter: contrast(24);
-    mix-blend-mode: screen;
-  }
-
-  /* On a narrow screen the text takes the full width, so the halftone is a band at the foot. */
-  @media (max-width: 63.99rem) {
-    .close {
-      padding-bottom: 8rem;
-    }
-
-    .halftone {
-      inset: auto 0 0;
-      height: 5rem;
-    }
-  }
-
-  .dark .halftone {
-    opacity: 0.55;
-    mix-blend-mode: screen;
-  }
-
-  .dark .halftone span {
-    filter: contrast(24) invert(1);
-    mix-blend-mode: multiply;
-  }
-
-  .close-body {
+  .weather {
     display: grid;
-    gap: 2rem 3rem;
-    align-items: end;
+    gap: 2.5rem;
+    align-items: start;
   }
 
-  .close .copy {
-    margin-top: 1rem;
+  .weather .section-head {
+    margin-bottom: 0;
   }
 
-  .close-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: center;
-  }
-
-  .close-actions .button {
-    height: 3.5rem;
-    padding-inline: 1.5rem;
-    font-size: 1rem;
+  .split {
+    display: grid;
+    gap: 2rem;
   }
 
   @media (min-width: 64rem) {
-    .close-body {
-      grid-template-columns: 7fr 5fr;
+    .weather {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 4rem;
     }
 
-    .close-actions {
-      justify-content: flex-end;
+    .weather .section-head {
+      position: sticky;
+      top: 8rem;
+      padding-top: 1.5rem;
+    }
+
+    .split {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .split .section-head {
+      position: sticky;
+      top: 6rem;
     }
   }
 
-  /* The slug line: the data of this build, at the foot of the sheet. */
-  .slug {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 1.5rem;
-    align-items: center;
-    padding-block: 2rem 1rem;
-    color: var(--mark);
+  /* The other commands, under the report copy. */
+  .tools {
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.4rem 0 0;
+    margin: 1.75rem 0 0;
+    list-style: none;
+    border-top: 1px dashed var(--border);
   }
 
-  .slug dl {
-    display: flex;
-    flex: 1;
-    flex-wrap: wrap;
-    gap: 0.5rem 0;
-    margin: 0;
-  }
-
-  .slug dl > div {
-    display: flex;
-    gap: 0.4rem;
-    padding-inline: 1rem;
-    white-space: nowrap;
+  .tool-command {
+    padding: 0;
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    border-left: 1px solid var(--border);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--vf-glow);
+    background: none;
   }
 
-  .slug dl > div:first-child {
-    padding-left: 0;
-    border-left: 0;
+  .tool-command::before {
+    margin-right: 0.55em;
+    color: var(--faint);
+    content: '$';
   }
 
-  @media (max-width: 47.99rem) {
-    .slug {
-      justify-content: space-between;
-    }
-
-    .slug dl {
-      flex-basis: 100%;
-      order: -1;
-    }
-
-    .slug dl > div,
-    .slug dl > div:first-child {
-      padding: 0 1rem 0 0;
-      border-left: 0;
-    }
+  .tools p :deep(code) {
+    white-space: nowrap;
   }
 
-  .slug dt {
+  .tools p {
+    margin: 0.3rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
     color: var(--muted-foreground);
   }
 
-  .slug dd {
+  /* The closing copy sits in the slot of the night footer. */
+  .close-title {
     margin: 0;
-    color: var(--foreground);
+    font-size: clamp(2rem, 3.6vw, 2.875rem);
+    font-weight: 600;
+    line-height: 1.08;
+    color: #fff7f0;
+  }
+
+  .close-copy {
+    max-width: 46ch;
+    margin: 0.75rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: #ddd5f5;
+  }
+
+  .pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin-top: 2.75rem;
+  }
+
+  .pages a {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #fff7f0;
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.25);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .pages a:hover {
+    text-decoration-color: var(--vf-lantern);
+  }
+
+  .pages a:focus-visible {
+    outline: 2px solid var(--vf-lantern);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .station {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin: 1.5rem 0 0;
+    padding-top: 1.25rem;
+    font-size: 0.8125rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .station div {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .station dt {
+    color: rgb(255 240 230 / 0.66);
+  }
+
+  .station dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    color: #fff7f0;
+  }
+
+  .license {
+    margin: 1rem 0 0;
+    font-size: 0.8125rem;
+    color: rgb(255 240 230 / 0.66);
+  }
+
+  .license a {
+    color: #fff7f0;
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.35);
+    text-underline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .button,
-    .entry,
-    .leader,
-    .path {
+    .pages a {
       transition: none;
     }
   }
