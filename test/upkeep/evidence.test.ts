@@ -36,6 +36,8 @@ describe('evidence of a row', () => {
 
   it('fails when a row has no evidence and no maintainer statement', () => {
     const problems = problemsWith('libraries/pinia.json', value => {
+      interopOf(value).status = 'unknown';
+      value.features = [];
       interopOf(value).evidence = [];
     });
 
@@ -46,6 +48,8 @@ describe('evidence of a row', () => {
 
   it('counts an entry with the level declared as no evidence', () => {
     const problems = problemsWith('libraries/pinia.json', value => {
+      interopOf(value).status = 'unknown';
+      value.features = [];
       interopOf(value).evidence = [{ level: 'declared' }];
     });
 

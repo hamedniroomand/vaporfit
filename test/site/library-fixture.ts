@@ -52,6 +52,7 @@ export function pageInput(value: Library, patch: Partial<PageInput> = {}): PageI
     today: '2026-12-20',
     toolVue: VUE,
     upstream: new Set(),
+    matrices: new Map(),
     ...patch,
   };
 }

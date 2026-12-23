@@ -5,6 +5,7 @@ import { loadData } from '#data/load.ts';
 import { VaporfitError } from '#errors.ts';
 
 import { consistencyProblems } from './consistency.ts';
+import { depthProblems } from './depth.ts';
 import { evidenceProblems } from './evidence.ts';
 import { probeFolderProblems, readLibraries } from './probes.ts';
 import { shapeProblems } from './shape.ts';
@@ -23,6 +24,7 @@ export function dataProblems(repoRoot: string): string[] {
     ...evidenceProblems(rows),
     ...probeFolderProblems(dataDirectory, repoRoot),
     ...consistencyProblems(rows, repoRoot),
+    ...depthProblems(rows, repoRoot),
   ];
 }
 

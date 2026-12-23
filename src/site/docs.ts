@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { buildDate } from '#data/freshness.ts';
 import { loadData } from '#data/load.ts';
+import { probeMatrices } from '#data/matrix.ts';
 import { TOOL_VUE } from '#data/tool-vue.ts';
 
 import { writeLibraryFiles } from './library-files.ts';
@@ -62,7 +63,13 @@ export function writeDocsData(paths: DocsPaths, today: string = buildDate()): vo
     .toSorted();
   writeLibraryFiles(
     libraries.map((library, index) => ({ library, file: files[index] ?? '' })),
-    { docs: paths.docs, today, toolVue: TOOL_VUE, upstream: upstreamReports(paths.docs) },
+    {
+      docs: paths.docs,
+      today,
+      toolVue: TOOL_VUE,
+      upstream: upstreamReports(paths.docs),
+      matrices: probeMatrices(libraries, paths.repros),
+    },
   );
   writeCounts(paths.docs, { libraries: libraries.length, probes: probeCount(paths.repros) });
   fillPage(path.join(paths.docs, '3.rules.md'), ruleMarkdown(ruleRows(paths.data)));

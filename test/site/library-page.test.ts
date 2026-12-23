@@ -77,6 +77,34 @@ describe('libraryPageMarkdown without a broken feature', () => {
   });
 });
 
+describe('libraryPageMarkdown with a D2 probe', () => {
+  it('lists the tested items and the reason for each item that does not apply', () => {
+    const page = libraryPageMarkdown(
+      pageInput(library({ interop: { status: 'works', evidence: [probe('pkg-matrix', 'D2')] } }), {
+        matrices: new Map([
+          [
+            'repros/pkg-matrix',
+            {
+              groups: ['composables'],
+              tested: ['state', 'inject', 'cleanup'],
+              notApplicable: { lifecycle: 'It registers no hooks.' },
+              broken: { 'element-ref': 'pkg/ref' },
+            },
+          ],
+        ]),
+      }),
+    );
+    expect(page).toContain(
+      [
+        '- [`repros/pkg-matrix`](https://github.com/hamedniroomand/vaporfit/tree/main/repros/pkg-matrix) (D2, vite build, Chrome): the pkg-matrix case.',
+        '  - Tested: `state`, `inject`, `cleanup`.',
+        '  - Does not apply: `lifecycle`. It registers no hooks.',
+        '  - Breaks in a Vapor component: `element-ref`. See the feature `pkg/ref`.',
+      ].join('\n'),
+    );
+  });
+});
+
 describe('libraryPageMarkdown features', () => {
   it('puts each feature under its state with its evidence', () => {
     const page = libraryPageMarkdown(

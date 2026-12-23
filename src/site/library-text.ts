@@ -1,3 +1,4 @@
+import type { ProbeMatrix } from '#data/matrix.ts';
 import type { Evidence, Library } from '#data/types.ts';
 
 export const REPOSITORY = 'https://github.com/hamedniroomand/vaporfit';
@@ -10,6 +11,8 @@ export interface PageInput {
   toolVue: string;
   /** The probe folders that have a report in `docs/4.upstream`, for example `reka-ui-as-child`. */
   upstream: ReadonlySet<string>;
+  /** The D2 matrix of each probe that has one, by folder, for example `repros/pinia-matrix`. */
+  matrices: ReadonlyMap<string, ProbeMatrix>;
 }
 
 /** Escapes the characters that Markdown or a Vue template would read. */

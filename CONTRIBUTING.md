@@ -104,6 +104,18 @@ A probe in `interop.evidence` expects `works`. A probe of a feature that breaks 
 
 `vp run repros` installs each probe, builds it, and opens the build in Chrome. `vpx ./repros/check.mjs` with folder names runs only those probes.
 
+### Write a D2 probe
+
+A row is `ready` only with a probe of depth `D2`: one probe that tests each item of the D2 matrix in `data/README.md`. `repros/pinia-matrix` is an example for a library of composables or stores.
+
+- The case uses the parts of the library that a user uses most, and each item uses a real part of the library: a real event, a real slot, a real directive.
+- Look for the places where the library can meet a Vapor rule: a call of `getCurrentInstance()`, a global property, a component that clones or counts the vnodes of a slot, a prop such as `as` that takes a component. Each one is an item to test, not an item that does not apply.
+- Make each item able to fail. For example, `repros/pinia-matrix` makes another pinia active, so its store comes from the pinia of the app only when Pinia finds that pinia through `inject()` in the component.
+- `check` returns one key for each item that it tests, with the item name as the key, for example `props` or `cleanup`.
+- `probe.mjs` exports `groups`, `baseline` with the VDOM result, `broken` for the items that break, and `notApplicable` with a reason for each item that cannot happen with this library.
+- Run the probe once, check that the VDOM result shows each behavior, and copy it into `baseline`. The probe fails when the page logs an error, so an item that throws cannot pass.
+- When an item breaks in the Vapor component, add a feature with its own probe that expects `breaks`, and put the item in `broken` with the id of the feature.
+
 ## Change the Vue version
 
 One command changes the Vue version in all the places that must agree:

@@ -31,6 +31,8 @@ describe('the data check', () => {
   it('lists each problem of a row in one run', () => {
     const root = rootWith('libraries/pinia.json', value => {
       value.notse = 'typo';
+      (value.interop as Json).status = 'unknown';
+      value.features = [];
       (value.interop as Json).evidence = [];
     });
 
