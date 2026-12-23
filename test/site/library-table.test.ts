@@ -31,6 +31,7 @@ describe('tableRow', () => {
       stale: false,
       breaks: 1,
       probes: 3,
+      fog: null,
     });
   });
 });

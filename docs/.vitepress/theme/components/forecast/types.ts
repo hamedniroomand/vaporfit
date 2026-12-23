@@ -28,6 +28,8 @@ export interface Row {
   stale: boolean;
   breaks: number;
   probes: number;
+  /** Why the interop label is unknown: src/site/label.ts. Null for another label. */
+  fog: 'older-vue' | 'reported' | 'untested' | 'shallow' | null;
 }
 
 /** The weather of each verdict. The verdict word stays as in the data. */

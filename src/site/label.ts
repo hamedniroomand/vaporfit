@@ -18,6 +18,26 @@ function count(amount: number, one: string, many: string): string {
   return `${String(amount)} ${amount === 1 ? one : many}`;
 }
 
+/**
+ * Why a row is `unknown`, in one word:
+ * - `older-vue`: the data was checked with another Vue version than the tool's.
+ * - `reported`: a feature has a report of a break and no probe confirms it.
+ * - `untested`: no probe shows a part of the library working.
+ * - `shallow`: the probes pass, but no interop probe has depth D2 or D3.
+ */
+export type Fog = 'older-vue' | 'reported' | 'untested' | 'shallow';
+
+/** The reason for an `unknown` label, or null for another label. */
+export function fogOf(library: Library, toolVue: string): Fog | null {
+  if (interopLabel(library, toolVue) !== 'unknown') return null;
+  const vue = library.verified.vue;
+  if (vue !== toolVue) return 'older-vue';
+  if (library.features.some(feature => featureState(feature, vue) === 'reported')) {
+    return 'reported';
+  }
+  return workingProbes(library, vue).length === 0 ? 'untested' : 'shallow';
+}
+
 function unknownReasons(library: Library): string[] {
   const vue = library.verified.vue;
   const states = library.features.map(feature => featureState(feature, vue));

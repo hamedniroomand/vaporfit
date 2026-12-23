@@ -91,7 +91,13 @@
   function facts(row: Row): string {
     const probes = plural(row.probes, 'probe', 'probes');
     if (row.interop === 'unknown') {
-      return row.probes ? `No break found yet. ${probes}.` : 'No probe yet, so no forecast.';
+      if (row.fog === 'shallow') {
+        return `${plural(row.probes, 'probe passes', 'probes pass')}. Not tested deep enough yet to call it clear.`;
+      }
+      if (row.fog === 'reported')
+        return `A break is reported, and no probe confirms it. ${probes}.`;
+      if (row.fog === 'older-vue') return `Checked with Vue ${row.vue}, not with ${props.toolVue}.`;
+      return 'No probe yet, so no forecast.';
     }
     if (row.interop === 'ready') {
       return `No break found. ${probes}.`;

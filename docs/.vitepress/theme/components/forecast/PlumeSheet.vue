@@ -54,7 +54,7 @@
       mood: 'fog',
       on: 'fog',
       name: 'Unknown',
-      line: 'No probe yet, so no forecast.',
+      line: 'Not enough tests yet, so no forecast.',
       label: 'unknown',
     },
   ];
@@ -257,8 +257,8 @@
             roof and forecasts which components will hold up in Vapor mode.
           </p>
           <p>
-            The amber lantern is a probe. Plume forecasts only what a probe has measured. With no
-            probe, the forecast is fog.
+            The amber lantern is a probe. Plume forecasts only what a probe has measured. Until the
+            probes measure enough of a library, the forecast is fog.
           </p>
         </div>
         <dl class="traits">
