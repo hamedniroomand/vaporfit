@@ -1,7 +1,9 @@
 <script setup vapor>
-import { UButton } from '@nuxt/ui';
+import { TabsRoot, TabsTrigger } from 'reka-ui';
 </script>
 
 <template>
-  <UButton as-child />
+  <TabsRoot>
+    <TabsTrigger value="a" as-child />
+  </TabsRoot>
 </template>

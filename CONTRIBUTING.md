@@ -97,6 +97,7 @@ A probe is a folder in `repros/`, for example `repros/my-library-case`. Copy a p
 - `src/VdomCase.vue` and `src/VaporCase.vue` have the same content. The only difference is the `vapor` attribute on `<script setup>`. `src/App.vue` renders the two components in `#vdom` and `#vapor`, and the app uses `vaporInteropPlugin`.
 - `probe.mjs` exports `check(page, side)`, which returns the result of one side, and `expected`. `works` means that the two results are equal. `breaks` means that they are different. The VDOM component must work.
 - `README.md` has the sections Steps, Expected, Actual and Versions. `vp run bump-vue` and the weekly data check change the Versions list.
+- A probe of a framework that builds the app itself, for example `repros/nuxt-interop`, has the framework files in place of `index.html`, `vite.config.js` and `src/`. Its `build` script writes the page to `dist/` with relative asset URLs, because `vpx ./repros/check.mjs` and the weekly data check open the page from different paths. When the framework depends on a Vue range without the pinned Vue version, `overrides` in `pnpm-workspace.yaml` sets `vue: $vue`, so the framework uses the `vue` pin of `package.json`.
 - `pnpm-workspace.yaml` lists each dependency with an install script under `allowBuilds`: `true` runs the script, `false` skips it. It lists a package version published in the last 24 hours under `minimumReleaseAgeExclude`. CI installs the probes with pnpm 11, which fails without these entries. A local pnpm 10 only warns.
 
 A probe in `interop.evidence` expects `works`. A probe of a feature that breaks expects `breaks`. The data check fails when a probe expects the other result, or pins another version than `verified.version` or `verified.vue`.
@@ -117,7 +118,7 @@ The command does not change `data/`, `test/fixtures/` or the reports in `docs/4.
 
 1. Run `vp run repros`. A probe that gives a different result needs a person. Do not change `expected` only to make the run pass.
 2. Run `vp check` and `vp test`.
-3. Change `verified.vue` only in the rows that the probes verified.
+3. Change `verified.vue` only in the rows and the rules that the probes verified. `test/analyze/oracle.test.ts` lists the probe of each rule. A rule with no probe, for example `vapor/options-api`, needs a check of its sources at the new version.
 
 ## The weekly data check
 
@@ -177,7 +178,7 @@ A function has no more than four parameters. Put values that go together in one 
 
 ### Add a rule
 
-A rule that needs one file is a function `(file: FileContext) => Finding[]` in `src/rules/`. Add the function to the list in `src/rules/file-rules.ts`. A rule that needs more than one file is a function `(link: LinkContext, file: FileAnalysis) => PlacedFinding[]` in `src/link/`. Add it to the list in `src/link/link.ts`. Add the rule data in `data/rules/` and a test that fails without the rule.
+A rule that needs one file is a function `(file: FileContext) => Finding[]` in `src/rules/`. Add the function to the list in `src/rules/file-rules.ts`. A rule that needs more than one file is a function `(link: LinkContext, file: FileAnalysis) => PlacedFinding[]` in `src/link/`. Add it to the list in `src/link/link.ts`. Add the rule data in `data/rules/` and a test that fails without the rule. When the failure shows in a browser, add a probe in `repros/` and add it to the list in `test/analyze/oracle.test.ts`.
 
 ## Run the tests
 
