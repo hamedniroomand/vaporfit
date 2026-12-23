@@ -101,6 +101,11 @@ function checkMatch(file: string, value: unknown): void {
   if (match.values !== undefined) {
     check(file, 'features[].match.values', match.kind === 'prop' && isStrings(match.values));
   }
+  if (match.fewerArgumentsThan !== undefined) {
+    const count = match.fewerArgumentsThan;
+    const valid = match.kind === 'import' && Number.isInteger(count) && Number(count) > 0;
+    check(file, 'features[].match.fewerArgumentsThan', valid);
+  }
   if (match.default !== undefined) {
     // The default of a prop belongs to a component, and only a value of the list can match.
     const named = match.components !== undefined && match.values !== undefined;

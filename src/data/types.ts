@@ -58,7 +58,16 @@ export type Match =
        */
       default?: string;
     }
-  | { kind: 'import'; names: string[]; from: string };
+  | {
+      kind: 'import';
+      names: string[];
+      from: string;
+      /**
+       * Only a call with fewer arguments matches, for example `3` for `useVModel(props, key)`
+       * without `emit`. Without it, each import matches.
+       */
+      fewerArgumentsThan?: number;
+    };
 
 export interface Feature {
   id: string;

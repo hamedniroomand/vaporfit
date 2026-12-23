@@ -5,16 +5,26 @@ import type { Project } from '#project/project.ts';
 import type { Level, PackageCause } from '#report/types.ts';
 import { compareVersions } from '#semver.ts';
 
-import { boundNote, spreadNote, versionNote, vueFixNote } from './messages.ts';
+import {
+  boundNote,
+  noCallNote,
+  spreadArgumentNote,
+  spreadNote,
+  versionNote,
+  vueFixNote,
+} from './messages.ts';
 
 export interface FeatureHit {
   feature: Feature;
   library: Library;
-  /** True when the use can match, but the tool cannot read the value of the prop. */
-  unsure?: boolean;
-  /** True when the component leaves the prop out and gets the default of the match. */
-  missing?: boolean;
+  /**
+   * Why the use can match, but the tool cannot be sure: a bound prop, a prop that a spread or a
+   * fallthrough attribute can give, a call with a spread argument, or an import with no call.
+   */
+  unsure?: Unsure;
 }
+
+export type Unsure = 'bound' | 'open' | 'spread-argument' | 'no-call';
 
 export interface FeatureDecision {
   rule: string;
@@ -120,7 +130,7 @@ export function propHits(project: Project, use: PropUse): FeatureHit[] {
   for (const feature of chosen) {
     const match = valueMatch(feature, use);
     if (match === 'yes') hits.push({ feature, library });
-    if (match === 'unsure') hits.push({ feature, library, unsure: true });
+    if (match === 'unsure') hits.push({ feature, library, unsure: 'bound' });
   }
   return hits;
 }
@@ -159,7 +169,9 @@ export function missingPropHits(project: Project, use: ComponentUse): FeatureHit
         return false;
       return missingMatch(project, feature, use);
     })
-    .map(feature => ({ feature, library, missing: true, unsure: use.open }));
+    .map(feature =>
+      use.open ? { feature, library, unsure: 'open' as const } : { feature, library },
+    );
 }
 
 export function propNames(data: CompatData): string[] {
@@ -213,10 +225,16 @@ function withNotes(message: string, notes: string): string {
   return /[.!?]$/u.test(message) ? `${message}${notes}` : `${message}.${notes}`;
 }
 
-/** Why the tool cannot read the value of the prop, for an unsure hit. */
+const UNSURE_NOTES: Record<Unsure, () => string> = {
+  bound: boundNote,
+  'no-call': noCallNote,
+  open: spreadNote,
+  'spread-argument': spreadArgumentNote,
+};
+
+/** Why the tool cannot be sure, for an unsure hit. */
 function unsureNote(hit: FeatureHit): string {
-  if (hit.unsure !== true) return '';
-  return hit.missing === true ? spreadNote() : boundNote();
+  return hit.unsure === undefined ? '' : UNSURE_NOTES[hit.unsure]();
 }
 
 /** True when the Vue of the project is readable and has the fix of the feature. */
@@ -241,7 +259,8 @@ export function decideFeature(
   const compared = version === null ? null : compareVersions(version, library.verified.version);
   const newer = compared === 1;
   if (feature.status === 'works' && compared !== null && !newer) return null;
-  const level: Level = feature.status === 'broken' && hit.unsure !== true ? 'error' : 'unknown';
+  const level: Level =
+    feature.status === 'broken' && hit.unsure === undefined ? 'error' : 'unknown';
   const fix = feature.fixedInVue === undefined ? '' : vueFixNote(feature.fixedInVue);
   const upgrade = newer && version !== null ? versionNote(library.verified.version, version) : '';
   const note = `${unsureNote(hit)}${upgrade}`;

@@ -161,6 +161,11 @@ When a spread or an attribute that falls through to a root component can give th
 `import` has the fields `names` and `from`.
 `names` is a list of strings.
 `from` is a string.
+`import` can have the field `fewerArgumentsThan`.
+`fewerArgumentsThan` is a positive integer.
+Without it, each import of a name matches.
+With it, only a call of the name with fewer arguments matches, for example `useVModel(props, 'modelValue')` for `3`.
+A call with a spread argument, and an import that the file never calls, match with the level `unknown`.
 
 ## Evidence
 
