@@ -5,6 +5,10 @@ import {
   DialogTitle,
   Disclosure,
   DisclosurePanel,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuItems,
   Switch,
   Tab,
   TabGroup,
@@ -85,6 +89,14 @@ function remove() {
     </TabPanels>
   </TabGroup>
   <button class="select-second" type="button" @click="selectSecond">Select B</button>
+
+  <Menu>
+    <MenuButton class="menu-button">Options</MenuButton>
+    <MenuItems>
+      <MenuItem as="a" class="menu-item" href="#edit">Edit</MenuItem>
+      <MenuItem as="a" class="menu-item" href="#copy">Copy</MenuItem>
+    </MenuItems>
+  </Menu>
   <p class="changes">{{ changes.join(',') }}</p>
 
   <Disclosure v-slot="{ open }">

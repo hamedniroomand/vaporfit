@@ -52,6 +52,11 @@ export type Match =
        * `values`, each use of the prop matches.
        */
       values?: string[];
+      /**
+       * The value that a component of `components` gets when it leaves the prop out. When it is in
+       * `values`, a use of the component without the prop matches too.
+       */
+      default?: string;
     }
   | { kind: 'import'; names: string[]; from: string };
 

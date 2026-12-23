@@ -152,6 +152,11 @@ Without `values`, each use of the prop matches.
 With `values`, a prop with a static value matches only when the value is in the list, for example `as="template"` for `["template"]`.
 A bound prop, for example `:as="tag"`, matches with the level `unknown`, because vaporfit cannot read its value.
 An empty list matches bound props only.
+`prop` can have the field `default`.
+`default` is a string: the value that a component gets when it leaves the prop out.
+It needs `components` and `values`.
+When `default` is in `values`, a use of a component of `components` without the prop matches too, for example `<MenuItem>` for `"default": "template"`.
+When a spread or an attribute that falls through to a root component can give the prop, the use matches with the level `unknown`.
 
 `import` has the fields `names` and `from`.
 `names` is a list of strings.

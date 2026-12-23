@@ -5,13 +5,15 @@ import type { Project } from '#project/project.ts';
 import type { Level, PackageCause } from '#report/types.ts';
 import { compareVersions } from '#semver.ts';
 
-import { boundNote, versionNote, vueFixNote } from './messages.ts';
+import { boundNote, spreadNote, versionNote, vueFixNote } from './messages.ts';
 
 export interface FeatureHit {
   feature: Feature;
   library: Library;
   /** True when the use can match, but the tool cannot read the value of the prop. */
   unsure?: boolean;
+  /** True when the component leaves the prop out and gets the default of the match. */
+  missing?: boolean;
 }
 
 export interface FeatureDecision {
@@ -123,6 +125,43 @@ export function propHits(project: Project, use: PropUse): FeatureHit[] {
   return hits;
 }
 
+/** A use of a library component, with the names of the props that the template gives it. */
+export interface ComponentUse {
+  source: string;
+  component: string;
+  props: string[];
+  /** True when a spread, or attributes that fall through to a root component, can give any prop. */
+  open: boolean;
+}
+
+/** True when the feature names a default that matches, for this component, and it has no prop. */
+function missingMatch(project: Project, feature: Feature, use: ComponentUse): boolean {
+  const { compiler } = project;
+  const { match } = feature;
+  if (match.kind !== 'prop' || match.default === undefined) return false;
+  if (match.values?.includes(match.default) !== true) return false;
+  if (!(match.components ?? []).some(name => sameComponent(use.component, name, compiler)))
+    return false;
+  return !use.props.some(prop => sameProp(prop, match.name, compiler));
+}
+
+/**
+ * The prop features that a component matches because it leaves the prop out. When the use is open,
+ * a spread or a fallthrough attribute can give the prop, so the hit is unsure.
+ */
+export function missingPropHits(project: Project, use: ComponentUse): FeatureHit[] {
+  const library = libraryForSource(project.data, use.source);
+  if (!library) return [];
+  return library.features
+    .filter(feature => {
+      if (feature.match.kind !== 'prop') return false;
+      if (!sourceMatches(use.source, feature.match.from) && feature.match.from !== library.package)
+        return false;
+      return missingMatch(project, feature, use);
+    })
+    .map(feature => ({ feature, library, missing: true, unsure: use.open }));
+}
+
 export function propNames(data: CompatData): string[] {
   const names = new Set<string>();
   for (const library of data.libraries) {
@@ -174,6 +213,12 @@ function withNotes(message: string, notes: string): string {
   return /[.!?]$/u.test(message) ? `${message}${notes}` : `${message}.${notes}`;
 }
 
+/** Why the tool cannot read the value of the prop, for an unsure hit. */
+function unsureNote(hit: FeatureHit): string {
+  if (hit.unsure !== true) return '';
+  return hit.missing === true ? spreadNote() : boundNote();
+}
+
 /** True when the Vue of the project is readable and has the fix of the feature. */
 function hasVueFix(feature: Feature, vue: string | null): boolean {
   if (feature.fixedInVue === undefined || vue === null) return false;
@@ -199,7 +244,7 @@ export function decideFeature(
   const level: Level = feature.status === 'broken' && hit.unsure !== true ? 'error' : 'unknown';
   const fix = feature.fixedInVue === undefined ? '' : vueFixNote(feature.fixedInVue);
   const upgrade = newer && version !== null ? versionNote(library.verified.version, version) : '';
-  const note = `${hit.unsure === true ? boundNote() : ''}${upgrade}`;
+  const note = `${unsureNote(hit)}${upgrade}`;
   return {
     chain: [file, library.package],
     evidence: feature.evidence,

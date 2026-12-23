@@ -2,7 +2,7 @@ import path from 'node:path';
 
 import { resolveLocal } from '#project/files.ts';
 import type { SourceLocation } from '#report/types.ts';
-import { propHits, propNames } from '#rules/features.ts';
+import { missingPropHits, propHits, propNames } from '#rules/features.ts';
 import type { FileAnalysis } from '#rules/file.ts';
 import type { PlacedFinding } from '#rules/findings.ts';
 import { featureFinding } from '#rules/findings.ts';
@@ -58,6 +58,8 @@ export function tagFindings(link: LinkContext, file: FileAnalysis): PlacedFindin
       // The rules of the file already have the named props of an imported component.
       const props = registered ? [...component.props, ...hidden] : hidden;
       placed.push(...packagePropFindings(link, file, props, target));
+      // A spread that the tool cannot read already gives each prop above, with the level unknown.
+      if (hidden.length === 0) placed.push(...missingPropFindings(link, file, component, target));
     }
     if (target?.kind === 'file') {
       const props = [...component.props, ...hidden];
@@ -107,6 +109,31 @@ function packagePropFindings(
       });
       place(placed, id, finding);
     }
+  }
+  return placed;
+}
+
+/** Findings for a library component that leaves out a prop, when the data matches its default. */
+function missingPropFindings(
+  link: LinkContext,
+  file: FileAnalysis,
+  component: TemplateComponent,
+  target: { imported: string; source: string },
+): PlacedFinding[] {
+  const id = file.report.id;
+  const use = {
+    component: target.imported,
+    open: component.root || component.spreads.length > 0,
+    props: component.props.map(prop => prop.name),
+    source: target.source,
+  };
+  const placed: PlacedFinding[] = [];
+  for (const hit of missingPropHits(link.project, use)) {
+    const finding = featureFinding(link.project, hit, {
+      chain: [id, hit.library.package],
+      location: component.location,
+    });
+    place(placed, id, finding);
   }
   return placed;
 }
