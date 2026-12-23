@@ -1,4 +1,5 @@
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
 @import 'tailwindcss/theme.css';
 @import 'tailwindcss/utilities.css';
@@ -13,112 +14,127 @@
   --color-border: var(--border);
   --color-card: var(--card);
   --color-brand: var(--brand);
-  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /*
- * The site is a proof sheet. The four process inks have fixed jobs:
- * key is the text, magenta is the mark of the proofreader (links, the open page, a caret),
- * cyan is the focus ring and yellow is the highlight of a selection.
- * Crop marks and registration marks print in registration color, which is the key ink.
+ * Vapor Forecast. vaporfit is the weather service for Vapor mode: each library has a forecast.
+ * The landing page is an evening sky. The docs pages are calm: the same night colors in the dark
+ * theme and vapor paper in the light theme. Amber is the lantern and the brand.
+ * Each verdict is a weather: ready is clear, partial is partly cloudy, blocked is a storm and
+ * unknown is fog. A verdict always shows its icon and its word, never the color alone.
  */
 :root {
+  --vf-font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
   --vf-ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --vf-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --vf-ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+  --vf-spring: cubic-bezier(0.34, 1.5, 0.64, 1);
 
-  --ink-c: #00a3e0;
-  --ink-m: #e5007d;
-  --ink-y: #ffe100;
-  --ink-k: #16181d;
+  --vf-lantern: #f5a623;
+  --vf-glow: #ffd28c;
+  --vf-dusk: linear-gradient(90deg, #5b3d8c, #9a4f8f 30%, #e0718a 58%, #f68d6c 78%, #f5a623);
 
-  --background: #fff;
-  --foreground: #16181d;
-  --muted: #f2f3f5;
-  --muted-foreground: #555b66;
-  --border: rgb(22 24 29 / 0.12);
-  --card: #f8f9fa;
-  --accent: #eceef1;
-  --ring: #0089c4;
-  --brand: #c4006c;
-  --mark: color-mix(in oklab, var(--foreground) 50%, transparent);
-  --highlight: #fff27a;
+  /* The light theme: vapor paper. */
+  --background: #fbf9ff;
+  --foreground: #1e1840;
+  --muted: #f1ecfb;
+  --muted-foreground: #4a4470;
+  --faint: #6a6390;
+  --border: #e3dcf3;
+  --card: #f4f0fc;
+  --ring: #9a5b00;
+  --brand: #9a5b00;
+  --highlight: rgb(245 166 35 / 0.28);
 
-  --success: #1d7a3e;
-  --success-tint: #ecf8ef;
-  --success-border: #b9e4c6;
-  --warning: #9a5200;
-  --warning-tint: #fff5dc;
-  --warning-border: #f1d394;
-  --danger: #c81e3a;
-  --danger-tint: #fdedf0;
-  --danger-border: #f4c4cd;
+  --wx-clear: #137a4f;
+  --wx-partly: #8a5a00;
+  --wx-storm: #c0263f;
+  --wx-fog: #5d5779;
 
-  /* A registration mark: a circle with a cross through it. Used as a mask, so it takes currentcolor. */
-  --vf-reg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.25'%3E%3Ccircle cx='12' cy='12' r='6.5'/%3E%3Ccircle cx='12' cy='12' r='2.6'/%3E%3Cpath d='M12 0v24M0 12h24'/%3E%3C/svg%3E");
+  /* The old names of the verdict colors, for the components that still use them. */
+  --success: var(--wx-clear);
+  --success-tint: color-mix(in oklab, var(--wx-clear) 10%, var(--background));
+  --success-border: color-mix(in oklab, var(--wx-clear) 32%, var(--background));
+  --warning: var(--wx-partly);
+  --warning-tint: color-mix(in oklab, var(--wx-partly) 10%, var(--background));
+  --warning-border: color-mix(in oklab, var(--wx-partly) 32%, var(--background));
+  --danger: var(--wx-storm);
+  --danger-tint: color-mix(in oklab, var(--wx-storm) 10%, var(--background));
+  --danger-border: color-mix(in oklab, var(--wx-storm) 32%, var(--background));
+
+  /* The four weather icons, as masks: they take the color of the text. */
+  --wx-icon-clear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.3' fill='%23000' fill-opacity='.25'/%3E%3Cpath d='M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M5.35 18.65l1.5-1.5M17.15 6.85l1.5-1.5'/%3E%3C/svg%3E");
+  --wx-icon-partly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.6 2.2v1.3M2.2 8.6h1.3M4.05 4.05l.95.95M13.15 4.05l-.95.95M4.05 13.15l.95-.95M5.6 10.2a3.3 3.3 0 0 1 5.9-2.9'/%3E%3Cpath d='M8.6 20.6h9.6a4.1 4.1 0 0 0 .5-8.17 5.6 5.6 0 0 0-10.7-.9A4.55 4.55 0 0 0 8.6 20.6z' fill='%23000' fill-opacity='.25'/%3E%3C/svg%3E");
+  --wx-icon-storm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.2 15.6h10.2a4.2 4.2 0 0 0 .5-8.37 5.8 5.8 0 0 0-11.1-.95A4.7 4.7 0 0 0 7.2 15.6z' fill='%23000' fill-opacity='.25'/%3E%3Cpath d='M12.9 13.4l-2.6 4.3h3.4l-2.5 4.3'/%3E%3C/svg%3E");
+  --wx-icon-fog: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.2 12.4a4.6 4.6 0 0 1 2.4-5.5 5.6 5.6 0 0 1 10.3 1.4 3.6 3.6 0 0 1 1.6 4.1'/%3E%3Cpath d='M3.4 15.6h13.2M7.4 18.8h13.2M4.6 22h9.8'/%3E%3C/svg%3E");
 }
 
-.dark {
-  --ink-c: #29c2f2;
-  --ink-m: #ff4fae;
-  --ink-y: #ffe94d;
-  --ink-k: #eceef1;
+/* The dark theme: the night of the landing page, without the sky. */
+.dark,
+.vf-home {
+  --background: #100d29;
+  --foreground: #f6f1ff;
+  --muted: #1d1846;
+  --muted-foreground: #c9c0ea;
+  --faint: #a79fd0;
+  --border: rgb(196 184 255 / 0.14);
+  --card: #161338;
+  --ring: #f5a623;
+  --brand: #f5a623;
+  --highlight: rgb(245 166 35 / 0.3);
 
-  --background: #111317;
-  --foreground: #eceef1;
-  --muted: #1b1e24;
-  --muted-foreground: #a3a8b3;
-  --border: rgb(236 238 241 / 0.13);
-  --card: #16191e;
-  --accent: #23272e;
-  --ring: #4cc9f0;
-  --brand: #ff6cbf;
-  --highlight: rgb(255 233 77 / 0.32);
-
-  --success: #5fca82;
-  --success-tint: #0e2417;
-  --success-border: #1d4a2c;
-  --warning: #f2b04a;
-  --warning-tint: #2a1c05;
-  --warning-border: #5a3e0c;
-  --danger: #ff6f86;
-  --danger-tint: #2c1016;
-  --danger-border: #5e1d2a;
+  --wx-clear: #7fe3b4;
+  --wx-partly: #ffd27a;
+  --wx-storm: #ff7d8e;
+  --wx-fog: #c3bcdf;
 }
 
 /* The VitePress theme reads the same colors. */
 :root,
-.dark {
+.dark,
+.vf-home {
   --vp-c-bg: var(--background);
   --vp-c-bg-alt: var(--card);
-  --vp-c-bg-elv: var(--background);
+  --vp-c-bg-elv: var(--card);
   --vp-c-bg-soft: var(--muted);
   --vp-c-text-1: var(--foreground);
   --vp-c-text-2: var(--muted-foreground);
-  --vp-c-text-3: color-mix(in oklab, var(--muted-foreground) 80%, var(--background));
+  --vp-c-text-3: var(--faint);
   --vp-c-divider: var(--border);
   --vp-c-gutter: var(--border);
+  --vp-nav-divider-color: var(--border);
   --vp-c-border: var(--border);
   --vp-c-brand-1: var(--brand);
   --vp-c-brand-2: color-mix(in oklab, var(--brand) 82%, var(--foreground));
   --vp-c-brand-3: var(--brand);
-  --vp-c-brand-soft: color-mix(in oklab, var(--brand) 12%, transparent);
-  --vp-button-brand-bg: var(--foreground);
-  --vp-button-brand-text: var(--background);
+  --vp-c-brand-soft: color-mix(in oklab, var(--vf-lantern) 14%, transparent);
+  --vp-button-brand-bg: var(--vf-lantern);
+  --vp-button-brand-text: #1a1233;
+  --vp-button-brand-hover-bg: #ffb840;
+  --vp-button-brand-hover-text: #1a1233;
   --vp-sidebar-bg-color: var(--background);
-  --vp-nav-bg-color: var(--background);
+  --vp-nav-bg-color: color-mix(in oklab, var(--background) 86%, transparent);
+  --vp-nav-backdrop-filter: blur(12px) saturate(1.3);
   --vp-code-block-bg: var(--card);
   --vp-code-color: var(--foreground);
   --vp-code-bg: var(--muted);
   --vp-font-family-base: var(--font-sans);
   --vp-font-family-mono: var(--font-mono);
-  --vp-c-tip-1: var(--brand);
+  --vp-c-tip-1: var(--wx-clear);
+  --vp-c-tip-soft: color-mix(in oklab, var(--wx-clear) 10%, transparent);
+  --vp-c-warning-1: var(--wx-partly);
+  --vp-c-warning-soft: color-mix(in oklab, var(--wx-partly) 10%, transparent);
+  --vp-c-danger-1: var(--wx-storm);
+  --vp-c-danger-soft: color-mix(in oklab, var(--wx-storm) 10%, transparent);
+  --vp-c-note-1: var(--wx-fog);
+  --vp-c-note-soft: color-mix(in oklab, var(--wx-fog) 12%, transparent);
 }
 
 html {
   font-variant-numeric: tabular-nums;
   scrollbar-color: color-mix(in oklab, var(--foreground) 28%, transparent) transparent;
-  caret-color: var(--ink-m);
+  caret-color: var(--vf-lantern);
 }
 
 ::selection {
@@ -130,90 +146,18 @@ html {
   outline-color: var(--ring);
 }
 
-/* Display type: Archivo, wide. The reading text stays at the normal width. */
+/* Display type: Fraunces with soft terminals. The text is Geist. */
 .vp-doc h1,
 .vp-doc h2,
 .vp-doc h3,
 .vf-display {
-  font-family: var(--font-sans);
-  font-stretch: 112%;
-  letter-spacing: -0.02em;
+  font-family: var(--vf-font-display);
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 0;
+  font-optical-sizing: auto;
+  letter-spacing: -0.012em;
   text-wrap: balance;
-}
-
-/* ---------------------------------------------------------------------------------------------
- * Print marks
- * ------------------------------------------------------------------------------------------- */
-
-/* Crop marks at the four corners, outside the box, in line with its edges. */
-.vf-crop {
-  --crop-gap: 5px;
-  --crop-len: 11px;
-  --crop: var(--mark);
-
-  position: relative;
-}
-
-.vf-crop::before {
-  --o: calc(var(--crop-gap) + var(--crop-len));
-
-  position: absolute;
-  inset: calc(-1 * var(--o));
-  z-index: 0;
-  content: '';
-  pointer-events: none;
-  background:
-    linear-gradient(var(--crop) 0 0) left 0 top var(--o) / var(--crop-len) 1px,
-    linear-gradient(var(--crop) 0 0) left var(--o) top 0 / 1px var(--crop-len),
-    linear-gradient(var(--crop) 0 0) right 0 top var(--o) / var(--crop-len) 1px,
-    linear-gradient(var(--crop) 0 0) right var(--o) top 0 / 1px var(--crop-len),
-    linear-gradient(var(--crop) 0 0) left 0 bottom var(--o) / var(--crop-len) 1px,
-    linear-gradient(var(--crop) 0 0) left var(--o) bottom 0 / 1px var(--crop-len),
-    linear-gradient(var(--crop) 0 0) right 0 bottom var(--o) / var(--crop-len) 1px,
-    linear-gradient(var(--crop) 0 0) right var(--o) bottom 0 / 1px var(--crop-len);
-  background-repeat: no-repeat;
-}
-
-/* A registration mark as an element. Its size is the font size. */
-.vf-reg {
-  display: inline-block;
-  flex: none;
-  width: 1em;
-  height: 1em;
-  color: var(--mark);
-  background: currentcolor;
-  -webkit-mask: var(--vf-reg) center / contain no-repeat;
-  mask: var(--vf-reg) center / contain no-repeat;
-}
-
-/* A rule with a registration mark in the middle. The ends break into dashes. */
-.vf-rule {
-  display: flex;
-  gap: 0.9rem;
-  align-items: center;
-  color: var(--mark);
-}
-
-.vf-rule::before,
-.vf-rule::after {
-  flex: 1;
-  height: 1px;
-  content: '';
-  background:
-    linear-gradient(currentcolor 0 0) var(--solid-side, right) / 70% 1px no-repeat,
-    repeating-linear-gradient(to right, currentcolor 0 10px, transparent 10px 18px);
-  opacity: 0.6;
-  -webkit-mask: linear-gradient(to var(--fade-to, left), #000 55%, transparent);
-  mask: linear-gradient(to var(--fade-to, left), #000 55%, transparent);
-}
-
-.vf-rule::after {
-  --solid-side: left;
-  --fade-to: right;
-}
-
-.vf-rule .vf-reg {
-  font-size: 1.125rem;
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -221,27 +165,57 @@ html {
  * ------------------------------------------------------------------------------------------- */
 
 .VPNavBar .title {
-  font-stretch: 118%;
+  font-family: var(--vf-font-display);
+  font-size: 1.1875rem;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 0;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .VPNavBarMenuLink.active {
-  text-decoration: underline 2px;
-  text-decoration-color: var(--ink-m);
-  text-underline-offset: 0.55em;
+  color: var(--brand);
 }
 
 .VPNavBarSearchButton {
-  border-radius: 4px !important;
+  border-radius: 999px !important;
 }
 
-/* The group titles of the sidebar are wide, as the headings are. */
+/* On the landing page the header sits on the evening sky: no color until the page scrolls.
+   The page sets its own text color: the body has the color of the light theme. */
+.vf-home {
+  --vp-nav-home-bg-color: transparent;
+  --vp-nav-bg-color: rgb(12 11 38 / 0.72);
+
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-bg);
+}
+
+body:has(.vf-home) {
+  background-color: #100d29;
+}
+
+/* The night footer of the landing page has the license line, and ends the page. */
+.vf-home .VPFooter {
+  display: none;
+}
+
+.vf-home .VPHome {
+  margin-bottom: 0;
+}
+
+.vf-home .VPNavBar.home.top .divider-line {
+  background-color: transparent;
+}
+
 .VPSidebar .VPSidebarItem.level-0 > .item .text {
-  font-size: 0.8125rem;
-  font-stretch: 118%;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-family: var(--vf-font-display);
+  font-size: 0.9375rem;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 0;
+  font-weight: 650;
 }
 
 .VPSidebar .VPSidebarItem.level-1 > .item,
@@ -249,17 +223,17 @@ html {
   position: relative;
 }
 
-/* The open page has a registration mark in magenta beside its name. */
+/* The open page has a small lantern light beside its name. */
 .VPSidebar .VPSidebarItem.is-active:not(.level-0) > .item::before {
   position: absolute;
   top: 50%;
-  left: -1.05rem;
-  width: 0.7rem;
-  height: 0.7rem;
+  left: -0.95rem;
+  width: 0.4rem;
+  height: 0.4rem;
   content: '';
-  background: var(--ink-m);
-  -webkit-mask: var(--vf-reg) center / contain no-repeat;
-  mask: var(--vf-reg) center / contain no-repeat;
+  background: var(--vf-lantern);
+  border-radius: 50%;
+  box-shadow: 0 0 0.6rem 0.1rem color-mix(in oklab, var(--vf-lantern) 55%, transparent);
   transform: translateY(-50%);
 }
 
@@ -280,8 +254,7 @@ html {
 
 .VPDocAsideOutline .outline-marker {
   width: 2px;
-  background-color: var(--ink-m);
-  border-radius: 0;
+  background-color: var(--vf-lantern);
 }
 
 .VPDocAsideOutline .outline-link.active {
@@ -289,7 +262,7 @@ html {
 }
 
 /* ---------------------------------------------------------------------------------------------
- * Docs pages: a calm column in the frame of the proof
+ * Docs pages: calm. The sky stays on the landing page.
  * ------------------------------------------------------------------------------------------- */
 
 /* The header of a docs page: the section, the title, the lead text and the copy button. */
@@ -301,58 +274,33 @@ html {
   align-items: start;
   padding-bottom: 2rem;
   margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border);
 }
 
-/* The rule under the header ends in a registration mark at the left. */
+/* A short band of the evening sky under the header. */
 .vp-doc .vf-head::after {
   position: absolute;
-  inset: auto 0 0;
-  height: 0.75rem;
+  bottom: -1px;
+  left: 0;
+  width: 4.5rem;
+  height: 3px;
   content: '';
-  background: var(--mark);
-  -webkit-mask:
-    var(--vf-reg) left center / 0.75rem 0.75rem no-repeat,
-    linear-gradient(rgb(0 0 0 / 0.35) 0 0) left 1.1rem center / 100% 1px no-repeat;
-  mask:
-    var(--vf-reg) left center / 0.75rem 0.75rem no-repeat,
-    linear-gradient(rgb(0 0 0 / 0.35) 0 0) left 1.1rem center / 100% 1px no-repeat;
-  transform: translateY(50%);
-}
-
-/* A strip of the four inks at the right end of the rule under the header. */
-.vp-doc .vf-head::before {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  width: 3.5rem;
-  height: 0.5rem;
-  content: '';
-  background: linear-gradient(
-    to right,
-    var(--ink-c) 0 22%,
-    transparent 22% 26%,
-    var(--ink-m) 26% 48%,
-    transparent 48% 52%,
-    var(--ink-y) 52% 74%,
-    transparent 74% 78%,
-    var(--ink-k) 78%
-  );
-  box-shadow: 0 0 0 0.4rem var(--vp-c-bg);
-  transform: translateY(50%);
+  background: var(--vf-dusk);
+  border-radius: 3px;
 }
 
 .vp-doc .vf-crumb {
   grid-column: 1 / -1;
-  margin: 0 0 0.9rem;
-  font-size: 0.8125rem;
-  font-stretch: 112%;
-  font-weight: 600;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
   line-height: 1.4;
+  letter-spacing: 0.02em;
 }
 
 .vp-doc .vf-crumb a {
-  color: var(--muted-foreground);
+  color: var(--faint);
   text-decoration: none;
 }
 
@@ -362,11 +310,10 @@ html {
 
 .vp-doc .vf-head h1 {
   grid-column: 1;
-  font-size: clamp(2.125rem, 4.2vw, 2.875rem);
-  font-stretch: 116%;
-  font-weight: 750;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.125rem, 4vw, 2.875rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
 }
 
 .vp-doc .vf-head h1 code {
@@ -395,34 +342,26 @@ html {
 .vp-doc h2 {
   padding-top: 0;
   margin-top: 3.5rem;
-  font-size: 1.625rem;
-  font-weight: 700;
+  font-size: 1.75rem;
+  font-weight: 650;
   line-height: 1.15;
   border-top: 0;
 }
 
 .vp-doc h3 {
   margin-top: 2.25rem;
-  font-size: 1.1875rem;
-  font-stretch: 108%;
+  font-size: 1.25rem;
   font-weight: 650;
 }
 
-/* The anchor of a heading is a registration mark that shows on hover. */
-.vp-doc .header-anchor::before {
-  display: inline-block;
-  width: 0.62em;
-  height: 0.62em;
-  content: '';
-  background: var(--ink-m);
-  -webkit-mask: var(--vf-reg) center / contain no-repeat;
-  mask: var(--vf-reg) center / contain no-repeat;
-  vertical-align: 0.05em;
+.vp-doc .header-anchor {
+  color: var(--vf-lantern);
 }
 
 .vp-doc p,
 .vp-doc li {
   max-width: 68ch;
+  font-size: 1.03125rem;
   line-height: 1.7;
 }
 
@@ -432,7 +371,6 @@ html {
 }
 
 .vp-doc a:hover {
-  text-decoration-color: var(--ink-m);
   text-decoration-thickness: 2px;
 }
 
@@ -441,18 +379,21 @@ html {
 }
 
 .vp-doc :not(pre) > code {
-  padding: 0.12em 0.38em;
+  padding: 0.12em 0.4em;
   font-size: 0.86em;
-  border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
-/* A code block and a table are proofs: a flat frame with crop marks. */
 .vp-doc div[class*='language-'],
 .vp-doc .vf-table {
   position: relative;
   background: var(--card);
   border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.vp-doc div[class*='language-'] {
+  margin: 1.5rem 0;
 }
 
 .vp-doc div[class*='language-'] > span.lang {
@@ -464,50 +405,32 @@ html {
 }
 
 .vp-doc div[class*='language-'] > button.copy {
-  border-radius: 3px;
-}
-
-@media (min-width: 40rem) {
-  .vp-doc div[class*='language-'] {
-    margin: 1.75rem 0;
-    overflow: visible;
-    border-radius: 0;
-  }
-
-  .vp-doc div[class*='language-']::before,
-  .vp-doc .vf-table::before {
-    --o: 16px;
-
-    position: absolute;
-    inset: -17px;
-    content: '';
-    pointer-events: none;
-    background:
-      linear-gradient(var(--mark) 0 0) left 0 top var(--o) / 11px 1px,
-      linear-gradient(var(--mark) 0 0) left var(--o) top 0 / 1px 11px,
-      linear-gradient(var(--mark) 0 0) right 0 top var(--o) / 11px 1px,
-      linear-gradient(var(--mark) 0 0) right var(--o) top 0 / 1px 11px,
-      linear-gradient(var(--mark) 0 0) left 0 bottom var(--o) / 11px 1px,
-      linear-gradient(var(--mark) 0 0) left var(--o) bottom 0 / 1px 11px,
-      linear-gradient(var(--mark) 0 0) right 0 bottom var(--o) / 11px 1px,
-      linear-gradient(var(--mark) 0 0) right var(--o) bottom 0 / 1px 11px;
-    background-repeat: no-repeat;
-  }
+  border-radius: 8px;
 }
 
 .vp-doc .vf-table {
   width: fit-content;
   max-width: 100%;
-  margin: 1.75rem 0;
+  margin: 1.5rem 0;
+  overflow: hidden;
 }
 
+/* A wide table scrolls. A shadow shows at each side that has more columns. The two covers move
+   with the content and hide the shadow at the start and at the end. */
 .vp-doc .vf-table table {
+  --edge: color-mix(in oklab, var(--foreground) 16%, transparent);
+
   display: block;
   max-width: 100%;
   margin: 0;
   overflow-x: auto;
   font-size: 0.875rem;
-  background: transparent;
+  background:
+    linear-gradient(90deg, var(--card) 40%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(270deg, var(--card) 40%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--edge), transparent) left / 0.9rem 100% no-repeat,
+    radial-gradient(farthest-side at 100% 50%, var(--edge), transparent) right / 0.9rem 100%
+      no-repeat;
   border: 0;
 }
 
@@ -528,74 +451,89 @@ html {
   border-bottom: 0;
 }
 
-/* The head of a table sits on a rule of key ink, as in a printed table. */
 .vp-doc th {
   font-size: 0.8125rem;
-  font-stretch: 108%;
-  font-weight: 650;
-  color: var(--foreground);
+  font-weight: 600;
+  color: var(--muted-foreground);
   text-align: left;
-  background: transparent;
-  border-bottom: 1.5px solid var(--foreground);
+  background: color-mix(in oklab, var(--muted) 60%, transparent);
 }
 
 .vp-doc td code {
   white-space: nowrap;
 }
 
-/* The verdict words are stamps: a frame with an inner rule, as on a rubber stamp. */
+/* A verdict word is a weather chip: the icon of its weather, then the word. */
 .vp-doc .vf-verdict {
-  padding: 0.14em 0.5em;
-  font-weight: 600;
-  border-radius: 3px;
-  box-shadow: inset 0 0 0 1.5px var(--background);
+  --wx: var(--wx-fog);
+  --icon: var(--wx-icon-fog);
+
+  display: inline-flex;
+  gap: 0.3em;
+  align-items: center;
+  padding: 0 0.55em 0 0.42em;
+  font-weight: 550;
+  line-height: 1.45;
+  color: var(--wx);
+  white-space: nowrap;
+  background: color-mix(in oklab, var(--wx) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--wx) 35%, transparent);
+  border-radius: 999px;
+  vertical-align: 0.04em;
+}
+
+.vp-doc .vf-verdict::before {
+  width: 1.05em;
+  height: 1.05em;
+  content: '';
+  background: currentcolor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
 .vp-doc .vf-ready {
-  color: var(--success);
-  background: var(--success-tint);
-  border-color: var(--success-border);
+  --wx: var(--wx-clear);
+  --icon: var(--wx-icon-clear);
+}
+
+.vp-doc .vf-partial {
+  --wx: var(--wx-partly);
+  --icon: var(--wx-icon-partly);
 }
 
 .vp-doc .vf-blocked {
-  color: var(--danger);
-  background: var(--danger-tint);
-  border-color: var(--danger-border);
-}
-
-.vp-doc .vf-unknown,
-.vp-doc .vf-partial {
-  color: var(--warning);
-  background: var(--warning-tint);
-  border-color: var(--warning-border);
-}
-
-/* On a library page, unknown is gray, as in the library table. */
-.vf-library .vp-doc .vf-unknown {
-  color: var(--muted-foreground);
-  background: var(--muted);
-  border-color: var(--border);
+  --wx: var(--wx-storm);
+  --icon: var(--wx-icon-storm);
 }
 
 .vp-doc blockquote {
-  border-left: 0;
   padding: 0.25rem 0 0.25rem 1.25rem;
-  background: linear-gradient(var(--ink-m) 0 0) left / 2px 100% no-repeat;
+  border-left: 2px solid var(--vf-lantern);
 }
 
 .vp-doc hr {
-  height: 0.75rem;
+  height: 1px;
   margin: 3rem 0;
+  background: linear-gradient(90deg, transparent, var(--border) 20% 80%, transparent);
   border: 0;
-  background: var(--mark);
-  -webkit-mask:
-    var(--vf-reg) center / 0.75rem no-repeat,
-    linear-gradient(#000 0 0) left 0 center / calc(50% - 1.2rem) 1px no-repeat,
-    linear-gradient(#000 0 0) right 0 center / calc(50% - 1.2rem) 1px no-repeat;
-  mask:
-    var(--vf-reg) center / 0.75rem no-repeat,
-    linear-gradient(#000 0 0) left 0 center / calc(50% - 1.2rem) 1px no-repeat,
-    linear-gradient(#000 0 0) right 0 center / calc(50% - 1.2rem) 1px no-repeat;
+}
+
+/* The containers: tip is clear, warning is partly cloudy, danger is a storm, info is fog. */
+.vp-doc .custom-block {
+  border: 1px solid color-mix(in oklab, var(--vf-block, var(--wx-fog)) 28%, transparent);
+  border-radius: 12px;
+}
+
+.vp-doc .custom-block.tip {
+  --vf-block: var(--wx-clear);
+}
+
+.vp-doc .custom-block.warning {
+  --vf-block: var(--wx-partly);
+}
+
+.vp-doc .custom-block.danger {
+  --vf-block: var(--wx-storm);
 }
 
 /* The links to the previous and the next page. */
@@ -606,12 +544,15 @@ html {
 .VPDocFooter .pager-link {
   padding: 1rem 1.1rem;
   border: 1px solid var(--border);
-  border-radius: 0;
-  transition: border-color 0.2s;
+  border-radius: 14px;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
 }
 
 .VPDocFooter .pager-link:hover {
-  border-color: var(--foreground);
+  background: color-mix(in oklab, var(--vf-lantern) 6%, transparent);
+  border-color: color-mix(in oklab, var(--vf-lantern) 55%, transparent);
 }
 
 .VPDocFooter .pager-link .desc {
@@ -620,14 +561,13 @@ html {
 }
 
 .VPDocFooter .pager-link .title {
-  font-size: 1.125rem;
-  font-stretch: 112%;
-  font-weight: 700;
+  font-family: var(--vf-font-display);
+  font-size: 1.1875rem;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 0;
+  font-weight: 650;
   color: var(--foreground);
-}
-
-.VPDocFooter .pager-link:hover .title {
-  color: var(--brand);
 }
 
 .VPDocFooter .edit-link-button {
@@ -654,13 +594,13 @@ html {
   white-space: nowrap;
 }
 
-/* The line at the top of a page that shows how far the reader is. */
+/* The line at the top of a docs page that shows how far the reader is: the evening sky. */
 .vf-progress {
   position: fixed;
   inset: 0 0 auto;
   z-index: 60;
   height: 2px;
-  background: var(--ink-m);
+  background: var(--vf-dusk);
   transform: scaleX(var(--vf-progress, 0));
   transform-origin: left;
   pointer-events: none;

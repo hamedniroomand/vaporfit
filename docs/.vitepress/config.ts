@@ -148,11 +148,13 @@ export default defineConfig({
   title: NAME,
   description: DESCRIPTION,
   cleanUrls: true,
+  // The site is an evening sky, so the dark theme comes first. The reader can change it.
+  appearance: 'dark',
   rewrites: route,
   sitemap: { hostname: SITE },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/icon.svg' }],
-    ['meta', { name: 'theme-color', content: '#f5a623' }],
+    ['meta', { name: 'theme-color', content: '#100d29' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: NAME }],
     ['meta', { property: 'og:image', content: `${SITE}/og.png` }],

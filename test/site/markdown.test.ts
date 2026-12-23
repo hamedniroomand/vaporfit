@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { fillBlock, ruleMarkdown } from '#site/markdown.ts';
+import { fillBlock, linkText, ruleMarkdown } from '#site/markdown.ts';
 
 describe('ruleMarkdown', () => {
   it('escapes the characters that end a cell or start an HTML tag', () => {
@@ -19,6 +19,21 @@ describe('ruleMarkdown', () => {
     expect(line).toBe(
       '| `vapor/x` | A \\<script\\> with a \\| character | compile | interop, pure | [nuxt.com/blog/v4-6](https://nuxt.com/blog/v4-6) |',
     );
+  });
+});
+
+describe('linkText', () => {
+  it('gives the repository and the last part of a GitHub path', () => {
+    expect(linkText('https://github.com/vuejs/core/releases/tag/v3.6.0-rc.1')).toBe(
+      'vuejs/core v3.6.0-rc.1',
+    );
+    expect(linkText('https://nuxt.com/blog/v4-6')).toBe('nuxt.com/blog/v4-6');
+  });
+
+  it('shortens the hash of a commit to 7 characters', () => {
+    expect(
+      linkText('https://github.com/vuejs/core/commit/051b5ad9dd18d42a31d246525a6d69ccbf60a45d'),
+    ).toBe('vuejs/core 051b5ad');
   });
 });
 

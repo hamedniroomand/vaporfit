@@ -10,13 +10,17 @@ function text(value: string): string {
   return value.replaceAll(/[|<>]/gu, String.raw`\$&`);
 }
 
-/** A short link text. A GitHub link gives the repository and the last part of the path. */
+/**
+ * A short link text. A GitHub link gives the repository and the last part of the path. A commit
+ * gives the first 7 characters of its hash, as the report does.
+ */
 export function linkText(url: string): string {
   const match = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/.*?([^/]+)$/u.exec(url);
   if (match === null) {
     return url.replace(/^https?:\/\//u, '');
   }
-  return `${match[1]} ${match[2]}`;
+  const [, repository, last = ''] = match;
+  return `${repository} ${/^[\da-f]{40}$/u.test(last) ? last.slice(0, 7) : last}`;
 }
 
 function link(url: string): string {

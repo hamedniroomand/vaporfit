@@ -1,8 +1,10 @@
 <script setup lang="ts">
-  // The default layout with one addition: a line in magenta at the top that shows the scroll
-  // position.
+  // The default layout with two additions: a line in the colors of the evening sky at the top that
+  // shows the scroll position, and a page for an address that does not exist.
   import DefaultTheme from 'vitepress/theme';
   import { onBeforeUnmount, onMounted, ref } from 'vue';
+
+  import NotFound from './components/NotFound.vue';
 
   const bar = ref<HTMLElement | null>(null);
   let frame = 0;
@@ -34,6 +36,9 @@
         class="vf-progress"
         aria-hidden="true"
       />
+    </template>
+    <template #not-found>
+      <NotFound />
     </template>
   </DefaultTheme.Layout>
 </template>

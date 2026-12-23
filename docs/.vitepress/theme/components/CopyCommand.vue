@@ -50,26 +50,30 @@
 </template>
 
 <style scoped>
+  /* A pill of glass on the evening sky. */
   .command {
     display: inline-flex;
-    gap: 0.65rem;
+    gap: 0.75rem;
     align-items: center;
-    height: 2.75rem;
-    padding-inline: 1rem 0.8rem;
+    height: 3rem;
+    padding-inline: 1.15rem 0.45rem;
     font-family: var(--font-mono);
-    font-size: 0.875rem;
-    color: var(--foreground);
+    font-size: 0.9375rem;
+    color: #f6f1ff;
     cursor: pointer;
-    background: var(--background);
-    border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent);
-    border-radius: 4px;
+    background: rgb(14 10 36 / 0.55);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
     transition:
       border-color 0.2s ease,
+      background-color 0.2s ease,
       transform 0.16s var(--vf-ease);
   }
 
   .command:hover {
-    border-color: var(--foreground);
+    background: rgb(14 10 36 / 0.7);
+    border-color: rgb(255 210 140 / 0.5);
   }
 
   .command:active {
@@ -77,7 +81,7 @@
   }
 
   .command:focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--vf-lantern);
     outline-offset: 3px;
   }
 
@@ -90,15 +94,18 @@
   }
 
   .prompt {
-    color: var(--brand);
+    color: var(--vf-glow);
   }
 
   /* The two icons sit on top of each other. The check comes in as the copy icon goes out. */
   .icon {
     display: grid;
-    width: 1rem;
-    height: 1rem;
-    color: var(--muted-foreground);
+    width: 2.125rem;
+    height: 2.125rem;
+    color: #ddd5f5;
+    background: rgb(255 255 255 / 0.08);
+    border-radius: 999px;
+    place-items: center;
   }
 
   .glyph {
@@ -112,7 +119,7 @@
   }
 
   .check {
-    color: var(--success);
+    color: var(--wx-clear);
     opacity: 0;
     filter: blur(2px);
     transform: scale(0.6);
@@ -132,7 +139,7 @@
 
   .large {
     height: 3.5rem;
-    padding-inline: 1.25rem 1.1rem;
+    padding-inline: 1.4rem 0.55rem;
     font-size: 1.0625rem;
   }
 
