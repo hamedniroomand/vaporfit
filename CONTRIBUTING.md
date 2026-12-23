@@ -106,7 +106,7 @@ A probe in `interop.evidence` expects `works`. A probe of a feature that breaks 
 
 ### Write a D2 probe
 
-A row is `ready` only with a probe of depth `D2`: one probe that tests each item of the D2 matrix in `data/README.md`. `repros/pinia-matrix` is an example for a library of composables or stores.
+A row is `ready` only with a probe of depth `D2`: one probe that tests each item of the D2 matrix in `data/README.md`. Copy `repros/headlessui-vue-matrix` for a library of components, or `repros/pinia-matrix` for a library of composables or stores.
 
 - The case uses the parts of the library that a user uses most, and each item uses a real part of the library: a real event, a real slot, a real directive.
 - Look for the places where the library can meet a Vapor rule: a call of `getCurrentInstance()`, a global property, a component that clones or counts the vnodes of a slot, a prop such as `as` that takes a component. Each one is an item to test, not an item that does not apply.

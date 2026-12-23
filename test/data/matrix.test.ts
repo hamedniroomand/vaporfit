@@ -172,9 +172,9 @@ describe('readMatrix exports', () => {
     });
   });
 
-  it('accepts the matrix probe in the repository', () => {
+  it('accepts the matrix probes in the repository', () => {
     const repros = path.join(import.meta.dirname, '../../repros');
-    for (const name of ['pinia-matrix']) {
+    for (const name of ['pinia-matrix', 'headlessui-vue-matrix']) {
       expect(readMatrix(path.join(repros, name, 'probe.mjs'))).not.toHaveProperty('problems');
     }
   });

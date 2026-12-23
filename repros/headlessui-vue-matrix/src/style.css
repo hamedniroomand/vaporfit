@@ -1,0 +1,7 @@
+.fade {
+  transition: opacity 300ms;
+}
+
+.faded {
+  opacity: 0;
+}
