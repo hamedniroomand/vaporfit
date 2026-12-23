@@ -98,6 +98,9 @@ function checkMatch(file: string, value: unknown): void {
   if (match.components !== undefined) {
     check(file, 'features[].match.components', isStrings(match.components));
   }
+  if (match.values !== undefined) {
+    check(file, 'features[].match.values', match.kind === 'prop' && isStrings(match.values));
+  }
 }
 
 function checkRule(file: string, rule: Json): void {

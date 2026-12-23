@@ -41,7 +41,18 @@ export type Evidence =
 export type Match =
   | { kind: 'directive'; name: string; export: string | null; from: string }
   | { kind: 'globalProperty'; names: string[] }
-  | { kind: 'prop'; name: string; from: string; components?: string[] }
+  | {
+      kind: 'prop';
+      name: string;
+      from: string;
+      components?: string[];
+      /**
+       * The static values that the feature matches, for example `['template']`. A bound prop
+       * matches with the level `unknown`, because the tool cannot read its value. Without
+       * `values`, each use of the prop matches.
+       */
+      values?: string[];
+    }
   | { kind: 'import'; names: string[]; from: string };
 
 export interface Feature {

@@ -130,6 +130,8 @@ describe('libraryPageMarkdown matches', () => {
       { kind: 'import', names: ['useX'], from: 'pkg/x' },
       { kind: 'prop', name: 'asChild', from: 'pkg', components: ['Trigger'] },
       { kind: 'prop', name: 'as', from: 'pkg' },
+      { kind: 'prop', name: 'is', from: 'pkg', values: ['template'] },
+      { kind: 'prop', name: 'tag', from: 'pkg', values: [] },
     ] satisfies Match[];
     const page = libraryPageMarkdown(
       pageInput(
@@ -144,6 +146,10 @@ describe('libraryPageMarkdown matches', () => {
     expect(page).toContain('vaporfit looks for `useX` from `pkg/x`');
     expect(page).toContain('vaporfit looks for the prop `asChild` on `Trigger` from `pkg`');
     expect(page).toContain('vaporfit looks for the prop `as` from `pkg`');
+    expect(page).toContain(
+      'vaporfit looks for the prop `is` with the value `template` or a bound value from `pkg`',
+    );
+    expect(page).toContain('vaporfit looks for the prop `tag` with a bound value from `pkg`');
     expect(page).toContain('- Evidence: none');
   });
 });

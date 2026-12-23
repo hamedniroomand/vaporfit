@@ -41,7 +41,14 @@ function matchText(match: Match): string {
     match.components === undefined
       ? ''
       : ` on ${match.components.map(name => code(name)).join(', ')}`;
-  return `the prop ${code(match.name)}${on} from ${code(match.from)}`;
+  return `the prop ${code(match.name)}${valuesText(match.values)}${on} from ${code(match.from)}`;
+}
+
+/** The values of a prop match. A bound value is always looked at, with the level unknown. */
+function valuesText(values: readonly string[] | undefined): string {
+  if (values === undefined) return '';
+  if (values.length === 0) return ' with a bound value';
+  return ` with the value ${values.map(value => code(value)).join(' or ')} or a bound value`;
 }
 
 const EXPECTS: Record<FeatureState, string> = {

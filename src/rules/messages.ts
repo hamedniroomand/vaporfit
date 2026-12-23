@@ -55,6 +55,10 @@ export function vueFixNote(fixedInVue: string): string {
   return ` Vue ${fixedInVue} fixes this.`;
 }
 
+export function boundNote(): string {
+  return ' The value of the prop is bound, so vaporfit cannot read it.';
+}
+
 export function versionNote(verified: string, installed: string): string {
   return ` The data was verified for version ${verified}. The project has version ${installed}.`;
 }

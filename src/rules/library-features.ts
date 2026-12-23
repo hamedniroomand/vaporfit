@@ -12,7 +12,12 @@ export function propFindings(file: FileContext): Finding[] {
     const { resolved } = component;
     if (resolved.kind !== 'import' || !filled(resolved.source)) continue;
     for (const prop of component.props) {
-      const use = { component: component.imported, prop: prop.name, source: resolved.source };
+      const use = {
+        component: component.imported,
+        prop: prop.name,
+        source: resolved.source,
+        value: prop.expression === null ? (prop.value ?? '') : null,
+      };
       findings.push(...hitFindings(file.project, propHits(file.project, use), prop.location));
     }
   }

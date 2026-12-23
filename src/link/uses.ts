@@ -26,6 +26,18 @@ interface SiteProp {
   location: SourceLocation;
   /** True when the prop can be in a spread that the tool cannot read. The level is unknown. */
   hidden?: boolean;
+  /** The expression of a bound prop. */
+  expression?: string | null;
+  /** The static value of the prop. */
+  value?: string | null;
+}
+
+/** The static value of a prop, `''` for a prop with no value, or `null` when it is unreadable. */
+function siteValue(prop: SiteProp): string | null {
+  if (prop.hidden === true || (prop.expression !== undefined && prop.expression !== null)) {
+    return null;
+  }
+  return prop.value ?? '';
 }
 
 /**
@@ -81,7 +93,12 @@ function packagePropFindings(
   const id = file.report.id;
   const placed: PlacedFinding[] = [];
   for (const prop of props) {
-    const use = { component: target.imported, prop: prop.name, source: target.source };
+    const use = {
+      component: target.imported,
+      prop: prop.name,
+      source: target.source,
+      value: siteValue(prop),
+    };
     for (const hit of propHits(link.project, use)) {
       const finding = featureFinding(link.project, hit, {
         chain: [id, hit.library.package],
@@ -104,7 +121,12 @@ function wrapperPropFindings(
   const placed: PlacedFinding[] = [];
   for (const prop of props) {
     for (const forwarded of forwardPaths(link, wrapper, prop.name, new Set())) {
-      const use = { component: forwarded.imported, prop: prop.name, source: forwarded.source };
+      const use = {
+        component: forwarded.imported,
+        prop: prop.name,
+        source: forwarded.source,
+        value: siteValue(prop),
+      };
       for (const hit of propHits(link.project, use)) {
         const finding = featureFinding(link.project, hit, {
           chain: [id, ...forwarded.files, hit.library.package],
