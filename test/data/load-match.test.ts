@@ -39,7 +39,29 @@ describe('loadData match values', () => {
     });
     expect(() => loadData(directive)).toThrow('"features[].match.values"');
   });
+});
 
+describe('loadData match fewerArgumentsThan', () => {
+  it('reads fewerArgumentsThan only as a positive integer of an import match', () => {
+    const withLimit = (file: string, value: unknown): string =>
+      copyWith(file, json => {
+        const features = json.features as { match: Record<string, unknown> }[];
+        for (const feature of features) feature.match.fewerArgumentsThan = value;
+      });
+    expect(() => loadData(withLimit('libraries/vue__test-utils.json', 2))).not.toThrow();
+    expect(() => loadData(withLimit('libraries/vue__test-utils.json', 0))).toThrow(
+      '"features[].match.fewerArgumentsThan"',
+    );
+    expect(() => loadData(withLimit('libraries/vue__test-utils.json', 1.5))).toThrow(
+      '"features[].match.fewerArgumentsThan"',
+    );
+    expect(() => loadData(withLimit('libraries/reka-ui.json', 2))).toThrow(
+      '"features[].match.fewerArgumentsThan"',
+    );
+  });
+});
+
+describe('loadData match default', () => {
   it('reads a default only with components and values', () => {
     const withDefault = (values: unknown, value: unknown): string =>
       copyWith('libraries/reka-ui.json', json => {

@@ -59,6 +59,14 @@ export function boundNote(): string {
   return ' The value of the prop is bound, so vaporfit cannot read it.';
 }
 
+export function spreadArgumentNote(): string {
+  return ' A spread argument hides the number of arguments, so vaporfit cannot count them.';
+}
+
+export function noCallNote(): string {
+  return ' The file calls it nowhere that vaporfit can see, so vaporfit cannot count the arguments.';
+}
+
 export function spreadNote(): string {
   return ' The template leaves the prop out, but a spread or a fallthrough attribute can give it.';
 }

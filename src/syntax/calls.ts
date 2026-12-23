@@ -9,16 +9,26 @@ export interface ScriptScope {
   base: number;
 }
 
+/** A call of an imported function. `args` is null when a spread hides the number of arguments. */
+export interface ImportCall {
+  imported: string;
+  source: string;
+  args: number | null;
+  start: number;
+}
+
 export interface ScriptCalls {
   instanceCalls: number[];
   slotCalls: number[];
+  importCalls: ImportCall[];
 }
 
 export function recordCalls(program: SyntaxNode, scope: ScriptScope): ScriptCalls {
-  const calls: ScriptCalls = { instanceCalls: [], slotCalls: [] };
+  const calls: ScriptCalls = { importCalls: [], instanceCalls: [], slotCalls: [] };
   walkNodes(program, node => {
     if (node.type !== 'CallExpression') return;
     const callee = unwrap(node.callee);
+    noteImportCall(node, callee, scope, calls);
     noteDirectCall(callee, scope, calls);
     noteNamespaceCall(callee, scope, calls);
     noteSlotMember(callee, scope, calls);
@@ -44,6 +54,26 @@ export function resolveCallee(
   }
   if (name === 'defineSlots') return { imported: 'defineSlots', source: 'vue' };
   return null;
+}
+
+/** A call of an imported name or of an alias of it, with its number of arguments. */
+function noteImportCall(
+  node: SyntaxNode,
+  callee: SyntaxNode | undefined,
+  scope: ScriptScope,
+  calls: ScriptCalls,
+): void {
+  const calleeName = callee?.name;
+  if (callee?.type !== 'Identifier' || calleeName === undefined || calleeName.length === 0) return;
+  const resolved = resolveCallee(calleeName, scope);
+  if (resolved === null) return;
+  const args = node.arguments ?? [];
+  calls.importCalls.push({
+    args: args.some(arg => arg.type === 'SpreadElement') ? null : args.length,
+    imported: resolved.imported,
+    source: resolved.source,
+    start: callee.start + scope.base,
+  });
 }
 
 function noteDirectCall(

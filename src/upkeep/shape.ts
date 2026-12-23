@@ -49,7 +49,7 @@ const MATCH_FIELDS: Record<string, string[]> = {
   directive: ['kind', 'name', 'export', 'from'],
   globalProperty: ['kind', 'names'],
   prop: ['kind', 'name', 'from', 'components', 'values', 'default'],
-  import: ['kind', 'names', 'from'],
+  import: ['kind', 'names', 'from', 'fewerArgumentsThan'],
 };
 const EVIDENCE_FIELDS: Record<string, string[]> = {
   tested: ['level', 'depth', 'environment', 'probe', 'what'],

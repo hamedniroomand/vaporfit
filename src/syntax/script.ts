@@ -2,7 +2,7 @@ import { moduleRefAccess } from './access.ts';
 import { asNode, childNodes, isFunctionNode, parseModule, statementsOf } from './ast.ts';
 import type { RefAccess, StaticImport, SyntaxNode } from './ast.ts';
 import { recordCalls, resolveCallee } from './calls.ts';
-import type { ScriptScope } from './calls.ts';
+import type { ImportCall, ScriptScope } from './calls.ts';
 
 export type LocalValue =
   | { kind: 'alias'; target: string; start: number }
@@ -17,13 +17,22 @@ export type LocalValue =
 export interface ScriptFacts {
   imports: StaticImport[];
   locals: Map<string, LocalValue>;
+  /** Calls of imported functions, with their number of arguments. */
+  importCalls: ImportCall[];
   instanceCalls: number[];
   slotCalls: number[];
   refAccess: RefAccess[];
 }
 
 function emptyFacts(): ScriptFacts {
-  return { imports: [], instanceCalls: [], locals: new Map(), refAccess: [], slotCalls: [] };
+  return {
+    importCalls: [],
+    imports: [],
+    instanceCalls: [],
+    locals: new Map(),
+    refAccess: [],
+    slotCalls: [],
+  };
 }
 
 export function scriptBodies(source: string): string[] {
@@ -55,13 +64,13 @@ export function readScript(content: string, base: number): ScriptFacts {
     }));
   const scope: ScriptScope = { base, imports, locals: new Map() };
   collectLocals(statementsOf(parsed.program), scope);
-  const { instanceCalls, slotCalls } = recordCalls(parsed.program, scope);
+  const { importCalls, instanceCalls, slotCalls } = recordCalls(parsed.program, scope);
   const refAccess = moduleRefAccess(parsed.program).map(access => ({
     prop: access.prop,
     ref: access.ref,
     start: access.start + base,
   }));
-  return { imports, instanceCalls, locals: scope.locals, refAccess, slotCalls };
+  return { importCalls, imports, instanceCalls, locals: scope.locals, refAccess, slotCalls };
 }
 
 /** Joins the facts of `<script>` and `<script setup>`. A later local replaces an earlier one. */
@@ -69,6 +78,7 @@ export function mergeFacts(parts: ScriptFacts[]): ScriptFacts {
   const facts = emptyFacts();
   for (const part of parts) {
     facts.imports.push(...part.imports);
+    facts.importCalls.push(...part.importCalls);
     facts.instanceCalls.push(...part.instanceCalls);
     facts.slotCalls.push(...part.slotCalls);
     facts.refAccess.push(...part.refAccess);

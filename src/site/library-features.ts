@@ -35,14 +35,23 @@ function matchText(match: Match): string {
   if (match.kind === 'globalProperty') {
     return `the global properties ${match.names.map(name => code(name)).join(', ')}`;
   }
-  if (match.kind === 'import')
-    return `${match.names.map(name => code(name)).join(', ')} from ${code(match.from)}`;
+  if (match.kind === 'import') {
+    const names = `${match.names.map(name => code(name)).join(', ')} from ${code(match.from)}`;
+    return `${names}${argumentsText(match.fewerArgumentsThan)}`;
+  }
   const on =
     match.components === undefined
       ? ''
       : ` on ${match.components.map(name => code(name)).join(', ')}`;
   const prop = `the prop ${code(match.name)}${valuesText(match.values)}${on} from ${code(match.from)}`;
   return `${prop}${defaultText(match.name, match.default)}`;
+}
+
+/** The calls that an import match looks at. */
+function argumentsText(limit: number | undefined): string {
+  if (limit === undefined) return '';
+  if (limit === 1) return ', in a call with no argument';
+  return `, in a call with fewer than ${String(limit)} arguments`;
 }
 
 /** A use that leaves the prop out and gets its default. */
