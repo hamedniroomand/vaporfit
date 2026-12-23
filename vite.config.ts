@@ -134,6 +134,9 @@ export default defineConfig({
     isolate: false,
     coverage: {
       reporter: ['text', 'lcov'],
+      // The data check loads the probe.mjs of a D2 probe to read its exports. A probe runs in
+      // Chrome through repros/check.mjs, not in these tests.
+      exclude: ['repros/**'],
       // A little below the measured values. A change that removes tests fails the run.
       thresholds: { statements: 88, branches: 80, functions: 95, lines: 93 },
     },
