@@ -6,12 +6,20 @@
   "verified": {
     "version": "4.4.1",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "date": "2026-12-23"
   },
   "declared": null,
   "interop": {
-    "status": "broken",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "level": "tested",
+        "depth": "D1",
+        "environment": "vite build, Chromium 159",
+        "probe": "repros/vuetify-composables",
+        "what": "useDisplay with a name, useLocale, useRtl, useDate, useHotkey"
+      }
+    ]
   },
   "features": [
     {
@@ -52,6 +60,56 @@
           "environment": "vite build, Chrome 158",
           "probe": "repros/vuetify-global",
           "what": "$vuetify.display.mobile throws"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "vuetify/use-display",
+      "match": {
+        "kind": "import",
+        "names": ["useDisplay"],
+        "from": "vuetify",
+        "fewerArgumentsThan": 2
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "useDisplay() without a name throws in a Vapor component. It reads the component name from getCurrentInstance(), which is null in a Vapor component. Pass a name as the second argument, for example useDisplay(undefined, 'my-page'): repros/vuetify-composables shows that this works",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chromium 159",
+          "probe": "repros/vuetify-use-display",
+          "what": "useDisplay() with no argument"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "vuetify/use-theme",
+      "match": {
+        "kind": "import",
+        "names": ["useTheme", "useDefaults"],
+        "from": "vuetify"
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "useTheme() and useDefaults() throw in a Vapor component. They need the instance of getCurrentInstance(), which is null in a Vapor component",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chromium 159",
+          "probe": "repros/vuetify-use-theme",
+          "what": "useTheme() and the name of the theme"
+        },
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chromium 159",
+          "probe": "repros/vuetify-use-defaults",
+          "what": "useDefaults() and a default of createVuetify()"
         }
       ],
       "fixedIn": null
