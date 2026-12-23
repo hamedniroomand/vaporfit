@@ -1,6 +1,6 @@
 import { featureState } from '#data/status.ts';
 import type { FeatureState } from '#data/status.ts';
-import type { Feature, Match } from '#data/types.ts';
+import type { CallOption, Feature, Match } from '#data/types.ts';
 
 import { code, inline, probeLine } from './library-text.ts';
 import type { PageInput } from './library-text.ts';
@@ -37,7 +37,8 @@ function matchText(match: Match): string {
   }
   if (match.kind === 'import') {
     const names = `${match.names.map(name => code(name)).join(', ')} from ${code(match.from)}`;
-    return `${names}${argumentsText(match.fewerArgumentsThan)}`;
+    const calls = `${argumentsText(match.fewerArgumentsThan)}${optionText(match.withOption)}`;
+    return `${names}${calls}${importText(match.withImport)}`;
   }
   const on =
     match.components === undefined
@@ -52,6 +53,19 @@ function argumentsText(limit: number | undefined): string {
   if (limit === undefined) return '';
   if (limit === 1) return ', in a call with no argument';
   return `, in a call with fewer than ${String(limit)} arguments`;
+}
+
+/** The calls that an option match looks at. */
+function optionText(option: CallOption | undefined): string {
+  if (option === undefined) return '';
+  const keys = option.keys.map(key => code(key)).join(' or ');
+  return `, in a call with ${keys} in argument ${String(option.argument)}`;
+}
+
+/** The files that an import match looks at. */
+function importText(names: readonly string[] | undefined): string {
+  if (names === undefined) return '';
+  return `, in a file that also imports ${names.map(name => code(name)).join(' or ')}`;
 }
 
 /** A use that leaves the prop out and gets its default. */

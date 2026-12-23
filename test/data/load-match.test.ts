@@ -87,3 +87,48 @@ describe('loadData match default', () => {
     expect(() => loadData(unnamed)).toThrow('"features[].match.default"');
   });
 });
+
+describe('loadData match withImport', () => {
+  it('reads withImport only as a list of names of an import match', () => {
+    const withImport = (file: string, value: unknown): string =>
+      copyWith(file, json => {
+        const features = json.features as { match: Record<string, unknown> }[];
+        for (const feature of features) feature.match.withImport = value;
+      });
+    const file = 'libraries/vue__test-utils.json';
+    expect(() => loadData(withImport(file, ['mount']))).not.toThrow();
+    expect(() => loadData(withImport(file, []))).toThrow('"features[].match.withImport"');
+    expect(() => loadData(withImport(file, 'mount'))).toThrow('"features[].match.withImport"');
+    expect(() => loadData(withImport('libraries/reka-ui.json', ['mount']))).toThrow(
+      '"features[].match.withImport"',
+    );
+  });
+});
+
+describe('loadData match withOption', () => {
+  it('reads withOption only as an argument number and keys of an import match', () => {
+    const withOption = (file: string, value: unknown, limit?: number): string =>
+      copyWith(file, json => {
+        const features = json.features as { match: Record<string, unknown> }[];
+        for (const feature of features) {
+          feature.match.withOption = value;
+          if (limit !== undefined) feature.match.fewerArgumentsThan = limit;
+        }
+      });
+    const file = 'libraries/vue__test-utils.json';
+    const option = { argument: 2, keys: ['attachTo'] };
+    expect(() => loadData(withOption(file, option))).not.toThrow();
+    for (const wrong of [
+      { argument: 0, keys: ['attachTo'] },
+      { argument: 2, keys: [] },
+      { argument: 2 },
+      ['attachTo'],
+    ]) {
+      expect(() => loadData(withOption(file, wrong))).toThrow('"features[].match.withOption"');
+    }
+    expect(() => loadData(withOption(file, option, 3))).toThrow('"features[].match.withOption"');
+    expect(() => loadData(withOption('libraries/reka-ui.json', option))).toThrow(
+      '"features[].match.withOption"',
+    );
+  });
+});

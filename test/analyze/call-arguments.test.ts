@@ -100,7 +100,7 @@ describe('an import feature with fewerArgumentsThan', () => {
       ["import { useModel } from 'demo-use'", 'useModel(...[1, 2, 3])'].join('\n'),
     );
     expect(spread.map(item => item.level)).toEqual(['unknown']);
-    expect(spread[0]?.message).toContain('A spread argument hides the number of arguments');
+    expect(spread[0]?.message).toContain('A spread argument hides the arguments');
     const passed = findings(
       ["import { useModel } from 'demo-use'", 'const f = [useModel]'].join('\n'),
     );

@@ -8,6 +8,7 @@ import { compareVersions } from '#semver.ts';
 import {
   boundNote,
   noCallNote,
+  optionsNote,
   spreadArgumentNote,
   spreadNote,
   versionNote,
@@ -19,12 +20,13 @@ export interface FeatureHit {
   library: Library;
   /**
    * Why the use can match, but the tool cannot be sure: a bound prop, a prop that a spread or a
-   * fallthrough attribute can give, a call with a spread argument, or an import with no call.
+   * fallthrough attribute can give, a call with a spread argument, an import with no call, or
+   * options that the tool cannot read.
    */
   unsure?: Unsure;
 }
 
-export type Unsure = 'bound' | 'open' | 'spread-argument' | 'no-call';
+export type Unsure = 'bound' | 'open' | 'spread-argument' | 'no-call' | 'options';
 
 export interface FeatureDecision {
   rule: string;
@@ -229,6 +231,7 @@ const UNSURE_NOTES: Record<Unsure, () => string> = {
   bound: boundNote,
   'no-call': noCallNote,
   open: spreadNote,
+  options: optionsNote,
   'spread-argument': spreadArgumentNote,
 };
 
@@ -275,6 +278,6 @@ export function decideFeature(
   };
 }
 
-function sourceMatches(importSource: string, featureFrom: string): boolean {
+export function sourceMatches(importSource: string, featureFrom: string): boolean {
   return importSource === featureFrom || importSource.startsWith(`${featureFrom}/`);
 }

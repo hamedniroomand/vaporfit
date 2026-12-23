@@ -9,12 +9,25 @@ export interface ScriptScope {
   base: number;
 }
 
-/** A call of an imported function. `args` is null when a spread hides the number of arguments. */
+/**
+ * A call of an imported function. `args` is null when a spread hides the number of arguments.
+ * `objects` has one entry for each argument: its object literal, or null for any other value.
+ */
 export interface ImportCall {
   imported: string;
   source: string;
   args: number | null;
+  objects: (ObjectArgument | null)[];
   start: number;
+}
+
+/**
+ * The keys that an object literal sets. A key with the value `false` sets nothing. `open` is true
+ * when a spread or a computed key can set more keys.
+ */
+export interface ObjectArgument {
+  keys: string[];
+  open: boolean;
 }
 
 export interface ScriptCalls {
@@ -70,10 +83,38 @@ function noteImportCall(
   const args = node.arguments ?? [];
   calls.importCalls.push({
     args: args.some(arg => arg.type === 'SpreadElement') ? null : args.length,
+    objects: args.map(arg => objectArgument(arg)),
     imported: resolved.imported,
     source: resolved.source,
     start: callee.start + scope.base,
   });
+}
+
+function objectArgument(node: SyntaxNode): ObjectArgument | null {
+  if (node.type !== 'ObjectExpression') return null;
+  const object: ObjectArgument = { keys: [], open: false };
+  for (const property of node.properties ?? []) {
+    const key = property.type === 'Property' ? staticKey(property) : null;
+    if (key === null) object.open = true;
+    else if (!isFalse(property.value)) object.keys.push(key);
+  }
+  return object;
+}
+
+/** The name of a key that is not computed: `name`, `'name'` or `1`. */
+function staticKey(property: SyntaxNode): string | null {
+  const { key } = property;
+  if (property.computed === true || key === undefined) return null;
+  if (key.type === 'Identifier') return key.name ?? null;
+  if (key.type === 'Literal' && ['string', 'number'].includes(typeof key.value)) {
+    return String(key.value);
+  }
+  return null;
+}
+
+function isFalse(value: unknown): boolean {
+  const node = value as SyntaxNode | undefined;
+  return node?.type === 'Literal' && node.value === false;
 }
 
 function noteDirectCall(
