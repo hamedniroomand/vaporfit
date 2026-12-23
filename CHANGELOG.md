@@ -1,5 +1,17 @@
 # vaporfit
 
+## 0.5.0
+
+### Minor Changes
+
+- [#89](https://github.com/hamedniroomand/vaporfit/pull/89) [`e952c8f`](https://github.com/hamedniroomand/vaporfit/commit/e952c8f52b3a5c45136c38c204ed0389bd039ddf) - An import feature in the data can name `withImport`, so that it matches only in a file that also imports one of the names from the package, and `withOption`, so that only a call with one of the keys in an object literal at an argument matches. The CLI reports such a call at its line. When it cannot read the options of the call, it reports the call with the level `unknown`.
+
+### Patch Changes
+
+- [#90](https://github.com/hamedniroomand/vaporfit/pull/90) [`7b92c34`](https://github.com/hamedniroomand/vaporfit/commit/7b92c346cb3f20940998bb10a90a50a0b19a37e7) - The CLI reports two parts of vee-validate 4.15.1 that break in a Vapor component with Vue 3.6.0-rc.20: `useField`, `useFieldArray` and the other form composables in the component that calls `useForm` find no form, and `useField` with `syncVModel` or `modelPropName` loses its v-model. `useField` in a child component, and `defineField` or `Field` next to `useForm`, are not reported. vee-validate is `partial` in interop mode: its D2 probe shows the other parts of the matrix working.
+
+- [#86](https://github.com/hamedniroomand/vaporfit/pull/86) [`a59799c`](https://github.com/hamedniroomand/vaporfit/commit/a59799c02e831787615ced7534e34433cc316395) - TanStack Vue Query 5.108.9 is `ready` in interop mode with Vue 3.6.0-rc.20: its D2 probe shows each item of the matrix for composables that applies to it working in a Vapor component.
+
 ## 0.4.0
 
 ### Minor Changes
