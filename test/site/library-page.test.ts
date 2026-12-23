@@ -151,13 +151,51 @@ describe('libraryPageMarkdown features', () => {
   });
 });
 
-describe('libraryPageMarkdown matches', () => {
-  it('describes each kind of match', () => {
-    const matches = [
-      { kind: 'globalProperty', names: ['$t', '$te'] },
+/** The page of a library with one feature for each match. */
+function pageOfMatches(matches: Match[]): string {
+  return libraryPageMarkdown(
+    pageInput(
+      library({
+        features: matches.map((match, index) =>
+          feature(`pkg/${String(index)}`, 'unknown', [], { match }),
+        ),
+      }),
+    ),
+  );
+}
+
+describe('libraryPageMarkdown import matches', () => {
+  it('describes the import matches', () => {
+    const page = pageOfMatches([
       { kind: 'import', names: ['useX'], from: 'pkg/x' },
       { kind: 'import', names: ['useY'], from: 'pkg', fewerArgumentsThan: 3 },
       { kind: 'import', names: ['useZ'], from: 'pkg', fewerArgumentsThan: 1 },
+      {
+        kind: 'import',
+        names: ['useField'],
+        from: 'pkg',
+        withOption: { argument: 3, keys: ['sync', 'modelName'] },
+      },
+      { kind: 'import', names: ['useArray', 'useValues'], from: 'pkg', withImport: ['useForm'] },
+    ]);
+    expect(page).toContain('vaporfit looks for `useX` from `pkg/x`');
+    expect(page).toContain(
+      'vaporfit looks for `useY` from `pkg`, in a call with fewer than 3 arguments',
+    );
+    expect(page).toContain('vaporfit looks for `useZ` from `pkg`, in a call with no argument');
+    expect(page).toContain(
+      'vaporfit looks for `useField` from `pkg`, in a call with `sync` or `modelName` in argument 3',
+    );
+    expect(page).toContain(
+      'vaporfit looks for `useArray`, `useValues` from `pkg`, in a file that also imports `useForm`',
+    );
+  });
+});
+
+describe('libraryPageMarkdown matches', () => {
+  it('describes the other kinds of match', () => {
+    const matches = [
+      { kind: 'globalProperty', names: ['$t', '$te'] },
       { kind: 'prop', name: 'asChild', from: 'pkg', components: ['Trigger'] },
       { kind: 'prop', name: 'as', from: 'pkg' },
       { kind: 'prop', name: 'is', from: 'pkg', values: ['template'] },
@@ -171,21 +209,8 @@ describe('libraryPageMarkdown matches', () => {
         default: 'template',
       },
     ] satisfies Match[];
-    const page = libraryPageMarkdown(
-      pageInput(
-        library({
-          features: matches.map((match, index) =>
-            feature(`pkg/${String(index)}`, 'unknown', [], { match }),
-          ),
-        }),
-      ),
-    );
+    const page = pageOfMatches(matches);
     expect(page).toContain('vaporfit looks for the global properties `$t`, `$te`');
-    expect(page).toContain('vaporfit looks for `useX` from `pkg/x`');
-    expect(page).toContain(
-      'vaporfit looks for `useY` from `pkg`, in a call with fewer than 3 arguments',
-    );
-    expect(page).toContain('vaporfit looks for `useZ` from `pkg`, in a call with no argument');
     expect(page).toContain('vaporfit looks for the prop `asChild` on `Trigger` from `pkg`');
     expect(page).toContain('vaporfit looks for the prop `as` from `pkg`');
     expect(page).toContain(

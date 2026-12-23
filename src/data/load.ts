@@ -101,16 +101,39 @@ function checkMatch(file: string, value: unknown): void {
   if (match.values !== undefined) {
     check(file, 'features[].match.values', match.kind === 'prop' && isStrings(match.values));
   }
-  if (match.fewerArgumentsThan !== undefined) {
-    const count = match.fewerArgumentsThan;
-    const valid = match.kind === 'import' && Number.isInteger(count) && Number(count) > 0;
-    check(file, 'features[].match.fewerArgumentsThan', valid);
-  }
+  checkImportMatch(file, match);
   if (match.default !== undefined) {
     // The default of a prop belongs to a component, and only a value of the list can match.
     const named = match.components !== undefined && match.values !== undefined;
     check(file, 'features[].match.default', typeof match.default === 'string' && named);
   }
+}
+
+/** The fields that only an import match can have. */
+function checkImportMatch(file: string, match: Json): void {
+  const isImport = match.kind === 'import';
+  if (match.fewerArgumentsThan !== undefined) {
+    const valid = isImport && isCount(match.fewerArgumentsThan);
+    check(file, 'features[].match.fewerArgumentsThan', valid);
+  }
+  if (match.withImport !== undefined) {
+    const names = match.withImport;
+    check(file, 'features[].match.withImport', isImport && isStrings(names) && names.length > 0);
+  }
+  if (match.withOption !== undefined) {
+    // An argument that a call must have cannot also be one that it must not have.
+    const valid = isImport && isOption(match.withOption) && match.fewerArgumentsThan === undefined;
+    check(file, 'features[].match.withOption', valid);
+  }
+}
+
+function isCount(value: unknown): boolean {
+  return Number.isInteger(value) && Number(value) > 0;
+}
+
+function isOption(value: unknown): boolean {
+  if (!isObject(value)) return false;
+  return isCount(value.argument) && isStrings(value.keys) && value.keys.length > 0;
 }
 
 function checkRule(file: string, rule: Json): void {

@@ -60,11 +60,15 @@ export function boundNote(): string {
 }
 
 export function spreadArgumentNote(): string {
-  return ' A spread argument hides the number of arguments, so vaporfit cannot count them.';
+  return ' A spread argument hides the arguments, so vaporfit cannot read them.';
 }
 
 export function noCallNote(): string {
-  return ' The file calls it nowhere that vaporfit can see, so vaporfit cannot count the arguments.';
+  return ' The file calls it nowhere that vaporfit can see, so vaporfit cannot read the arguments.';
+}
+
+export function optionsNote(): string {
+  return ' The options of the call are not an object literal that vaporfit can read, so vaporfit cannot tell whether they set the option.';
 }
 
 export function spreadNote(): string {

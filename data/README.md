@@ -166,6 +166,19 @@ When a spread or an attribute that falls through to a root component can give th
 Without it, each import of a name matches.
 With it, only a call of the name with fewer arguments matches, for example `useVModel(props, 'modelValue')` for `3`.
 A call with a spread argument, and an import that the file never calls, match with the level `unknown`.
+`import` can have the field `withImport`.
+`withImport` is a list of names.
+With it, the import matches only in a file that also imports one of the names from `from`, for example `useField` in a file that imports `useForm` for `["useForm"]`.
+A namespace import of `from` does not count.
+`import` can have the field `withOption`.
+`withOption` has the fields `argument` and `keys`.
+`argument` is a positive integer: the number of an argument, from 1.
+`keys` is a list of strings.
+With it, only a call with an object literal at that argument and one of the keys in it matches, for example `useField('name', rules, { syncVModel: true })` for `{ "argument": 3, "keys": ["syncVModel"] }`.
+A key with the value `false` does not count.
+An argument that is not an object literal, and an object literal with a spread or a computed key and none of the keys, match with the level `unknown`.
+As with `fewerArgumentsThan`, a call with a spread argument, and an import that the file never calls, match with the level `unknown`.
+A match cannot have both `withOption` and `fewerArgumentsThan`.
 
 ## Evidence
 

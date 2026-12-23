@@ -49,7 +49,7 @@ const MATCH_FIELDS: Record<string, string[]> = {
   directive: ['kind', 'name', 'export', 'from'],
   globalProperty: ['kind', 'names'],
   prop: ['kind', 'name', 'from', 'components', 'values', 'default'],
-  import: ['kind', 'names', 'from', 'fewerArgumentsThan'],
+  import: ['kind', 'names', 'from', 'fewerArgumentsThan', 'withImport', 'withOption'],
 };
 const EVIDENCE_FIELDS: Record<string, string[]> = {
   tested: ['level', 'depth', 'environment', 'probe', 'what'],
@@ -139,6 +139,7 @@ function featureProblems(features: Json[]): string[] {
     problems.push(
       ...unknownFields(feature, FEATURE_FIELDS, at),
       ...unknownFields(match, MATCH_FIELDS[String(match.kind)] ?? ['kind'], `${at}.match`),
+      ...optionProblems(match.withOption, `${at}.match.withOption`),
       ...evidenceProblems(feature.evidence as Json[], `${at}.evidence`),
     );
     const id = String(feature.id);
@@ -146,6 +147,11 @@ function featureProblems(features: Json[]): string[] {
     ids.add(id);
   }
   return problems;
+}
+
+function optionProblems(option: unknown, where: string): string[] {
+  if (typeof option !== 'object' || option === null) return [];
+  return unknownFields(option as Json, ['argument', 'keys'], where);
 }
 
 function declaredProblems(declared: unknown): string[] {

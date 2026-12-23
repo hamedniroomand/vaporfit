@@ -67,7 +67,25 @@ export type Match =
        * without `emit`. Without it, each import matches.
        */
       fewerArgumentsThan?: number;
+      /**
+       * The match counts only in a file that also imports one of these names from `from`, for
+       * example `useForm` for a composable that breaks next to it.
+       */
+      withImport?: string[];
+      /**
+       * Only a call with one of `keys` in an object literal at argument `argument` matches, for
+       * example `{ argument: 3, keys: ['syncVModel'] }`. A key with the value `false` does not count.
+       */
+      withOption?: CallOption;
     };
+
+/** An option of a call: the number of the argument, from 1, and the keys that turn it on. */
+export interface CallOption {
+  argument: number;
+  keys: string[];
+}
+
+export type ImportMatch = Extract<Match, { kind: 'import' }>;
 
 export interface Feature {
   id: string;

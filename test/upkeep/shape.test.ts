@@ -68,6 +68,19 @@ describe('field names', () => {
       'libraries/vue-router.json: unknown field "from" in features[0].match',
     ]);
   });
+
+  it('fails on a field name in the option of an import match', () => {
+    const copy = copyWith('libraries/vue__test-utils.json', value => {
+      const feature = featuresOf(value)[0];
+      if (feature === undefined) return;
+      (feature.match as Json).withOption = { argument: 2, keys: ['attachTo'], key: 'attachTo' };
+      (feature.match as Json).withImport = ['mount'];
+    });
+
+    expect(shapeProblems(copy)).toEqual([
+      'libraries/vue__test-utils.json: unknown field "key" in features[0].match.withOption',
+    ]);
+  });
 });
 
 describe('feature ids and file names', () => {
