@@ -99,8 +99,8 @@
           </h2>
           <p class="copy">
             Each label comes from a probe in the vaporfit repository: the same case as a VDOM
-            component and as a Vapor component, compared in Chrome. With no probe, the forecast is
-            fog.
+            component and as a Vapor component, compared in Chrome. When the probes do not test
+            enough of a library yet, the forecast is fog.
           </p>
         </div>
       </div>

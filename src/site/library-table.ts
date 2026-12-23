@@ -3,7 +3,8 @@ import { featureState, librarySlug, probeEvidence } from '#data/status.ts';
 import type { Label } from '#data/status.ts';
 import type { Library } from '#data/types.ts';
 
-import { interopText, pureText } from './label.ts';
+import { fogOf, interopText, pureText } from './label.ts';
+import type { Fog } from './label.ts';
 import { inline } from './library-text.ts';
 
 /** One row of the library table on the home page and on `/libraries/`. */
@@ -21,6 +22,8 @@ export interface TableRow {
   breaks: number;
   /** The probe folders that the row names. */
   probes: number;
+  /** Why the interop label is `unknown`, or null for another label. */
+  fog: Fog | null;
 }
 
 export interface LibraryTable {
@@ -48,6 +51,7 @@ export function tableRow(library: Library, today: string, toolVue: string): Tabl
     stale: isStale(library.verified.date, today),
     breaks: library.features.filter(feature => featureState(feature, vue) === 'breaks').length,
     probes: probeCount(library),
+    fog: fogOf(library, toolVue),
   };
 }
 

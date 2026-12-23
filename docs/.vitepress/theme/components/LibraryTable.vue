@@ -55,6 +55,9 @@
     ),
   );
 
+  // The rows in fog whose probes pass: no probe tests enough of the library yet.
+  const shallow = table.rows.filter(row => row.fog === 'shallow').length;
+
   // A label from the data is one of the four. Anything else shows as fog.
   function verdict(label: string): Label {
     return (LABELS as string[]).includes(label) ? (label as Label) : 'unknown';
@@ -339,6 +342,11 @@
     <p class="note">
       {{ table.rows.length }} libraries. Labels for Vue {{ table.toolVue }}, from the probes in the
       repository. Unproven means <code>unknown</code>, shown as fog.
+      <template v-if="shallow > 0">
+        {{ shallow === counts.unknown ? 'All' : `${shallow} of the` }}
+        {{ counts.unknown }} libraries in fog have probes that pass, but no probe tests enough of
+        the library yet to call it <code>ready</code>.
+      </template>
       <a href="/libraries/#how-the-labels-work">How the labels work</a>
     </p>
   </div>

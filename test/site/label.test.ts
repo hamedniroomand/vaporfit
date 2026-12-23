@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { interopText, pureText } from '#site/label.ts';
+import { fogOf, interopText, pureText } from '#site/label.ts';
 
 import { feature, library, probe, VUE } from './library-fixture.ts';
 
@@ -91,6 +91,22 @@ describe('interopText without a label from probes', () => {
         `The data was checked with Vue ${VUE}. The label is for Vue 3.6.0, the version that vaporfit checks.`,
       ],
     });
+  });
+});
+
+describe('fogOf', () => {
+  it('gives one reason for each unknown row and null for another label', () => {
+    const shallow = library({ interop: { status: 'works', evidence: [probe('pkg-basic')] } });
+    const deep = library({ interop: { status: 'works', evidence: [probe('pkg-basic', 'D2')] } });
+    const reported = library({
+      interop: { status: 'works', evidence: [probe('pkg-basic')] },
+      features: [feature('pkg/a', 'broken', [])],
+    });
+    expect(fogOf(shallow, VUE)).toBe('shallow');
+    expect(fogOf(library(), VUE)).toBe('untested');
+    expect(fogOf(reported, VUE)).toBe('reported');
+    expect(fogOf(deep, '3.6.0')).toBe('older-vue');
+    expect(fogOf(deep, VUE)).toBeNull();
   });
 });
 
