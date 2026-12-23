@@ -6,7 +6,7 @@
   "verified": {
     "version": "15.1.0",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "date": "2026-12-23"
   },
   "declared": {
     "scope": "partial",
@@ -15,7 +15,7 @@
     "quote": "Support provideLocal/injectLocal in vapor mode"
   },
   "interop": {
-    "status": "unknown",
+    "status": "partial",
     "evidence": [
       {
         "level": "tested",
@@ -23,8 +23,102 @@
         "environment": "vite build, Chrome 158",
         "probe": "repros/vueuse-composables",
         "what": "useVModel, useToggle, useElementSize, onClickOutside, useLocalStorage"
+      },
+      {
+        "level": "tested",
+        "depth": "D2",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/vueuse-matrix",
+        "what": "the D2 matrix for composables: useCounter, createInjectionState with and without a provider, provideLocal and injectLocal, useElementBounding, useElementSize, useParentElement and useCurrentElement with a template ref, useEventListener and useIntervalFn after unmount"
       }
     ]
   },
-  "features": []
+  "features": [
+    {
+      "id": "vueuse/use-mounted",
+      "match": {
+        "kind": "import",
+        "names": ["useMounted"],
+        "from": "@vueuse/core"
+      },
+      "status": "broken",
+      "failure": "silent",
+      "message": "useMounted stays false in a Vapor component. It registers its hook only when getCurrentInstance() gives an instance, and that is null in a Vapor component",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/vueuse-use-mounted",
+          "what": "useMounted after the mount"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "vueuse/use-vmodel-emit",
+      "match": {
+        "kind": "import",
+        "names": ["useVModel"],
+        "from": "@vueuse/core",
+        "fewerArgumentsThan": 3
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "useVModel without emit throws when it writes the value in a Vapor component, and the parent keeps its value. Pass emit as the third argument: repros/vueuse-composables shows that this works",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/vueuse-vmodel-no-emit",
+          "what": "useVModel(props) with no emit, then a write"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "vueuse/current-element",
+      "match": {
+        "kind": "import",
+        "names": ["useCurrentElement", "useParentElement"],
+        "from": "@vueuse/core",
+        "fewerArgumentsThan": 1
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "useCurrentElement() and useParentElement() without a target throw \"Cannot read properties of null (reading 'proxy')\" in a Vapor component. With a template ref as the target, they work: the D2 probe repros/vueuse-matrix shows it",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/vueuse-current-element",
+          "what": "useCurrentElement() and useParentElement() with no argument"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "vueuse/use-script-tag",
+      "match": {
+        "kind": "import",
+        "names": ["useScriptTag"],
+        "from": "@vueuse/core"
+      },
+      "status": "broken",
+      "failure": "silent",
+      "message": "useScriptTag does not remove its script tag when a Vapor component unmounts. It registers the unmount hook only when getCurrentInstance() gives an instance",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/vueuse-script-tag",
+          "what": "useScriptTag, then the unmount"
+        }
+      ],
+      "fixedIn": null
+    }
+  ]
 }
