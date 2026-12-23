@@ -1,5 +1,31 @@
 # vaporfit
 
+## 0.4.0
+
+### Minor Changes
+
+- [#84](https://github.com/hamedniroomand/vaporfit/pull/84) [`18ed935`](https://github.com/hamedniroomand/vaporfit/commit/18ed935e31091f9da68209e85e499bbb95efa80d) - An import match in the data can name `fewerArgumentsThan`. Then the CLI reports each call of the function with fewer arguments, at the call, and not the import. A call with a spread argument, or an import that the file never calls, is reported as `unknown`.
+
+- [#82](https://github.com/hamedniroomand/vaporfit/pull/82) [`ff977ba`](https://github.com/hamedniroomand/vaporfit/commit/ff977ba10b4e5a206119848fffb437d3b1c28922) - A prop match in the data can name the `default` that a component gets when it leaves the prop out, so a use without the prop matches too. `@headlessui/vue/menu-item` uses it: the CLI reports a `MenuItem` without `as` or with `as="template"`, and no longer reports `<MenuItem as="a">`, which the D2 probe shows working.
+
+- [#79](https://github.com/hamedniroomand/vaporfit/pull/79) [`e14b400`](https://github.com/hamedniroomand/vaporfit/commit/e14b400a3965fd7d7712ec37b3f5b3b07de05b93) - A prop feature in the data can name the values that break, for example `as="template"`. The CLI then reports the prop only with one of those values. When a prop has a bound value, the CLI cannot read it, so it reports the prop at the level `unknown`.
+
+### Patch Changes
+
+- [#78](https://github.com/hamedniroomand/vaporfit/pull/78) [`132fa6d`](https://github.com/hamedniroomand/vaporfit/commit/132fa6d8e5c7d414a2294fa0f29635e902cccf23) - The CLI reports `$pinia` in a Vapor template: it is undefined there, so a component that reads it is blocked. Pinia 4.1.1 is `partial` in interop mode with Vue 3.6.0-rc.20. Its D2 probe shows that stores, getters, `storeToRefs`, the pinia that the app installs, and `$subscribe` and `$onAction` cleanup work in a Vapor component. The other rows did not change.
+
+- [#81](https://github.com/hamedniroomand/vaporfit/pull/81) [`204fabb`](https://github.com/hamedniroomand/vaporfit/commit/204fabbcdccd35192a9ac2e2897b731d8c7b0d1c) - The CLI reports three parts of @headlessui/vue 1.7.23 that break in a Vapor component with Vue 3.6.0-rc.20: `as="template"` and `MenuItem` render nothing, and a component in `:as` of `MenuButton` loses the focus after Escape. A bound `as` is reported as `unknown`, and `as="div"` is not reported. @headlessui/vue is `partial` in interop mode: its D2 probe shows the other parts of the matrix working.
+
+- [#67](https://github.com/hamedniroomand/vaporfit/pull/67) [`0767bf3`](https://github.com/hamedniroomand/vaporfit/commit/0767bf320b1e9e38035f01669bac4a07fd81bae5) - The data has 5 more libraries, each with a probe that passes with Vue 3.6.0-rc.20: @floating-ui/vue 2.0.2, @tanstack/vue-virtual 3.14.4, @vueuse/integrations 15.1.0, vue-sonner 2.1.0 and @tiptap/vue-3 3.35.3. The rows are `unknown`, because their probes have depth D1. A project with one of these libraries now finds it under "Vue libraries with data".
+
+- [#65](https://github.com/hamedniroomand/vaporfit/pull/65) [`353042b`](https://github.com/hamedniroomand/vaporfit/commit/353042bcf0446a70807adc30f7abdc79a25d6220) - The 3 library rows with no probe now have probes, verified with Vue 3.6.0-rc.20: nuxt 4.7.1, @nuxt/ui 4.13.3 and @unhead/vue 3.5.5. Each probe passes, and the rows stay `unknown`, because their probes have depth D1. `nuxt-ui/as-child` has a probe: `UPopover` breaks with Vue 3.6.0-rc.14 and works with Vue 3.6.0-rc.15 and later, so a project with Vue 3.6.0-rc.15 or later gets no finding for it.
+
+  The Reka UI helpers have probes. `useForwardProps()` and `useForwardPropsEmits()` forward nothing in a Vapor component (`reka-ui/forward-props`), and `useForwardExpose()` throws (the new feature `reka-ui/forward-expose`). A component that uses one of them now gets an error finding and the interop verdict `blocked`. Before, the finding was `unknown`. The Reka UI row is `partial`.
+
+- [#66](https://github.com/hamedniroomand/vaporfit/pull/66) [`746e5dc`](https://github.com/hamedniroomand/vaporfit/commit/746e5dc20fdbc81442928be7092cce67f95c9a6e) - The 8 rules that were last checked with Vue 3.6.0-rc.14 or 3.6.0-rc.15 are now checked with Vue 3.6.0-rc.20, so each rule has the Vue version of the tool. Six of them have a probe that shows the failure in Chrome: `vapor/component-ref-instance`, `vapor/get-current-instance`, `vapor/missing-interop-plugin`, `vapor/slot-dry-run`, `vapor/v-memo` and `vapor/vnode-hook`. `vapor/options-api` and `vapor/nuxt-interop-only` link the Vue 3.6.0-rc.20 and Nuxt 4.7.1 source. No rule changes its result.
+
+- [#85](https://github.com/hamedniroomand/vaporfit/pull/85) [`414b3af`](https://github.com/hamedniroomand/vaporfit/commit/414b3affe66e06f1548a67d3ab6df23812b1e9c3) - The CLI reports four parts of @vueuse/core 15.1.0 that break in a Vapor component with Vue 3.6.0-rc.20: `useMounted` stays false, `useVModel` without `emit` throws, `useCurrentElement()` and `useParentElement()` without a target throw, and `useScriptTag` keeps its tag after the unmount. A call with `emit` or with a target is not reported. @vueuse/core is `partial` in interop mode: its D2 probe shows the other parts of the matrix working.
+
 ## 0.3.0
 
 ### Minor Changes
