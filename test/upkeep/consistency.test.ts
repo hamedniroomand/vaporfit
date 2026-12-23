@@ -88,6 +88,8 @@ describe('versions that a probe pins', () => {
 
     expect(probeProblems(readLibraries(copy), repoRoot)).toEqual([
       'libraries/pinia.json: repros/pinia-store pins vue 3.6.0-rc.20, verified.vue is 3.6.0-rc.19',
+      'libraries/pinia.json: repros/pinia-matrix pins vue 3.6.0-rc.20, verified.vue is 3.6.0-rc.19',
+      'libraries/pinia.json: repros/pinia-global-property pins vue 3.6.0-rc.20, verified.vue is 3.6.0-rc.19',
     ]);
   });
 
@@ -112,6 +114,8 @@ describe('versions that a probe pins', () => {
 
     expect(probeProblems(readLibraries(copy), repoRoot)).toEqual([
       `libraries/pinia.json: repros/pinia-store pins pinia ${pin}, verified.version is 0.0.1`,
+      `libraries/pinia.json: repros/pinia-matrix pins pinia ${pin}, verified.version is 0.0.1`,
+      `libraries/pinia.json: repros/pinia-global-property pins pinia ${pin}, verified.version is 0.0.1`,
     ]);
   });
 });

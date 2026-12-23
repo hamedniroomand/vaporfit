@@ -6,11 +6,11 @@
   "verified": {
     "version": "4.1.1",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "date": "2026-12-23"
   },
   "declared": null,
   "interop": {
-    "status": "unknown",
+    "status": "partial",
     "evidence": [
       {
         "level": "tested",
@@ -18,9 +18,37 @@
         "environment": "vite build, Chrome 158",
         "probe": "repros/pinia-store",
         "what": "a store, storeToRefs, an action, a getter"
+      },
+      {
+        "level": "tested",
+        "depth": "D2",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/pinia-matrix",
+        "what": "the D2 matrix for composables: a setup store with a getter and storeToRefs in the template, the store of the pinia that the app installs while another pinia is active, and $subscribe and $onAction that stop when the component unmounts"
       }
     ]
   },
-  "features": [],
+  "features": [
+    {
+      "id": "pinia/global-properties",
+      "match": {
+        "kind": "globalProperty",
+        "names": ["$pinia"]
+      },
+      "status": "broken",
+      "failure": "silent",
+      "message": "$pinia is undefined in a Vapor template. Use a store in <script setup>",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/pinia-global-property",
+          "what": "$pinia in the template is undefined"
+        }
+      ],
+      "fixedIn": null
+    }
+  ],
   "notes": "Maintainer comment, no version named: https://github.com/vuejs/pinia/discussions/3106#discussioncomment-15896124"
 }

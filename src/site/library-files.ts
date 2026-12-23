@@ -1,6 +1,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
+import type { ProbeMatrix } from '#data/matrix.ts';
 import { interopLabel, librarySlug } from '#data/status.ts';
 import type { Library } from '#data/types.ts';
 
@@ -20,6 +21,8 @@ export interface LibraryOutput {
   toolVue: string;
   /** The probe folders with a report page in `docs/4.upstream`. */
   upstream: ReadonlySet<string>;
+  /** The D2 matrix of each probe that has one, by folder. */
+  matrices: ReadonlyMap<string, ProbeMatrix>;
 }
 
 function emptyFolder(folder: string): void {
@@ -37,14 +40,14 @@ function emptyFolder(folder: string): void {
  *   `docs/2.libraries.md` includes for the LLM files.
  */
 export function writeLibraryFiles(entries: readonly LibraryFile[], output: LibraryOutput): void {
-  const { docs, today, toolVue, upstream } = output;
+  const { docs, today, toolVue, upstream, matrices } = output;
   const pages = path.join(docs, 'libraries');
   const badges = path.join(docs, 'public/badges');
   emptyFolder(pages);
   emptyFolder(badges);
   for (const { library, file } of entries) {
     const slug = librarySlug(library.package);
-    const page = libraryPageMarkdown({ library, file, today, toolVue, upstream });
+    const page = libraryPageMarkdown({ library, file, today, toolVue, upstream, matrices });
     writeFileSync(path.join(pages, `${slug}.md`), page);
     writeFileSync(path.join(badges, `${slug}.svg`), badgeSvg(interopLabel(library, toolVue)));
   }

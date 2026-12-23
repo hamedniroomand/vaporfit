@@ -9,6 +9,8 @@ import { chromium } from 'playwright-core'
 // Installs and builds each probe, then opens the build in Chrome.
 // probe.mjs exports `check` and `expected`. "breaks" passes when the Vapor result and the
 // VDOM result are different. "works" passes when they are equal.
+// A D2 probe also exports `baseline`: the VDOM result must be equal to it, so that a probe in
+// which nothing happens on either side cannot pass. The order of object keys does not count.
 
 const root = join(import.meta.dirname)
 // The number of probes that are open in Chrome at the same time.
@@ -62,6 +64,20 @@ function run(command, args, cwd) {
   })
 }
 
+function sorted(value) {
+  if (Array.isArray(value)) return value.map(sorted)
+  if (value === null || typeof value !== 'object') return value
+  return Object.fromEntries(
+    Object.keys(value)
+      .toSorted()
+      .map(key => [key, sorted(value[key])]),
+  )
+}
+
+function equal(left, right) {
+  return JSON.stringify(sorted(left)) === JSON.stringify(sorted(right))
+}
+
 async function pool(items, limit, worker) {
   const queue = [...items]
   async function next() {
@@ -108,8 +124,18 @@ if (names !== null && names.length === 0) {
     const page = await browser.newPage()
     page.setDefaultTimeout(8000)
     const logs = []
-    page.on('console', message => logs.push(`${message.type()}: ${message.text().slice(0, 160)}`))
-    page.on('pageerror', error => logs.push(`pageerror: ${error.message.slice(0, 160)}`))
+    // A D2 probe fails on an error, because an item that throws can still give the same result.
+    // A missing favicon is not an error of the case.
+    let errors = 0
+    page.on('console', message => {
+      const text = message.text()
+      if (message.type() === 'error' && !text.startsWith('Failed to load resource')) errors += 1
+      logs.push(`${message.type()}: ${text.slice(0, 160)}`)
+    })
+    page.on('pageerror', error => {
+      errors += 1
+      logs.push(`pageerror: ${error.message.slice(0, 160)}`)
+    })
     try {
       if (probe.expected !== 'breaks' && probe.expected !== 'works') {
         throw new Error('expected must be "breaks" or "works"')
@@ -119,14 +145,16 @@ if (names !== null && names.length === 0) {
       await page.waitForTimeout(400)
       const vapor = await probe.check(page, 'vapor')
       const vdom = await probe.check(page, 'vdom')
-      const same = JSON.stringify(vapor) === JSON.stringify(vdom)
-      const pass = probe.expected === 'works' ? same : !same
+      const same = equal(vapor, vdom)
+      const baseline = probe.baseline === undefined || equal(vdom, probe.baseline)
+      const clean = probe.groups === undefined || errors === 0
+      const pass = baseline && clean && (probe.expected === 'works' ? same : !same)
       if (!pass) failed = true
-      const mark = pass
-        ? ''
-        : probe.expected === 'works'
-          ? '  <-- different, expected the same result'
-          : '  <-- equal, expected a break'
+      let mark = ''
+      if (!baseline) mark = '  <-- the VDOM result is not the baseline'
+      else if (!clean) mark = '  <-- the page logged an error'
+      else if (!pass && probe.expected === 'works') mark = '  <-- different, expected the same result'
+      else if (!pass) mark = '  <-- equal, expected a break'
       reports.set(
         name,
         `${name}${mark}\n  expected: ${probe.expected}\n  vdom : ${JSON.stringify(vdom)}\n  vapor: ${JSON.stringify(vapor)}\n  console: ${logs.length ? logs.join(' | ') : '(empty)'}`,

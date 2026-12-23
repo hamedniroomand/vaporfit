@@ -1,4 +1,5 @@
 import { isStale } from '#data/freshness.ts';
+import type { ProbeMatrix } from '#data/matrix.ts';
 import { librarySlug, probeEvidence } from '#data/status.ts';
 import type { Library } from '#data/types.ts';
 
@@ -84,6 +85,30 @@ function verifiedSection(input: PageInput): string[] {
   ];
 }
 
+/** The items that a D2 probe tests, the items that do not apply, and the items that break. */
+function matrixLines(matrix: ProbeMatrix | undefined): string[] {
+  if (matrix === undefined) return [];
+  const lines = [`  - Tested: ${matrix.tested.map(item => code(item)).join(', ')}.`];
+  for (const [item, reason] of Object.entries(matrix.notApplicable)) {
+    lines.push(`  - Does not apply: ${code(item)}. ${inline(reason)}`);
+  }
+  for (const [item, feature] of Object.entries(matrix.broken)) {
+    lines.push(`  - Breaks in a Vapor component: ${code(item)}. See the feature ${code(feature)}.`);
+  }
+  return lines;
+}
+
+function probeLines(probes: ReturnType<typeof probeEvidence>, input: PageInput): string[] {
+  const lines: string[] = [];
+  for (const entry of probes) {
+    lines.push(
+      `- ${probeLine(entry, input, '')}`,
+      ...matrixLines(input.matrices.get(entry.probe ?? '')),
+    );
+  }
+  return lines;
+}
+
 function testsSection(input: PageInput): string[] {
   const probes = probeEvidence(input.library.interop.evidence);
   const lines = ['## Interop tests', ''];
@@ -98,7 +123,7 @@ function testsSection(input: PageInput): string[] {
     ...lines,
     'Each probe builds the same case as a VDOM component and as a Vapor component, and compares the two results in Chrome. These probes pass: the Vapor result is the same as the VDOM result.',
     '',
-    ...probes.map(entry => `- ${probeLine(entry, input, '')}`),
+    ...probeLines(probes, input),
     '',
   ];
 }

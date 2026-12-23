@@ -189,14 +189,50 @@ The library field `declared` holds the maintainer statement.
 
 `D0` means that the behavior is not tested.
 `D1` means one mount and one interaction.
-`D2` means a feature matrix in a browser.
-The matrix has props, events, and `v-model`.
-The matrix has slots and scoped slots.
-The matrix has provide and inject.
-The matrix has teleport and transition.
-The matrix has template refs and directives.
+`D2` means the D2 matrix below, in a browser.
 `D3` means the `D2` tests.
 `D3` also means SSR with hydration.
 `D3` also means a production build.
 The field `environment` names the place of the test.
 The place is not part of the depth value.
+
+### The D2 matrix
+
+A D2 probe tests each place where the library meets a Vapor component. The items come in two groups. A library of components takes the group `components`. A library of composables, stores or plugins takes the group `composables`. A library with both kinds of exports takes both groups.
+
+The items cover the Vapor rules in `rules/` that a library can meet: `slot-vnodes` covers `vapor/slot-dry-run`, `user-component` covers `vapor/component-ref-instance`, `directives` covers `vapor/object-directive`, `instance` covers `vapor/get-current-instance`, and `global-properties` covers `vapor/global-property`.
+
+| Group         | Item                | The Vapor component shows the same result as the VDOM component for                                                                                                                                                     |
+| ------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `components`  | `props`             | a prop that the parent changes after the first render.                                                                                                                                                                  |
+| `components`  | `events`            | an event that the library component emits, with its payload.                                                                                                                                                            |
+| `components`  | `v-model`           | `v-model` in both directions: the component changes the parent value, and the parent value changes the component. With an argument, when the library has one.                                                           |
+| `components`  | `attrs`             | a class, a style, a data attribute and a listener on a library component, where the library puts them, and an attribute that changes after the first render.                                                            |
+| `components`  | `slots`             | default and named slot content that changes after the first render, and the fallback content of an empty slot.                                                                                                          |
+| `components`  | `scoped-slots`      | slot props that the library gives, before and after they change.                                                                                                                                                        |
+| `components`  | `slot-vnodes`       | a library component that reads the vnodes of a slot: it renders the slot content in place of its own element, for example with `as="template"` or `as-child`, counts the slot children, or checks that a slot is empty. |
+| `components`  | `provide-inject`    | a library parent and a library child with a component of the case between them: the child still finds the parent.                                                                                                       |
+| `components`  | `teleport`          | content that the library teleports: it renders in the target, outside the case, and goes away when it closes.                                                                                                           |
+| `components`  | `transition`        | a transition of the library: the leaving element stays during the transition and goes away after it.                                                                                                                    |
+| `components`  | `template-ref`      | a template ref on a library component: the API that the library gives through a ref.                                                                                                                                    |
+| `components`  | `user-component`    | a component of the case that the library renders, for example through `as` or `is`, and whose element or ref the library reads, for example to move focus.                                                              |
+| `components`  | `directives`        | a directive of the library on an element.                                                                                                                                                                               |
+| `components`  | `unmount`           | removing a library component: its nodes, its teleported nodes and its changes to the page go away.                                                                                                                      |
+| `composables` | `state`             | state from the library in the template, before and after it changes.                                                                                                                                                    |
+| `composables` | `lifecycle`         | hooks that the library registers: they run, and an element of the template is there when the library reads it on mount.                                                                                                 |
+| `composables` | `instance`          | a library function that reads the current component instance, for example with `getCurrentInstance()`: what it does with the instance still happens.                                                                    |
+| `composables` | `element-ref`       | a template ref that the library takes as its target.                                                                                                                                                                    |
+| `composables` | `inject`            | a value that the app or a parent component provides and that the library finds through the component. The case makes the library fail when inject finds nothing.                                                        |
+| `composables` | `global-properties` | a property that the library adds to `app.config.globalProperties`, in the template.                                                                                                                                     |
+| `composables` | `cleanup`           | listeners, watchers and subscriptions that the library starts: they stop when the component unmounts.                                                                                                                   |
+
+The `probe.mjs` of a D2 probe exports more values:
+
+- `groups`: the groups of the library, for example `['components']`.
+- `baseline`: the VDOM result, with one key for each item that the probe tests. The value of an item cannot be empty (`null`, `''`, `[]` or `{}`) and cannot hold `undefined`, because JSON drops it. `repros/check.mjs` and the weekly check fail the probe when the VDOM result is not the baseline, so a probe in which nothing happens on either side cannot pass.
+- `broken`: the id of a feature of the row for each item that breaks in the Vapor component. The feature has its own probe that expects `breaks`. The matrix probe leaves the item out, because it must pass.
+- `notApplicable`: a reason for each item of the groups that the probe does not test and that does not break. The reason says why the item cannot happen with this library, for example "Pinia has no directives". "Not tested yet" is not a reason, and a reviewer checks each one against the code of the library.
+
+Each library of a group has some items, so these items cannot be in `notApplicable`: `props`, `attrs` and `unmount` for `components`, and `state` and `cleanup` for `composables`.
+
+Each item of the groups is in exactly one of `baseline`, `broken` and `notApplicable`. The data check fails a row with a D2 or D3 probe that leaves out an item, tests no item of a group, puts a required item in `notApplicable`, or names a feature in `broken` that the row does not have or that no probe shows breaking. `repros/check.mjs` and the weekly check also fail a D2 probe when the page logs an error, because an item that throws can still give the same result on both sides. A row with a broken item is `partial`, not `ready`, because its feature breaks.
