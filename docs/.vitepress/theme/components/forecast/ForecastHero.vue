@@ -1,8 +1,9 @@
 <script setup lang="ts">
-  // The hero of the home page: an evening sky over a valley town. Each of the 25 lit houses is a
-  // library; the light in its window has the weather color of its interop label. The giant word
-  // "vaporfit" rises out of the clouds. Plume floats in front of it. Point to a house, and Plume
-  // holds its lantern out to it and gives that forecast; click Plume, and it checks a library.
+  // The hero of the home page: an evening sky over a valley town. Each lit house is a library,
+  // one for each row of the table; the light in its window has the weather color of its interop
+  // label. The giant word "vaporfit" rises out of the clouds. Plume floats in front of it. Point
+  // to a house, and Plume holds its lantern out to it and gives that forecast; click Plume, and it
+  // checks a library.
   //
   // The default slot is the hero copy: the headline, the lead and the buttons. It comes first in
   // the DOM, so it is first in the Tab order. The town is one Tab stop; the arrow keys move along

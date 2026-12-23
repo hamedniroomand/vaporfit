@@ -150,7 +150,7 @@ export const FAR_STREAKS = (() => {
 export const VEIL = `<svg viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><filter id="fh-veil" x="-10%" y="-300%" width="120%" height="700%"><feGaussianBlur stdDeviation="9 3"/></filter></defs><g filter="url(#fh-veil)"><ellipse cx="300" cy="62" rx="330" ry="6" fill="#ffd9e4" opacity=".5"/><ellipse cx="760" cy="84" rx="260" ry="5" fill="#ffe4d0" opacity=".45"/><ellipse cx="1240" cy="48" rx="360" ry="7" fill="#f6cde6" opacity=".42"/><ellipse cx="980" cy="20" rx="160" ry="3.5" fill="#fff0f6" opacity=".35"/><ellipse cx="120" cy="100" rx="200" ry="4" fill="#ffe0cc" opacity=".4"/></g></svg>`;
 
 /** Far hills in haze with a village on them, then nearer and darker hills with more houses. The
- * 25 lit houses of the libraries are buttons on top of this drawing. Nothing in it moves. */
+ * lit houses of the libraries are buttons on top of this drawing. Nothing in it moves. */
 export const LAND = (() => {
   const r = rng(7);
   const W = 1440;
@@ -260,7 +260,7 @@ export const ANEMOMETER = (() => {
  * It sits at 370..446 x 84..108 of the station drawing. */
 export const VANE = `<svg viewBox="-42 -12 76 24" aria-hidden="true" focusable="false"><g fill="#0c0720"><path d="M-34 0H30" stroke="#0c0720" stroke-width="3"/><path d="M31 0l-13 -7.5v15z"/><path d="M-34 0l-7 -11h15l4 11l-4 11h-15z"/></g></svg>`;
 
-/** The shapes of the 25 library houses, in their own units: the base is at the bottom. `win` is
+/** The shapes of the library houses, in their own units: the base is at the bottom. `win` is
  * the lit window, the light of the library. */
 export interface HouseShape {
   w: number;
