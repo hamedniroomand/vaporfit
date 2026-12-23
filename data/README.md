@@ -145,6 +145,13 @@ The string is the package name.
 `components` is a list of strings.
 This field can be absent.
 Each string is a component name.
+`prop` can have the field `values`.
+`values` is a list of strings.
+This field can be absent.
+Without `values`, each use of the prop matches.
+With `values`, a prop with a static value matches only when the value is in the list, for example `as="template"` for `["template"]`.
+A bound prop, for example `:as="tag"`, matches with the level `unknown`, because vaporfit cannot read its value.
+An empty list matches bound props only.
 
 `import` has the fields `names` and `from`.
 `names` is a list of strings.

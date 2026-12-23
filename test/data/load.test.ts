@@ -79,7 +79,31 @@ describe('loadData with a bad file', () => {
 
     expect(() => loadData(copy)).toThrow('"features[].match.name"');
   });
+});
 
+describe('loadData match values', () => {
+  it('reads values of a prop match and rejects values on another kind', () => {
+    const prop = copyWith('libraries/reka-ui.json', value => {
+      const features = value.features as { match: Record<string, unknown> }[];
+      for (const feature of features) {
+        if (feature.match.kind === 'prop') feature.match.values = ['template'];
+      }
+    });
+    expect(() => loadData(prop)).not.toThrow();
+    const wrong = copyWith('libraries/reka-ui.json', value => {
+      const features = value.features as { match: Record<string, unknown> }[];
+      for (const feature of features) feature.match.values = [1];
+    });
+    expect(() => loadData(wrong)).toThrow('"features[].match.values"');
+    const directive = copyWith('libraries/element-plus.json', value => {
+      const features = value.features as { match: Record<string, unknown> }[];
+      for (const feature of features) feature.match.values = ['x'];
+    });
+    expect(() => loadData(directive)).toThrow('"features[].match.values"');
+  });
+});
+
+describe('loadData pure', () => {
   it('rejects a pure status that is not in the format', () => {
     const copy = copyWith('libraries/reka-ui.json', value => {
       value.pure = { evidence: [], status: 'fine' };

@@ -5,11 +5,13 @@ import type { Project } from '#project/project.ts';
 import type { Level, PackageCause } from '#report/types.ts';
 import { compareVersions } from '#semver.ts';
 
-import { versionNote, vueFixNote } from './messages.ts';
+import { boundNote, versionNote, vueFixNote } from './messages.ts';
 
 export interface FeatureHit {
   feature: Feature;
   library: Library;
+  /** True when the use can match, but the tool cannot read the value of the prop. */
+  unsure?: boolean;
 }
 
 export interface FeatureDecision {
@@ -28,6 +30,18 @@ export interface PropUse {
   source: string;
   component: string;
   prop: string;
+  /**
+   * The static value of the prop, `''` for a prop with no value, or `null` when the tool cannot
+   * read it: a bound prop or a prop in a spread. Absent means that the value does not count.
+   */
+  value?: string | null;
+}
+
+/** How a use matches the values of a prop feature: not, surely, or with a value it cannot read. */
+function valueMatch(feature: Feature, use: PropUse): 'no' | 'yes' | 'unsure' {
+  if (feature.match.kind !== 'prop' || feature.match.values === undefined) return 'yes';
+  if (use.value === undefined || use.value === null) return 'unsure';
+  return feature.match.values.includes(use.value) ? 'yes' : 'no';
 }
 
 export function libraryForSource(data: CompatData, source: string): Library | undefined {
@@ -100,7 +114,13 @@ export function propHits(project: Project, use: PropUse): FeatureHit[] {
     feature => feature.match.kind === 'prop' && feature.match.components !== undefined,
   );
   const chosen = specific.length > 0 ? specific : matches;
-  return chosen.map(feature => ({ feature, library }));
+  const hits: FeatureHit[] = [];
+  for (const feature of chosen) {
+    const match = valueMatch(feature, use);
+    if (match === 'yes') hits.push({ feature, library });
+    if (match === 'unsure') hits.push({ feature, library, unsure: true });
+  }
+  return hits;
 }
 
 export function propNames(data: CompatData): string[] {
@@ -176,9 +196,10 @@ export function decideFeature(
   const compared = version === null ? null : compareVersions(version, library.verified.version);
   const newer = compared === 1;
   if (feature.status === 'works' && compared !== null && !newer) return null;
-  const level: Level = feature.status === 'broken' ? 'error' : 'unknown';
+  const level: Level = feature.status === 'broken' && hit.unsure !== true ? 'error' : 'unknown';
   const fix = feature.fixedInVue === undefined ? '' : vueFixNote(feature.fixedInVue);
-  const note = newer && version !== null ? versionNote(library.verified.version, version) : '';
+  const upgrade = newer && version !== null ? versionNote(library.verified.version, version) : '';
+  const note = `${hit.unsure === true ? boundNote() : ''}${upgrade}`;
   return {
     chain: [file, library.package],
     evidence: feature.evidence,
