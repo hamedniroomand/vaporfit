@@ -6,11 +6,11 @@
   "verified": {
     "version": "5.108.9",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "date": "2026-12-23"
   },
   "declared": null,
   "interop": {
-    "status": "unknown",
+    "status": "works",
     "evidence": [
       {
         "level": "tested",
@@ -18,6 +18,13 @@
         "environment": "vite build, Chrome 158",
         "probe": "repros/tanstack-vue-query-use-query",
         "what": "useQuery: a new query key loads new data"
+      },
+      {
+        "level": "tested",
+        "depth": "D2",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/tanstack-vue-query-matrix",
+        "what": "the D2 matrix for composables: useQuery with a changing key, useMutation, the client of the app and the client of a parent component through inject, and the observers of a query after unmount"
       }
     ]
   },

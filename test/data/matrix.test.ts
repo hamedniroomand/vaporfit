@@ -174,7 +174,13 @@ describe('readMatrix exports', () => {
 
   it('accepts the matrix probes in the repository', () => {
     const repros = path.join(import.meta.dirname, '../../repros');
-    for (const name of ['pinia-matrix', 'headlessui-vue-matrix', 'vueuse-matrix']) {
+    const names = [
+      'pinia-matrix',
+      'headlessui-vue-matrix',
+      'vueuse-matrix',
+      'tanstack-vue-query-matrix',
+    ];
+    for (const name of names) {
       expect(readMatrix(path.join(repros, name, 'probe.mjs'))).not.toHaveProperty('problems');
     }
   });
