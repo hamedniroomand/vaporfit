@@ -41,7 +41,14 @@ function matchText(match: Match): string {
     match.components === undefined
       ? ''
       : ` on ${match.components.map(name => code(name)).join(', ')}`;
-  return `the prop ${code(match.name)}${valuesText(match.values)}${on} from ${code(match.from)}`;
+  const prop = `the prop ${code(match.name)}${valuesText(match.values)}${on} from ${code(match.from)}`;
+  return `${prop}${defaultText(match.name, match.default)}`;
+}
+
+/** A use that leaves the prop out and gets its default. */
+function defaultText(name: string, value: string | undefined): string {
+  if (value === undefined) return '';
+  return `, or no ${code(name)}, which gives ${code(value)}`;
 }
 
 /** The values of a prop match. A bound value is always looked at, with the level unknown. */

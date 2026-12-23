@@ -59,6 +59,10 @@ export function boundNote(): string {
   return ' The value of the prop is bound, so vaporfit cannot read it.';
 }
 
+export function spreadNote(): string {
+  return ' The template leaves the prop out, but a spread or a fallthrough attribute can give it.';
+}
+
 export function versionNote(verified: string, installed: string): string {
   return ` The data was verified for version ${verified}. The project has version ${installed}.`;
 }

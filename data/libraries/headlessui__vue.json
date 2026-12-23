@@ -24,7 +24,7 @@
         "depth": "D2",
         "environment": "vite build, Chrome 158",
         "probe": "repros/headlessui-vue-matrix",
-        "what": "the D2 matrix for components: TabGroup props and change, Switch v-model and ref, Disclosure through a wrapper component with fallthrough attributes and slots, Dialog teleport and unmount, TransitionRoot"
+        "what": "the D2 matrix for components: TabGroup props and change, MenuItem with as=\"a\", Switch v-model and ref, Disclosure through a wrapper component with fallthrough attributes and slots, Dialog teleport and unmount, TransitionRoot"
       }
     ]
   },
@@ -54,20 +54,23 @@
     {
       "id": "headlessui-vue/menu-item",
       "match": {
-        "kind": "import",
-        "names": ["MenuItem"],
-        "from": "@headlessui/vue"
+        "kind": "prop",
+        "name": "as",
+        "from": "@headlessui/vue",
+        "components": ["MenuItem"],
+        "values": ["template"],
+        "default": "template"
       },
       "status": "broken",
       "failure": "runtime-error",
-      "message": "MenuItem renders as a template by default. Then it renders nothing in a Vapor component and logs \"Passing props on template\"",
+      "message": "MenuItem without as, or with as=\"template\", renders nothing in a Vapor component and logs \"Passing props on template\". The D2 probe repros/headlessui-vue-matrix shows that it renders with as=\"a\"",
       "evidence": [
         {
           "level": "tested",
           "depth": "D1",
           "environment": "vite build, Chrome 158",
           "probe": "repros/headlessui-vue-as-template",
-          "what": "two MenuItem in MenuItems render no item"
+          "what": "two MenuItem without as in MenuItems render no item"
         }
       ],
       "fixedIn": null

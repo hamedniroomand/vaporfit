@@ -160,6 +160,14 @@ describe('libraryPageMarkdown matches', () => {
       { kind: 'prop', name: 'as', from: 'pkg' },
       { kind: 'prop', name: 'is', from: 'pkg', values: ['template'] },
       { kind: 'prop', name: 'tag', from: 'pkg', values: [] },
+      {
+        kind: 'prop',
+        name: 'as',
+        from: 'pkg',
+        components: ['Item'],
+        values: ['template'],
+        default: 'template',
+      },
     ] satisfies Match[];
     const page = libraryPageMarkdown(
       pageInput(
@@ -178,6 +186,9 @@ describe('libraryPageMarkdown matches', () => {
       'vaporfit looks for the prop `is` with the value `template` or a bound value from `pkg`',
     );
     expect(page).toContain('vaporfit looks for the prop `tag` with a bound value from `pkg`');
+    expect(page).toContain(
+      'vaporfit looks for the prop `as` with the value `template` or a bound value on `Item` from `pkg`, or no `as`, which gives `template`',
+    );
     expect(page).toContain('- Evidence: none');
   });
 });

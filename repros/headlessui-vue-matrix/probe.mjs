@@ -4,10 +4,16 @@ export async function check(page, side) {
   const text = selector => root.locator(selector).textContent()
   const dialogs = () => page.locator(`.dialog-${side}`)
 
-  // props: the parent sets the selected tab.
+  // props: the parent sets the selected tab, and an element in `as` renders each MenuItem.
   await root.locator('.select-second').click()
   await page.waitForTimeout(50)
-  const props = await root.locator('.tab-panel').allTextContents()
+  const tabs = await root.locator('.tab-panel').allTextContents()
+  await root.locator('.menu-button').click()
+  await page.waitForTimeout(50)
+  const items = await root.locator('.menu-item').evaluateAll(links => links.map(link => link.tagName + ' ' + link.textContent))
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(50)
+  const props = { tabs, items, closed: await root.locator('.menu-item').count() }
 
   // events: a click on a tab emits change.
   await root.locator('.tab').first().click()
@@ -98,7 +104,7 @@ export const groups = ['components']
 
 // The VDOM result. The Vapor result must be the same.
 export const baseline = {
-  props: ['', 'Panel B'],
+  props: { tabs: ['', 'Panel B'], items: ['A Edit', 'A Copy'], closed: 0 },
   events: { changes: '0', panels: ['Panel A', ''] },
   'v-model': { afterClick: ['true', 'true'], afterParent: ['false', 'false'] },
   attrs: {

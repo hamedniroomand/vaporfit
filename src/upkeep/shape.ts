@@ -48,7 +48,7 @@ const FEATURE_FIELDS = [
 const MATCH_FIELDS: Record<string, string[]> = {
   directive: ['kind', 'name', 'export', 'from'],
   globalProperty: ['kind', 'names'],
-  prop: ['kind', 'name', 'from', 'components', 'values'],
+  prop: ['kind', 'name', 'from', 'components', 'values', 'default'],
   import: ['kind', 'names', 'from'],
 };
 const EVIDENCE_FIELDS: Record<string, string[]> = {

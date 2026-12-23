@@ -1,0 +1,67 @@
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { describe, expect, it } from 'vite-plus/test';
+
+import { loadData } from '#data/load.ts';
+
+const dataDirectory = path.join(import.meta.dirname, '../../data');
+
+/** A copy of the data directory, with one file changed. */
+function copyWith(file: string, edit: (value: Record<string, unknown>) => void): string {
+  const copy = mkdtempSync(path.join(tmpdir(), 'vaporfit-data-'));
+  cpSync(dataDirectory, copy, { recursive: true });
+  const target = path.join(copy, file);
+  const value = JSON.parse(readFileSync(target, 'utf8')) as Record<string, unknown>;
+  edit(value);
+  writeFileSync(target, JSON.stringify(value));
+  return copy;
+}
+
+describe('loadData match values', () => {
+  it('reads values of a prop match and rejects values on another kind', () => {
+    const prop = copyWith('libraries/reka-ui.json', value => {
+      const features = value.features as { match: Record<string, unknown> }[];
+      for (const feature of features) {
+        if (feature.match.kind === 'prop') feature.match.values = ['template'];
+      }
+    });
+    expect(() => loadData(prop)).not.toThrow();
+    const wrong = copyWith('libraries/reka-ui.json', value => {
+      const features = value.features as { match: Record<string, unknown> }[];
+      for (const feature of features) feature.match.values = [1];
+    });
+    expect(() => loadData(wrong)).toThrow('"features[].match.values"');
+    const directive = copyWith('libraries/element-plus.json', value => {
+      const features = value.features as { match: Record<string, unknown> }[];
+      for (const feature of features) feature.match.values = ['x'];
+    });
+    expect(() => loadData(directive)).toThrow('"features[].match.values"');
+  });
+
+  it('reads a default only with components and values', () => {
+    const withDefault = (values: unknown, value: unknown): string =>
+      copyWith('libraries/reka-ui.json', json => {
+        const features = json.features as { match: Record<string, unknown> }[];
+        for (const feature of features) {
+          if (feature.match.kind !== 'prop' || feature.match.components === undefined) continue;
+          if (values !== undefined) feature.match.values = values;
+          feature.match.default = value;
+        }
+      });
+    expect(() => loadData(withDefault(['true'], 'true'))).not.toThrow();
+    expect(() => loadData(withDefault(undefined, 'true'))).toThrow('"features[].match.default"');
+    expect(() => loadData(withDefault(['true'], 1))).toThrow('"features[].match.default"');
+    const unnamed = copyWith('libraries/reka-ui.json', json => {
+      const features = json.features as { match: Record<string, unknown> }[];
+      for (const feature of features) {
+        if (feature.match.kind !== 'prop') continue;
+        delete feature.match.components;
+        feature.match.values = ['true'];
+        feature.match.default = 'true';
+      }
+    });
+    expect(() => loadData(unnamed)).toThrow('"features[].match.default"');
+  });
+});

@@ -17,7 +17,7 @@ Open the page and run `probe.mjs` against each case, or follow the steps under E
 
 The `probe.mjs` keys are the items of the D2 matrix in `data/README.md`.
 
-- `props`: Select B sets `selected-index` of `TabGroup`, and panel B shows.
+- `props`: Select B sets `selected-index` of `TabGroup`, and panel B shows. Two `MenuItem` with `as="a"` render as links when the menu opens, and Escape closes it.
 - `events`: a click on tab A emits `change` with `0`, and panel A shows.
 - `v-model`: a click on `Switch` sets the parent value to `true`, and Disable sets it back to `false` and the switch follows.
 - `attrs`: the class `extra`, a style, `data-test="yes"` and a click listener on `DisclosureButton` reach the button. `data-mode` changes from `first` to `second` after Rename.
