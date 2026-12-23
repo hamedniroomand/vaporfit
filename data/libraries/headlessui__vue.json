@@ -6,11 +6,11 @@
   "verified": {
     "version": "1.7.23",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "date": "2026-12-23"
   },
   "declared": null,
   "interop": {
-    "status": "unknown",
+    "status": "partial",
     "evidence": [
       {
         "level": "tested",
@@ -18,8 +18,81 @@
         "environment": "vite build, Chrome 158",
         "probe": "repros/headlessui-vue-disclosure",
         "what": "Disclosure: a click on DisclosureButton opens DisclosurePanel"
+      },
+      {
+        "level": "tested",
+        "depth": "D2",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/headlessui-vue-matrix",
+        "what": "the D2 matrix for components: TabGroup props and change, Switch v-model and ref, Disclosure through a wrapper component with fallthrough attributes and slots, Dialog teleport and unmount, TransitionRoot"
       }
     ]
   },
-  "features": []
+  "features": [
+    {
+      "id": "headlessui-vue/as-template",
+      "match": {
+        "kind": "prop",
+        "name": "as",
+        "from": "@headlessui/vue",
+        "values": ["template"]
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "as=\"template\" renders nothing in a Vapor component and logs \"Passing props on template\". Headless UI cannot pass its props to the content of a Vapor slot",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/headlessui-vue-as-template",
+          "what": "DisclosureButton as=\"template\" renders no button"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "headlessui-vue/menu-item",
+      "match": {
+        "kind": "import",
+        "names": ["MenuItem"],
+        "from": "@headlessui/vue"
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "MenuItem renders as a template by default. Then it renders nothing in a Vapor component and logs \"Passing props on template\"",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/headlessui-vue-as-template",
+          "what": "two MenuItem in MenuItems render no item"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "headlessui-vue/as-component",
+      "match": {
+        "kind": "prop",
+        "name": "as",
+        "from": "@headlessui/vue",
+        "values": []
+      },
+      "status": "broken",
+      "failure": "silent",
+      "message": "A component in as loses the focus in a Vapor component. After Escape closes a Menu, the focus goes to the body, not back to the MenuButton",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/headlessui-vue-as-component",
+          "what": "MenuButton :as with a component: Escape moves the focus to the body"
+        }
+      ],
+      "fixedIn": null
+    }
+  ]
 }
