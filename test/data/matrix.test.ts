@@ -179,6 +179,7 @@ describe('readMatrix exports', () => {
       'headlessui-vue-matrix',
       'vueuse-matrix',
       'tanstack-vue-query-matrix',
+      'vee-validate-matrix',
     ];
     for (const name of names) {
       expect(readMatrix(path.join(repros, name, 'probe.mjs'))).not.toHaveProperty('problems');

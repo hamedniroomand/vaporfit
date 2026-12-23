@@ -6,11 +6,11 @@
   "verified": {
     "version": "4.15.1",
     "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "date": "2026-12-23"
   },
   "declared": null,
   "interop": {
-    "status": "unknown",
+    "status": "partial",
     "evidence": [
       {
         "level": "tested",
@@ -18,8 +18,89 @@
         "environment": "vite build, Chrome 158",
         "probe": "repros/vee-validate-form",
         "what": "Form, Field and ErrorMessage: a required rule shows and removes its message"
+      },
+      {
+        "level": "tested",
+        "depth": "D2",
+        "environment": "vite build, Chrome 158",
+        "probe": "repros/vee-validate-matrix",
+        "what": "the D2 matrix for components and composables: Form, Field and ErrorMessage with props, events, v-model, attributes, slots, scoped slots, a Field inside a component of the case, a ref on Form, Field with :as, and a Field that goes away; useForm with defineField and Field in one component, useField in a child, validateOnMount, and a child with useField after unmount"
       }
     ]
   },
-  "features": []
+  "features": [
+    {
+      "id": "vee-validate/next-to-use-form",
+      "match": {
+        "kind": "import",
+        "names": [
+          "useField",
+          "useFieldArray",
+          "useFieldError",
+          "useFieldValue",
+          "useFormErrors",
+          "useFormValues",
+          "useIsFieldDirty",
+          "useIsFieldTouched",
+          "useIsFieldValid",
+          "useIsFormDirty",
+          "useIsFormTouched",
+          "useIsFormValid",
+          "useIsSubmitting",
+          "useIsValidating",
+          "useResetForm",
+          "useSetFieldError",
+          "useSetFieldTouched",
+          "useSetFieldValue",
+          "useSetFormErrors",
+          "useSetFormTouched",
+          "useSetFormValues",
+          "useSubmitCount",
+          "useSubmitForm",
+          "useValidateField",
+          "useValidateForm"
+        ],
+        "from": "vee-validate",
+        "withImport": ["useForm"]
+      },
+      "status": "broken",
+      "failure": "silent",
+      "message": "In a Vapor component, useField, useFieldArray and the other form composables do not find the form of a useForm call in the same component: the form leaves out their values and rules, and they read and change nothing. They look for the form with getCurrentInstance(), which is null in a Vapor component. Call them in a child component, or use defineField or Field next to useForm: repros/vee-validate-matrix shows that these work",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/vee-validate-same-component",
+          "what": "useForm and the 25 form composables in one component"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "vee-validate/use-field-v-model",
+      "match": {
+        "kind": "import",
+        "names": ["useField"],
+        "from": "vee-validate",
+        "withOption": {
+          "argument": 3,
+          "keys": ["syncVModel", "modelPropName"]
+        }
+      },
+      "status": "broken",
+      "failure": "silent",
+      "message": "useField with syncVModel or modelPropName loses its v-model in a Vapor component: the field does not take the value of the parent, and neither side follows the other. It reads the props and the emit of getCurrentInstance(), which is null in a Vapor component",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 158",
+          "probe": "repros/vee-validate-sync-v-model",
+          "what": "useField with syncVModel and with modelPropName, and v-model in the parent"
+        }
+      ],
+      "fixedIn": null
+    }
+  ]
 }
