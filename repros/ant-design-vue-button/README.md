@@ -24,7 +24,7 @@ The Vapor component shows the same count and text as the VDOM component.
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `ant-design-vue` 4.2.6
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

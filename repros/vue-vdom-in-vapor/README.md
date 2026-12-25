@@ -20,7 +20,7 @@ Open the page and compare the two components.
 The Vapor component shows "child text".
 The VDOM component shows the same text, or the build gives a warning.
 
-## Actual, in Chrome 158
+## Actual, in Chrome 159
 
 `vite build` succeeds.
 The Vapor component shows "child text".
@@ -29,6 +29,6 @@ The production console is empty.
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

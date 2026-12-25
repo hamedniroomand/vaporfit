@@ -25,6 +25,6 @@ With a VDOM child in `src/Child.vue`, the setup runs one time in both components
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

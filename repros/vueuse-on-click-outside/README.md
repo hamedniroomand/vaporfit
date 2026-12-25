@@ -23,7 +23,7 @@ The count stays 0. The console is empty.
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@vueuse/components` 15.1.0
 - `@vueuse/core` 15.0.0
 - `@vitejs/plugin-vue` 6.0.10

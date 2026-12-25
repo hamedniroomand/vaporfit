@@ -23,7 +23,7 @@ The Vapor component renders the editor and makes the text bold the same way as t
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@tiptap/vue-3` 3.35.3
 - `@tiptap/starter-kit` 3.35.3
 - `@tiptap/pm` 3.35.3
