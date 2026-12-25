@@ -25,9 +25,9 @@ The call for the parent with the Vapor child returns the same result as the call
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@vue/test-utils` 2.6.0
-- `@vue/compiler-dom` 3.6.0-rc.20
-- `@vue/server-renderer` 3.6.0-rc.20
+- `@vue/compiler-dom` 3.6.0-rc.21
+- `@vue/server-renderer` 3.6.0-rc.21
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

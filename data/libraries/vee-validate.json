@@ -5,8 +5,8 @@
   "repository": "https://github.com/logaretm/vee-validate",
   "verified": {
     "version": "4.15.1",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-23"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -15,14 +15,14 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/vee-validate-form",
         "what": "Form, Field and ErrorMessage: a required rule shows and removes its message"
       },
       {
         "level": "tested",
         "depth": "D2",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/vee-validate-matrix",
         "what": "the D2 matrix for components and composables: Form, Field and ErrorMessage with props, events, v-model, attributes, slots, scoped slots, a Field inside a component of the case, a ref on Form, Field with :as, and a Field that goes away; useForm with defineField and Field in one component, useField in a child, validateOnMount, and a child with useField after unmount"
       }
@@ -70,7 +70,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vee-validate-same-component",
           "what": "useForm and the 25 form composables in one component"
         }
@@ -95,7 +95,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vee-validate-sync-v-model",
           "what": "useField with syncVModel and with modelPropName, and v-model in the parent"
         }

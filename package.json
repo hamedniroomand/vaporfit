@@ -1,6 +1,6 @@
 {
   "name": "vaporfit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Before you add `vapor` to a Vue component, see what will silently break.",
   "keywords": [
     "vapor",
@@ -51,10 +51,10 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "@vue/compiler-core": "3.6.0-rc.20",
-    "@vue/compiler-sfc": "3.6.0-rc.20",
-    "@vue/compiler-vapor": "3.6.0-rc.20",
-    "@vue/shared": "3.6.0-rc.20",
+    "@vue/compiler-core": "3.6.0-rc.21",
+    "@vue/compiler-sfc": "3.6.0-rc.21",
+    "@vue/compiler-vapor": "3.6.0-rc.21",
+    "@vue/shared": "3.6.0-rc.21",
     "oxc-parser": "^0.163.0"
   },
   "devDependencies": {

@@ -23,7 +23,7 @@ The Vapor component renders the same rows as the VDOM component, before and afte
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@tanstack/vue-virtual` 3.14.4
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

@@ -35,7 +35,7 @@ The Vapor component gives the same result as the VDOM component for each item in
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `pinia` 4.1.1
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

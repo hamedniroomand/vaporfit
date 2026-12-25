@@ -5,8 +5,8 @@
   "repository": "https://github.com/nuxt/nuxt",
   "verified": {
     "version": "4.7.1",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": {
     "scope": "interop-only",
@@ -20,7 +20,7 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "nuxt generate, Chrome 158",
+        "environment": "nuxt generate, Chrome 159",
         "probe": "repros/nuxt-interop",
         "what": "vue.vapor with a Vapor component that calls useState(): the generated page shows the count and a click changes it"
       }

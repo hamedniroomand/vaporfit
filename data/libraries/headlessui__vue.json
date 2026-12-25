@@ -5,8 +5,8 @@
   "repository": "https://github.com/tailwindlabs/headlessui",
   "verified": {
     "version": "1.7.23",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-23"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -15,14 +15,14 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/headlessui-vue-disclosure",
         "what": "Disclosure: a click on DisclosureButton opens DisclosurePanel"
       },
       {
         "level": "tested",
         "depth": "D2",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/headlessui-vue-matrix",
         "what": "the D2 matrix for components: TabGroup props and change, MenuItem with as=\"a\", Switch v-model and ref, Disclosure through a wrapper component with fallthrough attributes and slots, Dialog teleport and unmount, TransitionRoot"
       }
@@ -44,7 +44,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/headlessui-vue-as-template",
           "what": "DisclosureButton as=\"template\" renders no button"
         }
@@ -68,7 +68,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/headlessui-vue-as-template",
           "what": "two MenuItem without as in MenuItems render no item"
         }
@@ -90,7 +90,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/headlessui-vue-as-component",
           "what": "MenuButton :as with a component: Escape moves the focus to the body"
         }

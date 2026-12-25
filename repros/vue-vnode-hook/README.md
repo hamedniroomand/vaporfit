@@ -19,10 +19,10 @@ The `@vue:mounted` handler of the paragraph runs. The page shows `yes`.
 
 ## Actual
 
-In the Vapor component, the handler does not run. The page shows `no`. Vue logs no error. The Vapor compiler skips a `@vue:xxx` event on an element (`packages/compiler-vapor/src/transforms/vOn.ts` in Vue 3.6.0-rc.20). It reports a warning, which `vite build` does not print.
+In the Vapor component, the handler does not run. The page shows `no`. Vue logs no error. The Vapor compiler skips a `@vue:xxx` event on an element (`packages/compiler-vapor/src/transforms/vOn.ts` in Vue 3.6.0-rc.21). It reports a warning, which `vite build` does not print.
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

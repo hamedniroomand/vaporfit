@@ -24,7 +24,7 @@ The Vapor component renders the button and changes the label the same way as the
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@nuxt/ui` 4.13.3
 - `tailwindcss` 4.3.5
 - `vue-router` 5.7.6

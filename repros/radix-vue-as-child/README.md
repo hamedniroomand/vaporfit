@@ -25,7 +25,7 @@ With `vue` 3.6.0-rc.14 and older, the result is different. The button has no `ar
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `radix-vue` 1.9.17
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

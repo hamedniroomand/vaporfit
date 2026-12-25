@@ -5,8 +5,8 @@
   "repository": "https://github.com/primefaces/primevue",
   "verified": {
     "version": "5.0.6",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -15,7 +15,7 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/primevue-button",
         "what": "Button click"
       }
@@ -37,7 +37,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/primevue-v-tooltip",
           "what": "v-tooltip on a button: the tooltip shows on hover"
         }

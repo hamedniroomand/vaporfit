@@ -5,8 +5,8 @@
   "repository": "https://github.com/vuejs/test-utils",
   "verified": {
     "version": "2.6.0",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -15,7 +15,7 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/vue-test-utils-vapor-child",
         "what": "mount() of a VDOM parent with a Vapor child: trigger() and text() on the child"
       }
@@ -36,7 +36,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vue-test-utils-mount",
           "what": "mount() of a Vapor component throws a TypeError"
         }

@@ -24,7 +24,7 @@ The Vapor component animates the box like the VDOM component.
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `motion-v` 2.15.0
 - `@vueuse/core` 15.1.0
 - `@vitejs/plugin-vue` 6.0.10

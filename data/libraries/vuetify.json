@@ -5,8 +5,8 @@
   "repository": "https://github.com/vuetifyjs/vuetify",
   "verified": {
     "version": "4.4.1",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-23"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -15,7 +15,7 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chromium 159",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/vuetify-composables",
         "what": "useDisplay with a name, useLocale, useRtl, useDate, useHotkey"
       }
@@ -37,7 +37,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vuetify-v-ripple",
           "what": "v-ripple on a button: a click adds a ripple"
         }
@@ -57,7 +57,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vuetify-global",
           "what": "$vuetify.display.mobile throws"
         }
@@ -79,7 +79,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chromium 159",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vuetify-use-display",
           "what": "useDisplay() with no argument"
         }
@@ -100,14 +100,14 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chromium 159",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vuetify-use-theme",
           "what": "useTheme() and the name of the theme"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chromium 159",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vuetify-use-defaults",
           "what": "useDefaults() and a default of createVuetify()"
         }

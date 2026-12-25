@@ -23,7 +23,7 @@ The Vapor component shows the same lists as the VDOM component.
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@vueuse/integrations` 15.1.0
 - `fuse.js` 7.5.0
 - `@vitejs/plugin-vue` 6.0.10

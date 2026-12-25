@@ -25,7 +25,7 @@ When Headless UI renders as a template, it reads the vnodes of the default slot 
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@headlessui/vue` 1.7.23
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

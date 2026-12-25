@@ -25,6 +25,6 @@ In a development build (`NODE_ENV=development vite build --mode development`), V
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

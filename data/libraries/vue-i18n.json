@@ -5,8 +5,8 @@
   "repository": "https://github.com/intlify/vue-i18n",
   "verified": {
     "version": "11.5.2",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": {
     "scope": "full",
@@ -20,7 +20,7 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/vue-i18n-use-i18n",
         "what": "useI18n() and a locale change"
       }
@@ -42,7 +42,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vue-i18n-v-t",
           "what": "v-t on a paragraph: the paragraph shows the message"
         }
@@ -62,7 +62,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vue-i18n-global-t",
           "what": "$t('hello') throws"
         }
