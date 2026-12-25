@@ -25,7 +25,7 @@ The second argument of `useDisplay` is a component name. Without it, `useDisplay
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `vuetify` 4.4.1
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7
