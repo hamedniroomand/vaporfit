@@ -23,6 +23,6 @@ For the Vapor component, the page shows `none none undefined undefined undefined
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

@@ -23,7 +23,7 @@ Both inputs stay `12`. `data-maska` throws `TypeError: Cannot read properties of
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `maska` 3.3.0
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

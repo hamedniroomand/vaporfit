@@ -30,5 +30,5 @@ The Vapor component shows the count and changes it the same way as the VDOM comp
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `nuxt` 4.7.1

@@ -24,7 +24,7 @@ The Vapor component shows the same data as the VDOM component.
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@tanstack/vue-query` 5.108.9
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

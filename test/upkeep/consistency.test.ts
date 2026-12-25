@@ -4,6 +4,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vite-plus/test';
 
+import { vuePin } from '#test/pins.ts';
 import { assertConsistent, nameProblems, probeProblems } from '#upkeep/consistency.ts';
 import { readLibraries } from '#upkeep/probes.ts';
 
@@ -82,25 +83,27 @@ describe('probes named by the data', () => {
 
 describe('versions that a probe pins', () => {
   it('fails when a probe pins another Vue version than verified.vue', () => {
+    const pin = vuePin(path.join(repoRoot, 'repros/pinia-store'));
     const copy = copyWith('libraries/pinia.json', value => {
       (value.verified as Json).vue = '3.6.0-rc.19';
     });
 
     expect(probeProblems(readLibraries(copy), repoRoot)).toEqual([
-      'libraries/pinia.json: repros/pinia-store pins vue 3.6.0-rc.20, verified.vue is 3.6.0-rc.19',
-      'libraries/pinia.json: repros/pinia-matrix pins vue 3.6.0-rc.20, verified.vue is 3.6.0-rc.19',
-      'libraries/pinia.json: repros/pinia-global-property pins vue 3.6.0-rc.20, verified.vue is 3.6.0-rc.19',
+      `libraries/pinia.json: repros/pinia-store pins vue ${pin}, verified.vue is 3.6.0-rc.19`,
+      `libraries/pinia.json: repros/pinia-matrix pins vue ${pin}, verified.vue is 3.6.0-rc.19`,
+      `libraries/pinia.json: repros/pinia-global-property pins vue ${pin}, verified.vue is 3.6.0-rc.19`,
     ]);
   });
 
   it('fails when a probe pins another package of the Vue repository than verified.vue', () => {
+    const pin = vuePin(path.join(repoRoot, 'repros/vue-test-utils-mount'));
     const copy = copyWith('libraries/vue__test-utils.json', value => {
       (value.verified as Json).vue = '3.6.0-rc.19';
     });
 
     const problems = probeProblems(readLibraries(copy), repoRoot);
     expect(problems).toContain(
-      'libraries/vue__test-utils.json: repros/vue-test-utils-mount pins @vue/server-renderer 3.6.0-rc.20, verified.vue is 3.6.0-rc.19',
+      `libraries/vue__test-utils.json: repros/vue-test-utils-mount pins @vue/server-renderer ${pin}, verified.vue is 3.6.0-rc.19`,
     );
     expect(problems).toHaveLength(6);
   });

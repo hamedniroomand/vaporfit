@@ -5,8 +5,8 @@
   "repository": "https://github.com/vueuse/vueuse",
   "verified": {
     "version": "15.1.0",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-23"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": {
     "scope": "partial",
@@ -20,14 +20,14 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/vueuse-composables",
         "what": "useVModel, useToggle, useElementSize, onClickOutside, useLocalStorage"
       },
       {
         "level": "tested",
         "depth": "D2",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/vueuse-matrix",
         "what": "the D2 matrix for composables: useCounter, createInjectionState with and without a provider, provideLocal and injectLocal, useElementBounding, useElementSize, useParentElement and useCurrentElement with a template ref, useEventListener and useIntervalFn after unmount"
       }
@@ -48,7 +48,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vueuse-use-mounted",
           "what": "useMounted after the mount"
         }
@@ -70,7 +70,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vueuse-vmodel-no-emit",
           "what": "useVModel(props) with no emit, then a write"
         }
@@ -92,7 +92,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vueuse-current-element",
           "what": "useCurrentElement() and useParentElement() with no argument"
         }
@@ -113,7 +113,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vueuse-script-tag",
           "what": "useScriptTag, then the unmount"
         }

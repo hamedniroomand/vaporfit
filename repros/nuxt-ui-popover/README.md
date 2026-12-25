@@ -28,7 +28,7 @@ With `vue` 3.6.0-rc.14, the result is different. The button gets no `aria-expand
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@nuxt/ui` 4.13.3, which installs `reka-ui` 2.11.0
 - `tailwindcss` 4.3.5
 - `vue-router` 5.7.6

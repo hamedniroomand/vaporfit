@@ -5,8 +5,8 @@
   "repository": "https://github.com/vuejs/pinia",
   "verified": {
     "version": "4.1.1",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-23"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -15,14 +15,14 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/pinia-store",
         "what": "a store, storeToRefs, an action, a getter"
       },
       {
         "level": "tested",
         "depth": "D2",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/pinia-matrix",
         "what": "the D2 matrix for composables: a setup store with a getter and storeToRefs in the template, the store of the pinia that the app installs while another pinia is active, and $subscribe and $onAction that stop when the component unmounts"
       }
@@ -42,7 +42,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/pinia-global-property",
           "what": "$pinia in the template is undefined"
         }

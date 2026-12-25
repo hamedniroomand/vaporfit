@@ -23,7 +23,7 @@ The Vapor component places the floating element the same way as the VDOM compone
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@floating-ui/vue` 2.0.2
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

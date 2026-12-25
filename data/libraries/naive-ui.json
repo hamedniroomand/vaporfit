@@ -5,8 +5,8 @@
   "repository": "https://github.com/tusen-ai/naive-ui",
   "verified": {
     "version": "2.45.3",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-20"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -15,7 +15,7 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/naive-ui-button",
         "what": "NButton click, NInput v-model:value"
       }

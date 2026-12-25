@@ -25,7 +25,7 @@ The Vapor component renders nothing. The console has `TypeError: Cannot read pro
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `reka-ui` 2.12.0
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

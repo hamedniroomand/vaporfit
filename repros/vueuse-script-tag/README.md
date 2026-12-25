@@ -25,7 +25,7 @@ In the Vapor case, the script runs once, but the tag stays after the unmount. Vu
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@vueuse/core` 15.1.0
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

@@ -23,7 +23,7 @@ The element is empty. The console is empty.
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `vue-i18n` 11.5.2
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

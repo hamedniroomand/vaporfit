@@ -23,7 +23,7 @@ No tooltip. The console is empty.
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `floating-vue` 5.4.0
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

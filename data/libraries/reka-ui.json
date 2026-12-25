@@ -5,8 +5,8 @@
   "repository": "https://github.com/unovue/reka-ui",
   "verified": {
     "version": "2.12.0",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -15,7 +15,7 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/reka-ui-dialog",
         "what": "DialogRoot, DialogTrigger and DialogContent without as-child: a click opens the dialog"
       }
@@ -47,70 +47,70 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-as-child",
           "what": "DialogTrigger as-child on a button: the button gets the trigger attributes and a click opens the dialog"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-dropdown-menu-trigger",
           "what": "DropdownMenuTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-popover-trigger",
           "what": "PopoverTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-tooltip-trigger",
           "what": "TooltipTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-hover-card-trigger",
           "what": "HoverCardTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-context-menu-trigger",
           "what": "ContextMenuTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-alert-dialog-trigger",
           "what": "AlertDialogTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-collapsible-trigger",
           "what": "CollapsibleTrigger as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-dialog-close",
           "what": "DialogClose as-child"
         },
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-as-child-wrapper",
           "what": "DialogTrigger as-child through a VDOM wrapper"
         },
@@ -146,7 +146,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-tabs-trigger",
           "what": "TabsTrigger as-child"
         },
@@ -177,7 +177,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-forward-props",
           "what": "a CollapsibleRoot wrapper with useForwardPropsEmits: default-open and update:open do not pass"
         },
@@ -203,7 +203,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/reka-ui-forward-expose",
           "what": "a CollapsibleRoot wrapper with useForwardExpose: the component throws and renders nothing"
         },

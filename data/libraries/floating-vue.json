@@ -5,8 +5,8 @@
   "repository": "https://github.com/Akryum/floating-vue",
   "verified": {
     "version": "5.4.0",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-20"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -29,7 +29,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/floating-vue-v-tooltip",
           "what": "v-tooltip on a button: the tooltip shows on hover"
         }

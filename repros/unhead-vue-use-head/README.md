@@ -24,7 +24,7 @@ The Vapor component adds and changes its meta tag the same way as the VDOM compo
 
 ## Versions
 
-- `vue` 3.6.0-rc.20
+- `vue` 3.6.0-rc.21
 - `@unhead/vue` 3.5.5
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7
