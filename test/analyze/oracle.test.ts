@@ -39,6 +39,27 @@ const blocked: { project: string; rule: string; token: string }[] = [
   { project: 'repros/vuetify-use-display', rule: 'vuetify/use-display', token: 'useDisplay' },
   { project: 'repros/vuetify-use-theme', rule: 'vuetify/use-theme', token: 'useTheme' },
   { project: 'repros/vuetify-use-defaults', rule: 'vuetify/use-theme', token: 'useDefaults' },
+  {
+    project: 'repros/radix-vue-forward-props',
+    rule: 'radix-vue/forward-props',
+    token: 'useForwardProps',
+  },
+  {
+    project: 'repros/radix-vue-forward-expose',
+    rule: 'radix-vue/forward-expose',
+    token: 'useForwardExpose',
+  },
+  {
+    project: 'repros/quasar-use-split-attrs',
+    rule: 'quasar/use-split-attrs',
+    token: 'useSplitAttrs',
+  },
+  {
+    project: 'repros/quasar-dialog-plugin-component',
+    rule: 'quasar/use-dialog-plugin-component',
+    token: 'useDialogPluginComponent',
+  },
+  { project: 'repros/element-plus-use-attrs', rule: 'element-plus/use-attrs', token: 'useAttrs' },
 ];
 
 // The as-child probes pin a Vue version that has the fix, so the as-child rules give no finding.

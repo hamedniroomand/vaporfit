@@ -55,6 +55,48 @@
         }
       ],
       "fixedIn": null
+    },
+    {
+      "id": "quasar/use-split-attrs",
+      "match": {
+        "kind": "import",
+        "names": ["useSplitAttrs"],
+        "from": "quasar"
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "useSplitAttrs() throws in a Vapor component: it reads attrs of getCurrentInstance(), which returns null there. The component renders nothing",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 159",
+          "probe": "repros/quasar-use-split-attrs",
+          "what": "a button with the attributes and listeners of useSplitAttrs: the component throws and renders nothing"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "quasar/use-dialog-plugin-component",
+      "match": {
+        "kind": "import",
+        "names": ["useDialogPluginComponent"],
+        "from": "quasar"
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "useDialogPluginComponent() throws in a Vapor component: it reads emit of getCurrentInstance(), which returns null there. The Dialog plugin opens no dialog",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 159",
+          "probe": "repros/quasar-dialog-plugin-component",
+          "what": "a custom dialog that Dialog.create opens: the component throws and no dialog opens"
+        }
+      ],
+      "fixedIn": null
     }
   ]
 }

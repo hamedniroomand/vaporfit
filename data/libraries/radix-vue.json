@@ -10,7 +10,7 @@
   },
   "declared": null,
   "interop": {
-    "status": "unknown",
+    "status": "partial",
     "evidence": []
   },
   "features": [
@@ -40,6 +40,48 @@
       ],
       "fixedIn": null,
       "fixedInVue": "3.6.0-rc.15"
+    },
+    {
+      "id": "radix-vue/forward-props",
+      "match": {
+        "kind": "import",
+        "names": ["useForwardProps", "useForwardPropsEmits"],
+        "from": "radix-vue"
+      },
+      "status": "broken",
+      "failure": "silent",
+      "message": "useForwardProps() and useForwardPropsEmits() forward no props and no events in a Vapor component. They read the props and emits of getCurrentInstance(), which returns null there. A wrapper loses what it passes on, for example default-open and update:open",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 159",
+          "probe": "repros/radix-vue-forward-props",
+          "what": "CollapsibleRoot wrappers with useForwardPropsEmits and useForwardProps: default-open and update:open do not pass"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "radix-vue/forward-expose",
+      "match": {
+        "kind": "import",
+        "names": ["useForwardExpose"],
+        "from": "radix-vue"
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "useForwardExpose() throws in a Vapor component: it reads instance.exposed, and getCurrentInstance() returns null there. The component renders nothing",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 159",
+          "probe": "repros/radix-vue-forward-expose",
+          "what": "a CollapsibleRoot wrapper with useForwardExpose: the component throws and renders nothing"
+        }
+      ],
+      "fixedIn": null
     }
   ]
 }
