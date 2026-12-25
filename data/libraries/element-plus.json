@@ -43,6 +43,27 @@
         }
       ],
       "fixedIn": null
+    },
+    {
+      "id": "element-plus/use-attrs",
+      "match": {
+        "kind": "import",
+        "names": ["useAttrs"],
+        "from": "element-plus"
+      },
+      "status": "broken",
+      "failure": "silent",
+      "message": "useAttrs() of Element Plus returns an empty object in a Vapor component, because getCurrentInstance() returns null there. A wrapper loses the attributes and listeners that it passes on",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 159",
+          "probe": "repros/element-plus-use-attrs",
+          "what": "an ElInput wrapper with useAttrs: the placeholder and the input listener do not pass"
+        }
+      ],
+      "fixedIn": null
     }
   ]
 }
