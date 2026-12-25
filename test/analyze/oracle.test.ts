@@ -36,6 +36,9 @@ const blocked: { project: string; rule: string; token: string }[] = [
     rule: 'reka-ui/forward-expose',
     token: 'useForwardExpose',
   },
+  { project: 'repros/vuetify-use-display', rule: 'vuetify/use-display', token: 'useDisplay' },
+  { project: 'repros/vuetify-use-theme', rule: 'vuetify/use-theme', token: 'useTheme' },
+  { project: 'repros/vuetify-use-defaults', rule: 'vuetify/use-theme', token: 'useDefaults' },
 ];
 
 // The as-child probes pin a Vue version that has the fix, so the as-child rules give no finding.
@@ -93,6 +96,15 @@ for (const project of ready) {
     expect(report.project.vue).toBe(vuePin(path.join(repoRoot, project)));
   });
 }
+
+// This case renders no library component, so its pure verdict is not blocked. It calls useDisplay
+// with a name: the rule for a call without a name must not match.
+it('repros/vuetify-composables is ready', () => {
+  const report = analyze(path.join(repoRoot, 'repros/vuetify-composables'));
+  const component = getComponent(report, 'src/VaporCase.vue');
+  expect(component?.interop).toBe('ready');
+  expect(component?.findings.filter(finding => finding.level === 'error')).toEqual([]);
+});
 
 // Each rule probe shows the failure of its rule in Chrome. The rule has no field for its probe, so
 // this list ties them: the tool reports the rule for the Vapor component of the probe.
