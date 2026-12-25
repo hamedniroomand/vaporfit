@@ -39,7 +39,7 @@ body:
     id: vue
     attributes:
       label: Vue version
-      placeholder: 3.6.0-rc.20
+      placeholder: 3.6.0-rc.21
   - type: input
     id: link
     attributes:

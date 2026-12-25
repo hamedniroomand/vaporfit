@@ -5,8 +5,8 @@
   "repository": "https://github.com/xiaoluoboding/vue-sonner",
   "verified": {
     "version": "2.1.0",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -15,7 +15,7 @@
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/vue-sonner-toast",
         "what": "Toaster and toast(): a click shows one toast"
       }

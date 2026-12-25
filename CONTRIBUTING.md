@@ -38,8 +38,8 @@ This row has one probe, which passes. To start a new row, copy a file in `data/l
   "repository": "https://github.com/tailwindlabs/headlessui",
   "verified": {
     "version": "1.7.23",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -48,7 +48,7 @@ This row has one probe, which passes. To start a new row, copy a file in `data/l
       {
         "level": "tested",
         "depth": "D1",
-        "environment": "vite build, Chrome 158",
+        "environment": "vite build, Chrome 159",
         "probe": "repros/headlessui-vue-disclosure",
         "what": "Disclosure: a click on DisclosureButton opens DisclosurePanel"
       }

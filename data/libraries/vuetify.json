@@ -5,8 +5,8 @@
   "repository": "https://github.com/vuetifyjs/vuetify",
   "verified": {
     "version": "4.4.1",
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "declared": null,
   "interop": {
@@ -29,7 +29,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vuetify-v-ripple",
           "what": "v-ripple on a button: a click adds a ripple"
         }
@@ -49,7 +49,7 @@
         {
           "level": "tested",
           "depth": "D1",
-          "environment": "vite build, Chrome 158",
+          "environment": "vite build, Chrome 159",
           "probe": "repros/vuetify-global",
           "what": "$vuetify.display.mobile throws"
         }

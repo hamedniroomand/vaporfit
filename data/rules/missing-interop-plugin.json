@@ -7,12 +7,12 @@
   "detection": "static",
   "fix": null,
   "verified": {
-    "vue": "3.6.0-rc.20",
-    "date": "2026-12-21"
+    "vue": "3.6.0-rc.21",
+    "date": "2026-12-25"
   },
   "sources": [
     "https://github.com/vuejs/core/releases/tag/v3.6.0-rc.1",
-    "https://github.com/vuejs/core/blob/v3.6.0-rc.20/packages/runtime-core/src/renderer.ts#L1227-L1243",
-    "https://github.com/vuejs/core/blob/v3.6.0-rc.20/packages/runtime-core/src/renderer.ts#L2981-L2997"
+    "https://github.com/vuejs/core/blob/v3.6.0-rc.21/packages/runtime-core/src/renderer.ts#L1224-L1240",
+    "https://github.com/vuejs/core/blob/v3.6.0-rc.21/packages/runtime-core/src/renderer.ts#L2984-L3000"
   ]
 }
