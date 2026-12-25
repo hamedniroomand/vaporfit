@@ -1,5 +1,13 @@
 # vaporfit
 
+## 0.5.1
+
+### Patch Changes
+
+- [#92](https://github.com/hamedniroomand/vaporfit/pull/92) [`529c28b`](https://github.com/hamedniroomand/vaporfit/commit/529c28b8030e8194c7c58128336ff894a4d7b454) - Use Vue 3.6.0-rc.21. All 75 probes give the same result as with Vue 3.6.0-rc.20. Each library row and each rule is verified with Vue 3.6.0-rc.21, and no row or rule changes its result.
+
+- [#91](https://github.com/hamedniroomand/vaporfit/pull/91) [`dd01f21`](https://github.com/hamedniroomand/vaporfit/commit/dd01f21a916d25430dc0505db41a70704878304d) - The CLI reports three composables of Vuetify 4.4.1 that throw in a Vapor component with Vue 3.6.0-rc.21: `useDisplay` without a name, `useTheme` and `useDefaults`. Before, a component that uses one of them was `ready`. `useDisplay` with a name as its second argument works and is not reported. Vuetify is `partial` in interop mode: a new probe shows `useLocale`, `useRtl`, `useDate` and `useHotkey` working.
+
 ## 0.5.0
 
 ### Minor Changes
