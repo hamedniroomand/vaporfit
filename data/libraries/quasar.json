@@ -97,6 +97,91 @@
         }
       ],
       "fixedIn": null
+    },
+    {
+      "id": "quasar/use-form-child",
+      "match": {
+        "kind": "import",
+        "names": ["useFormChild"],
+        "from": "quasar"
+      },
+      "status": "broken",
+      "failure": "runtime-error",
+      "message": "useFormChild() throws in a Vapor component inside a QForm: it reads props and proxy of getCurrentInstance(), which returns null there. The component renders nothing, and the form does not validate the field",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 159",
+          "probe": "repros/quasar-use-form-child",
+          "what": "a custom field in a QForm: the component throws, and the form emits submit with an empty field"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "quasar/unmount-cleanup",
+      "match": {
+        "kind": "import",
+        "names": [
+          "useAnimationFrame",
+          "useBroadcastChannel",
+          "useEventListener",
+          "useEventSource",
+          "useFilePicker",
+          "useIdle",
+          "useInterval",
+          "useKeyboardShortcut",
+          "useObjectUrl",
+          "useTick",
+          "useTimeout",
+          "useWebSocket",
+          "useWebWorker",
+          "useWebWorkerFn"
+        ],
+        "from": "quasar"
+      },
+      "status": "broken",
+      "failure": "silent",
+      "message": "useInterval, useEventListener and the other composables of Quasar that start something do not stop when a Vapor component unmounts. They register the cleanup only when getCurrentInstance() gives an instance, and it returns null there. Call the function that stops it, for example removeInterval() or stopEventListener(), in onBeforeUnmount(). useFilePicker has no such function: the promise of an open file picker does not settle",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 159",
+          "probe": "repros/quasar-unmount-cleanup",
+          "what": "14 composables that start something: after the unmount, they still call their function, the object URL loads, and the file picker promise does not settle"
+        }
+      ],
+      "fixedIn": null
+    },
+    {
+      "id": "quasar/element-target",
+      "match": {
+        "kind": "import",
+        "names": [
+          "useDropZone",
+          "useElementSize",
+          "useIntersection",
+          "useMutation",
+          "useScroll",
+          "useSoftFullscreen"
+        ],
+        "from": "quasar"
+      },
+      "status": "broken",
+      "failure": "silent",
+      "message": "Without a target, useElementSize, useScroll and the other composables of Quasar that use an element do nothing in a Vapor component. They take the root element from getCurrentInstance(), which returns null there. With a target they work, but they do not clean up when the component unmounts. Pass a target, and call the function that stops it, for example stopElementSize() or exitFullscreen(), in onBeforeUnmount()",
+      "evidence": [
+        {
+          "level": "tested",
+          "depth": "D1",
+          "environment": "vite build, Chrome 159",
+          "probe": "repros/quasar-element-target",
+          "what": "6 composables with no target, a template ref and an outside element: nothing happens without a target, and nothing cleans up after the unmount"
+        }
+      ],
+      "fixedIn": null
     }
   ]
 }

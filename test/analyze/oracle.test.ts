@@ -59,6 +59,21 @@ const blocked: { project: string; rule: string; token: string }[] = [
     rule: 'quasar/use-dialog-plugin-component',
     token: 'useDialogPluginComponent',
   },
+  {
+    project: 'repros/quasar-use-form-child',
+    rule: 'quasar/use-form-child',
+    token: 'useFormChild',
+  },
+  {
+    project: 'repros/quasar-unmount-cleanup',
+    rule: 'quasar/unmount-cleanup',
+    token: 'useAnimationFrame',
+  },
+  {
+    project: 'repros/quasar-element-target',
+    rule: 'quasar/element-target',
+    token: 'useDropZone',
+  },
   { project: 'repros/element-plus-use-attrs', rule: 'element-plus/use-attrs', token: 'useAttrs' },
 ];
 
