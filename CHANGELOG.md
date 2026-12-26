@@ -1,5 +1,13 @@
 # vaporfit
 
+## 0.5.2
+
+### Patch Changes
+
+- [#94](https://github.com/hamedniroomand/vaporfit/pull/94) [`c8b329f`](https://github.com/hamedniroomand/vaporfit/commit/c8b329fba50e79dbf1816fcb5e5fff4a19db4088) - The CLI reports six composables that break in a Vapor component, because they read `getCurrentInstance()`, which is `null` there. Before, a component that uses one of them was `ready`. In radix-vue 1.9.17, `useForwardProps` and `useForwardPropsEmits` forward nothing, and `useForwardExpose` throws. In Quasar 2.36.0, `useSplitAttrs` and `useDialogPluginComponent` throw. In Element Plus 2.14.10, `useAttrs` of `element-plus` returns nothing. `useAttrs` of `vue` is not reported. radix-vue is `partial` in interop mode: two parts of it break, and `as-child` works with Vue 3.6.0-rc.15 or later.
+
+- [#96](https://github.com/hamedniroomand/vaporfit/pull/96) [`c579836`](https://github.com/hamedniroomand/vaporfit/commit/c57983691d18b64035860fc621b79f3f84cf5221) - The CLI reports 21 more composables of Quasar 2.36.0 that break in a Vapor component. Before, a component that uses one of them was `ready`. `useFormChild` throws inside a `QForm`. `useInterval`, `useTimeout`, `useTick`, `useAnimationFrame`, `useEventListener`, `useKeyboardShortcut`, `useIdle`, `useBroadcastChannel`, `useWebSocket`, `useEventSource`, `useWebWorker`, `useWebWorkerFn`, `useObjectUrl` and `useFilePicker` do not clean up when the component unmounts. `useElementSize`, `useIntersection`, `useMutation`, `useDropZone`, `useScroll` and `useSoftFullscreen` do nothing without a `target`, and do not clean up with one.
+
 ## 0.5.1
 
 ### Patch Changes
