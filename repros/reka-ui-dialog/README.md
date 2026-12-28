@@ -25,6 +25,6 @@ The Vapor component opens the dialog the same way as the VDOM component.
 ## Versions
 
 - `vue` 3.6.0-rc.21
-- `reka-ui` 2.12.0
+- `reka-ui` 2.13.1
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

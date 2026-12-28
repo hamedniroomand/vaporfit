@@ -4,9 +4,9 @@
   "name": "Quasar",
   "repository": "https://github.com/quasarframework/quasar",
   "verified": {
-    "version": "2.36.0",
+    "version": "2.37.0",
     "vue": "3.6.0-rc.21",
-    "date": "2026-12-25"
+    "date": "2026-12-28"
   },
   "declared": null,
   "interop": {

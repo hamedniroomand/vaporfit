@@ -12,8 +12,8 @@ importers:
         specifier: 3.6.0-rc.21
         version: 3.6.0-rc.21
       vuetify:
-        specifier: 4.4.1
-        version: 4.4.1(vue@3.6.0-rc.21)
+        specifier: 4.4.2
+        version: 4.4.2(vue@3.6.0-rc.21)
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: 6.0.10
@@ -436,8 +436,8 @@ packages:
       typescript:
         optional: true
 
-  vuetify@4.4.1:
-    resolution: {integrity: sha512-V0Gx0oS1hs8vCGYZUzAVyc/nvWHBpAQ+J5EOENqjCjlYGlSOIkLj9evfvgusLDzxcQi13imjwIYOOZSqFvaRNA==}
+  vuetify@4.4.2:
+    resolution: {integrity: sha512-ig9LyTQHs+vFc9uRgd3bYh5ZF0AWU2qb1Po7eqGDtb2CxdFMcMM9wRM+84f5fFUeShOYgCrmjtTdXuaDaIWByA==}
     peerDependencies:
       typescript: '>=5.4'
       vite-plugin-vuetify: '>=2.1.0'
@@ -762,7 +762,7 @@ snapshots:
       '@vue/server-renderer': 3.6.0-rc.21
       '@vue/shared': 3.6.0-rc.21
 
-  vuetify@4.4.1(vue@3.6.0-rc.21):
+  vuetify@4.4.2(vue@3.6.0-rc.21):
     dependencies:
       '@vuetify/v0': 1.5.0(vue@3.6.0-rc.21)
       vue: 3.6.0-rc.21

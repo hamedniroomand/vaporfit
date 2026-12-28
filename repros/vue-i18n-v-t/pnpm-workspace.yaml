@@ -28,3 +28,8 @@ minimumReleaseAgeExclude:
   - '@vue/server-renderer@3.6.0-rc.21'
   - '@vue/shared@3.6.0-rc.21'
   - vue@3.6.0-rc.21
+  - '@intlify/core-base@11.7.2'
+  - '@intlify/devtools-types@11.7.2'
+  - '@intlify/message-compiler@11.7.2'
+  - '@intlify/shared@11.7.2'
+  - vue-i18n@11.7.2
