@@ -31,6 +31,6 @@ The console has the warning `No emitted event found. Please check component: und
 ## Versions
 
 - `vue` 3.6.0-rc.21
-- `reka-ui` 2.12.0
+- `reka-ui` 2.13.1
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7

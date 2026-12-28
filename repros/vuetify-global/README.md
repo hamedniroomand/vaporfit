@@ -24,6 +24,6 @@ The element is missing. The console reports `TypeError: Cannot read properties o
 ## Versions
 
 - `vue` 3.6.0-rc.21
-- `vuetify` 4.4.1
+- `vuetify` 4.4.2
 - `@vitejs/plugin-vue` 6.0.10
 - `vite` 8.3.7
